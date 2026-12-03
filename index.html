@@ -46,7 +46,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 (()=>{'use strict';
 const REPO='rulana/math', TRAIN_BASE='https://rulana.github.io/math/';
 // Confirmed by the author: this trainer is the mixed-review module.
-const MIX_TRAINER={title:'Микс уроков',url:TRAIN_BASE+'mixed_section1',mix:true};
+const MIX_TRAINER={title:'Микс уроков',url:TRAIN_BASE+'mixed_section1.html',mix:true};
 const el=id=>document.getElementById(id);
 for(const tab of document.querySelectorAll('.tab')) tab.addEventListener('click',()=>{
  const active=tab.dataset.tab;
@@ -81,7 +81,7 @@ function normalise(data){
   const lessonPart=seg.find(x=>/^(\d+)_urok(?:\.html?)?$/i.test(x));
   if(lessonPart){
    const n=parseInt(lessonPart.match(/^(\d+)_urok/i)[1],10);
-   if(n>=1&&n<=250)byNum.set(n,{num:n,title:'Тренажёр '+n,url:TRAIN_BASE+n+'_urok'});
+   if(n>=1&&n<=250)byNum.set(n,{num:n,title:'Тренажёр '+n,url:TRAIN_BASE+n+'_urok.html'});
   }
   // Includes folder names as well as HTML files; preserve actual path when found.
   const matched=/^(.*?)(?:mix|miks|mixed|микс|смешан|povtor|repeat)(.*)$/i.test(path);
@@ -96,7 +96,7 @@ function normalise(data){
 }
 function render(list,source){
  const target=el('lessonList');target.replaceChildren();
- if(list.lessons.length===0)list.lessons=[{num:1,title:'Тренажёр 1',url:TRAIN_BASE+'1_urok'}];
+ if(list.lessons.length===0)list.lessons=[{num:1,title:'Тренажёр 1',url:TRAIN_BASE+'1_urok.html'}];
  list.lessons.forEach(lesson=>target.append(makeCard(lesson)));
  // Keep the author's exact link even when GitHub API is blocked or cached data is old.
  target.append(makeCard(MIX_TRAINER));
