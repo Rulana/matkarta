@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f3e9" />
+<title>Служба доставки — игра на деление</title>
+<style>
+:root{--paper:#f8f5eb;--ink:#273c3a;--muted:#70827d;--teal:#176d68;--teal-dark:#104e4c;--mint:#e7f2ea;--coral:#e78d6b;--gold:#e5b951;--line:#e3e2d7;--shadow:0 12px 34px #24443a12;--r:18px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 6% 0%,#e3f2e7 0,transparent 37%),radial-gradient(ellipse at 100% 55%,#f8e8ce 0,transparent 44%),var(--paper);font-family:'Trebuchet MS',Verdana,Arial,sans-serif;font-size:15px}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.47}.app{max-width:1360px;margin:auto;padding:18px 23px 80px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px}.brand-logo{width:64px;height:64px;border-radius:17px;background:#d8e9dc;display:grid;place-items:center;box-shadow:inset 0 -3px #bdd8c5}.brand h1{font-family:Georgia,serif;font-size:clamp(25px,3vw,36px);margin:0;letter-spacing:-.8px;color:#1f5650}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:700}.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid #d4ded5;background:#fff;border-radius:12px;padding:10px 14px;color:var(--ink);font-weight:700;box-shadow:0 2px 3px #1d332508;transition:.15s}.btn:hover:not(:disabled){border-color:#a8c8b4;background:#f7fff9;transform:translateY(-1px)}.btn.primary{border-color:var(--teal);background:var(--teal);color:white;box-shadow:0 6px 14px #12554d24}.btn.primary:hover:not(:disabled){background:#125952}.btn.selected{background:#e5f2e9;border-color:#4c9787;color:#145852}.main-head{display:grid;grid-template-columns:1fr minmax(200px,330px) 1fr;gap:14px;align-items:stretch;margin-bottom:15px}.score{border-radius:19px;background:white;box-shadow:var(--shadow);padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid #e7e9dd}.score.ai{background:#fff8ef}.score .who{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}.avatar{border-radius:12px;background:#dfefe7;width:39px;height:39px;display:grid;place-items:center;font-size:24px}.score.ai .avatar{background:#f8e5d7}.coins{font-size:24px;color:#825b20;font-weight:900;white-space:nowrap}.coins small{font-size:13px;color:#8e9289}.progress{height:6px;background:#e8ece3;border-radius:10px;overflow:hidden;margin-top:9px}.progress div{height:100%;background:var(--teal);border-radius:10px;transition:width .3s}.ai .progress div{background:#da9b6b}.turnflag{border-radius:18px;background:#e5efe6;border:1px solid #cadecf;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;min-height:85px}.turnflag strong{font-size:17px;display:block}.turnflag small{color:#52766b;display:block;margin-top:5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:15px;align-items:start}.left{min-width:0}.panel{border:1px solid #e2e5da;background:#fffefaeb;border-radius:21px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:15px}.panel-head{padding:15px 18px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head h2{font-family:Georgia,serif;font-size:21px;margin:0}.panel-head .note{font-size:12px;color:var(--muted)}.market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:0 14px 15px}.order{position:relative;min-height:144px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(145deg,#fffdf5,#fcebd2);border:2px solid #eddbc0;border-radius:16px;color:#54422f;padding:9px;box-shadow:inset 0 4px #fff9ed}.order:hover:not(.empty){border-color:#d0a45b;transform:translateY(-1px)}.order .tag{font-size:10px;letter-spacing:.5px;color:#9b7952;text-transform:uppercase;font-weight:900}.order .number{font-family:Georgia,serif;font-size:35px;line-height:1;color:#60472a}.order .payout{border-radius:100px;background:#fff3ce;color:#79501d;font-size:14px;font-weight:900;padding:5px 10px}.order .bottom{font-size:11px;color:#8f7253;text-align:center}.order .type-icon{font-size:18px;position:absolute;left:11px;top:8px}.order.empty{opacity:.4;background:#e8eae5}.board{padding:8px 14px 15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lane{position:relative;min-height:214px;display:flex;flex-direction:column;gap:8px;padding:12px 10px;background:linear-gradient(155deg,#f8faf4,#eaf3ea);border-radius:15px;border:2px dashed #c7d9cb;transition:.15s;text-align:center;cursor:pointer}.lane:hover{border-color:#5d9c88}.lane.active{border:2px solid #318472;box-shadow:0 0 0 3px #d4eee1}.lane .lane-title{font-weight:900;font-size:13px;min-height:17px}.lane .lane-sub{font-size:12px;color:var(--muted)}.lane.empty .empty-icon{font-size:37px;opacity:.33;margin:auto 0 0}.lane.empty .empty-sub{font-size:12px;color:#7c9990;margin:0 auto auto}.groups{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:start;margin:0 auto;max-height:144px;overflow:auto}.mini-card{background:#fffdf6;border:1.5px solid #d5dbd1;box-shadow:0 2px 4px #32472c13;border-radius:8px;min-width:56px;max-width:72px;padding:5px 4px}.mini-card.booster{background:#fbe0c5;font-weight:900;color:#ad5f26}.mini-card.wild{background:#d5eaf1}.mini-card .small-objects{display:grid;grid-template-columns:repeat(3,13px);justify-content:center;gap:1px}.mini-card .small-objects svg{width:13px;height:13px}.mini-card .sm-name{font-size:9px;color:#667e73;margin-top:2px}.lane .formula{margin-top:auto;font-size:12px;font-weight:800;color:#306658}.lane .formula.covered{color:#8aa89e;font-weight:500}.ai-board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 11px 12px}.ai-lane{border-radius:11px;background:#f8eee2;min-height:101px;padding:10px 4px;text-align:center;border:1px solid #f0dac8}.ai-lane .ai-num{font-family:Georgia,serif;font-weight:900;font-size:21px}.ai-lane .ai-mini{font-size:10px;color:#927966;margin-top:6px}.ai-lane .ai-count{font-size:12px;font-weight:700}.hand{display:flex;gap:10px;overflow-x:auto;padding:4px 14px 16px;min-height:218px;scrollbar-width:thin}.game-card{flex:none;position:relative;width:126px;min-height:178px;padding:10px 7px 8px;border:2px solid #dce2d8;border-radius:14px;background:#fff;box-shadow:0 6px 12px #29493910;display:flex;align-items:center;flex-direction:column;gap:6px;transition:.15s;text-align:center}.game-card:hover{transform:translateY(-4px);border-color:#72b3a3}.game-card.active{border-color:#14786f;background:#ebf6ef;transform:translateY(-5px);box-shadow:0 8px 0 #c2dfd1}.game-card .kind{font-weight:900;font-size:12px;color:#305c51;min-height:29px;display:flex;align-items:center;justify-content:center}.game-card .building{font-size:22px}.game-card .objects{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;align-content:center;justify-items:center;flex:1;min-height:57px;max-height:92px}.objects svg{width:27px;height:27px;filter:drop-shadow(0 1px 1px #162d2920)}.game-card .num{font-weight:900;font-size:13px;color:#42594d;white-space:normal;margin-top:auto}.game-card.special{background:linear-gradient(145deg,#fff5e9,#f8eee3);border-color:#e1c9ad}.game-card.special .objects{display:flex;align-items:center;justify-content:center}.special-icon{font-size:43px}.game-card.special .kind{color:#77563d}.game-card .corner{position:absolute;right:7px;top:6px;font-size:10px;color:#899891}.actions{padding:13px 15px;background:#f4f8f3;border-top:1px solid #e3ece2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:70px}.actions .explain{flex:1;min-width:180px;font-size:13px;color:#476c61}.aside .help{padding:3px 17px 14px;color:#647e76;font-size:13px;line-height:1.55}.aside .help strong{color:#385850}.log{max-height:212px;overflow:auto;padding:0 13px 13px}.log div{padding:7px 8px;font-size:12px;border-bottom:1px solid #edf0e9;color:#597269}.seed-head{background:#fff7e9;padding:12px 15px 6px;color:#86603d}.seed-head h3{margin:0;font-size:17px}.seed-hand{min-height:auto;padding-top:12px;justify-content:center;flex-wrap:wrap}.offer{border:2px solid #e3b879;border-radius:16px;padding:10px;margin:0 14px 14px;background:#fff8ed}.offer h3{margin:0 0 9px}.offer .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#24433b;color:#fff;padding:12px 17px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 11px 24px #0d1d1736;z-index:50}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.overlay{position:fixed;inset:0;background:#1b2f2990;display:none;place-items:center;z-index:60}.overlay.show{display:grid}.popup{width:min(90vw,560px);background:#fffef8;border-radius:25px;padding:26px;text-align:center;box-shadow:0 24px 50px #0b191440}.popup h2{font-family:Georgia,serif;font-size:34px;margin:0 0 10px}.popup p{color:#5f756e;font-size:16px;line-height:1.5}.popup .coinbig{font-size:58px;margin:12px 0;color:#856129}.pill{display:inline-block;background:#edf6f0;color:#33675d;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;margin-top:5px}.help ul{padding-left:18px;margin:9px 0}.help li{margin:6px 0}.brand-logo svg{width:56px;height:56px}.mobile-note{display:none}
+@media (max-width:980px){.main-head{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.market{grid-template-columns:1fr}.board{grid-template-columns:1fr}.ai-board{grid-template-columns:repeat(3,1fr)}.mobile-note{display:inline}}
+</style>
+<style>
+.toolbar a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:700px){
+ .app{padding:10px 9px 70px}.topbar{flex-direction:column;align-items:stretch;gap:9px;margin-bottom:9px}
+ .brand-logo{width:50px;height:50px}.brand-logo svg{width:46px;height:46px}.brand h1{font-size:26px}.brand p{font-size:10px;letter-spacing:0}
+ .toolbar{justify-content:flex-start;gap:5px}.toolbar .btn{font-size:11px;padding:8px 7px;border-radius:9px}
+ .main-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .main-head .turnflag{grid-column:1/-1;grid-row:1;min-height:62px;padding:6px}
+ .main-head .score{grid-row:2;padding:9px 7px;border-radius:12px;min-width:0}
+ .score .who{font-size:11px;gap:4px}.avatar{width:28px;height:28px;font-size:18px}
+ .coins{font-size:18px}.coins small{font-size:11px}
+ .turnflag strong{font-size:15px}.turnflag small{font-size:11px}
+ .market{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 6px 10px}
+ .board{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 6px 10px}
+ .order{min-height:135px;padding:7px 3px;gap:4px;border-radius:11px}
+ .order .number{font-size:29px}.order .bottom{font-size:9px}.order .tag{font-size:9px}
+ .order .type-icon{font-size:13px;top:3px;left:3px}.order .payout{font-size:11px;padding:4px 7px}
+ .lane{min-height:190px;padding:8px 3px;gap:5px;border-radius:10px}
+ .lane .lane-title{font-size:11px}.lane .lane-sub{font-size:9px}.lane .formula{font-size:10px}
+ .lane.empty .empty-icon{font-size:26px}.lane.empty .empty-sub{font-size:10px}
+ .mini-card{min-width:39px;max-width:47px;padding:2px}.mini-card .small-objects{grid-template-columns:repeat(3,10px)}.mini-card .small-objects svg{width:10px;height:10px}
+ .panel-head{padding:11px 8px 8px}.panel-head h2{font-size:17px}.panel-head .note{font-size:9px}
+ .actions{padding:10px 8px;gap:5px}.actions .btn{padding:8px;font-size:12px}
+ .hand{padding:4px 7px 12px}.game-card{width:114px;min-height:170px}
+ .ai-board{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="48" height="30" rx="6" fill="#E9C98D" stroke="#946C2C" stroke-width="2"/>
+          <path d="M8 28h48" stroke="#946C2C" stroke-width="2"/>
+          <path d="M20 20v30M44 20v30" stroke="#C08B32" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M18 18l14-10 14 10" stroke="#1F5650" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="33" r="4" fill="#D56357"/>
+          <path d="M32 29v8M28 33h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Служба доставки</h1>
+        <p>Карточная игра на деление · упаковка и отправка заказов</p>
+      </div>
+    </div>
+    <div class="toolbar"><a class="btn" href="./index.html" aria-label="Вернуться ко всем играм">← Все игры</a>
+      <button class="btn" id="learnBtn">Режим: Учусь</button>
+      <button class="btn" id="normalBtn">Режим: Обычный</button>
+      <button class="btn" id="shortBtn">Короткая партия</button>
+      <button class="btn" id="longBtn">Длинная партия</button>
+      <button class="btn primary" id="newBtn">Новая игра</button>
+    </div>
+  </div>
+
+  <div class="main-head">
+    <div class="score">
+      <div>
+        <div class="who"><span class="avatar">😊</span> Игрок</div>
+        <div class="progress"><div id="pbar"></div></div>
+      </div>
+      <div class="coins"><span id="pcoins">0</span> 🪙 <small id="goalA">/15</small></div>
+    </div>
+    <div class="turnflag"><div><strong id="turnText">Твой ход</strong><small id="phaseText">Основная стадия: выкладывай карты и выполняй заказы</small></div></div>
+    <div class="score ai">
+      <div>
+        <div class="who"><span class="avatar">🤖</span> Компьютер</div>
+        <div class="progress"><div id="abar"></div></div>
+      </div>
+      <div class="coins"><span id="acoins">0</span> 🪙 <small id="goalB">/15</small></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="left">
+      <section class="panel">
+        <div class="panel-head"><h2>Заказы на доставку</h2><div class="note">Общий рынок для тебя и компьютера</div></div>
+        <div class="market" id="market"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Твои столы упаковки</h2><div class="note">На одном столе — только один вид товара</div></div>
+        <div class="board" id="board"></div>
+        <div class="actions">
+          <div class="explain" id="explain">Сначала выбери карту внизу, потом нажми на стол упаковки. Для продажи: сначала стол, потом заказ.</div>
+          <button class="btn" id="removeBtn">Убрать верхнюю карту</button>
+          <button class="btn" id="clearBtn">Освободить стол</button>
+          <button class="btn" id="offerBtn">Подарить карту сопернику</button>
+          <button class="btn primary" id="seedBtn">Дальше: две находки</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Твоя рука</h2><div class="note">Нажми на карту, затем на стол упаковки</div></div>
+        <div class="hand" id="hand"></div>
+      </section>
+
+      <section class="panel" id="seedPanel" style="display:none">
+        <div class="seed-head"><h3>Две находки на складе</h3><div class="note">Их нельзя брать в руку — только сразу использовать или передать</div></div>
+        <div class="hand seed-hand" id="seedHand"></div>
+        <div class="actions">
+          <div class="explain">Выбери карту находки и либо положи её на стол, либо передай сопернику.</div>
+          <button class="btn" id="passSeedBtn">Передать сопернику</button>
+          <button class="btn primary" id="finishTurnBtn">Добрать карты и завершить ход</button>
+        </div>
+      </section>
+
+      <section class="panel" id="offerPanel" style="display:none">
+        <div class="offer">
+          <h3>Компьютер предлагает тебе карту</h3>
+          <div class="row"><div id="offerCard"></div><button class="btn" id="declineGiftBtn">Отказаться</button></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <section class="panel">
+        <div class="panel-head"><h2>Смысл деления</h2><div class="pill">главная идея игры</div></div>
+        <div class="help">
+          <p><strong>Смотри на заказ так:</strong> нужно отправить <em>всего</em> некоторое количество предметов, раскладывая их <em>по столько-то в коробку</em>.</p>
+          <ul>
+            <li>Например: <strong>12 книг, по 3 в коробку</strong>.</li>
+            <li>Это значит: <strong>12 : 3 = 4 коробки</strong>.</li>
+            <li>Значит, тебе нужна мастерская, где получилось ровно <strong>4 коробки по 3</strong>.</li>
+          </ul>
+          <p><strong>Главный порядок:</strong> карта → стол → заказ.</p>
+          <p>Потом открываются <strong>две находки</strong>, а в конце ход переходит компьютеру.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Склады компьютера</h2><div class="note">Показываем без подсказок</div></div>
+        <div class="ai-board" id="aiBoard"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Что произошло</h2><div class="note">Последние события партии</div></div>
+        <div class="log" id="log"></div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <div class="pill" id="endPill">Партия завершена</div>
+    <h2 id="endTitle">Победа!</h2>
+    <div class="coinbig">🪙</div>
+    <p id="endText">Ты отлично справилась с доставкой.</p>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn primary" id="againBtn">Сыграть ещё</button>
+      <button class="btn" id="closeOverlayBtn">Остаться на экране</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const GOODS={books:{name:'Книги', item:'книги', singular:'книга', n:3, icon:'📚', box:'📦'}, toys:{name:'Игрушки', item:'игрушки', singular:'игрушка', n:4, icon:'🧸', box:'📦'}, cakes:{name:'Кексы', item:'кексы', singular:'кекс', n:5, icon:'🧁', box:'📦'}, apples:{name:'Яблоки', item:'яблоки', singular:'яблоко', n:6, icon:'🍎', box:'🧺'}};
+const SPECIALS={boost2:{name:'Доп. машина ×2', icon:'🚚', text:'Этот стол считается два раза'}, boost3:{name:'Экспресс ×3', icon:'🚀', text:'Этот стол считается три раза'}, wild:{name:'Универсальная коробка', icon:'🎁', text:'Подходит к любому столу'}, market:{name:'Новые адреса', icon:'📝', text:'Сменить все заказы'}, raid:{name:'Задержка на складе', icon:'⏳', text:'Убрать у соперника одну товарную карту'}};
+const ORDER_MULTS=[2,3,4,5];
+const ORDER_CLIENTS=['Школа','Кафе','Библиотека','Праздник','Ярмарка','Магазин','Соседи','Клуб'];
+let gid=1;const ID=()=>String(gid++);
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function iconSvg(ch){return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><foreignObject width="48" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:34px;line-height:48px;text-align:center">${ch}</div></foreignObject></svg>`;}
+function goodsOf(t){return GOODS[t];}
+function goodsLabel(t){return GOODS[t].name;}
+function goodsCards(type,count){const d=[]; for(let i=0;i<count;i++) d.push({id:ID(),kind:'goods',type}); return d;}
+function newDeck(){let d=[]; d.push(...goodsCards('books',13),...goodsCards('toys',13),...goodsCards('cakes',12),...goodsCards('apples',12)); for(let i=0;i<5;i++)d.push({id:ID(),kind:'boost2'}); for(let i=0;i<3;i++)d.push({id:ID(),kind:'boost3'}); for(let i=0;i<4;i++)d.push({id:ID(),kind:'wild'}); for(let i=0;i<3;i++)d.push({id:ID(),kind:'market'}); for(let i=0;i<4;i++)d.push({id:ID(),kind:'raid'}); return shuffle(d);} 
+function makeOrder(type,total){type=type||pick(Object.keys(GOODS)); const g=goodsOf(type); if(!total){const m=pick(ORDER_MULTS); total=g.n*m;} const boxes=total/g.n; return {id:ID(),type,total,boxes,coins:Math.max(2,Math.min(7,Math.round(total/8)+1)),name:pick(ORDER_CLIENTS)};}
+let S,selection=null,selectedLane=null,toastTimer;
+function pull(){if(!S.deck.length)S.deck=shuffle(S.discard.splice(0)); return S.deck.pop()||null;}
+function canPlant(card,lane){if(['market','raid'].includes(card.kind))return true; const t=laneType(lane); if(card.kind==='goods')return !t || t===card.type; return !!t;}
+function laneType(lane){return lane.find(c=>c.kind==='goods')?.type||null;}
+function laneBase(lane){return lane.filter(c=>c.kind==='goods'||c.kind==='wild').length;}
+function laneMult(lane){return lane.reduce((m,c)=>m*(c.kind==='boost2'?2:c.kind==='boost3'?3:1),1);}
+function laneTotal(lane){const t=laneType(lane); if(!t) return 0; return laneBase(lane)*goodsOf(t).n*laneMult(lane);} 
+function laneBoxes(lane){return laneBase(lane)*laneMult(lane);} 
+function laneFormula(lane){const t=laneType(lane); if(!t) return 'Пока нет коробок'; return `${laneTotal(lane)} : ${goodsOf(t).n} = ${laneBoxes(lane)}`;}
+function luckyScore(card){if(!S||S.difficulty!=='learn')return 0; const player=S.players[0], orders=S.orders.filter(Boolean); if(!orders.length)return 0; let best=0; for(const lane of player.lanes){ if(!canPlant(card,lane) || card.kind==='market' || card.kind==='raid') continue; let type=laneType(lane)||card.type; const relevant=orders.filter(o=>o.type===type); if(!relevant.length) continue; const tmp=[...lane,card]; const total=laneTotal(tmp), boxCount=laneBoxes(tmp), unit=goodsOf(type).n; for(const o of relevant){ if(total===o.total) best=Math.max(best,125); else if(o.total>total && (o.total-total)%unit===0){ let miss=(o.total-total)/unit; if(miss<=3) best=Math.max(best,85-15*miss); } if(o.boxes===boxCount) best=Math.max(best,52); } }
+ if(card.kind==='goods'){ const relevant=orders.filter(o=>o.type===card.type); if(relevant.length) best=Math.max(best,35); }
+ return best; }
+function pullLucky(chance=.6){ if(S.difficulty!=='learn'||Math.random()>=chance) return pull(); if(!S.deck.length) S.deck=shuffle(S.discard.splice(0)); if(!S.deck.length) return null; let choices=S.deck.map((card,index)=>({index,score:luckyScore(card)})).filter(x=>x.score>=45); if(!choices.length) return pull(); choices.sort((a,b)=>b.score-a.score); const pool=choices.slice(0,Math.min(7,choices.length)); const chosen=pool[Math.floor(Math.random()*pool.length)]; return S.deck.splice(chosen.index,1)[0]; }
+function seedHand(p,types=['books','toys']){ for(const type of types){ let i=S.deck.findIndex(x=>x.kind==='goods'&&x.type===type); if(i>=0) p.hand.push(S.deck.splice(i,1)[0]); } while(p.hand.length<5){ const c=p===S.players[0]?pullLucky(.57):pull(); if(!c) break; p.hand.push(c);} }
+function fresh(goal=15){ const difficulty=S?.difficulty||'learn'; S={goal,difficulty,phase:'main',round:1,deck:newDeck(),discard:[],orders:[makeOrder('books',6),makeOrder('toys',8),makeOrder('cakes',10)],players:[{coins:0,hand:[],lanes:[[],[],[]]},{coins:0,hand:[],lanes:[[],[],[]]}],seed:[],offer:null,logs:['Началась новая партия. Оба игрока соревнуются за общие заказы.'],cleared:[false,false,false],finished:false}; seedHand(S.players[0],['books','toys']); seedHand(S.players[1],['cakes','books']); selection=null; selectedLane=null; save(); render(); }
+function save(){try{localStorage.setItem('delivery_game_v1',JSON.stringify(S));}catch(e){}}
+function load(){try{const x=localStorage.getItem('delivery_game_v1'); if(x) {S=JSON.parse(x); if(S?.logs) S.logs=S.logs.map(z=>z.replace(/Фариза/g,'Игрок').replace(/Фаризы/g,'игрока').replace(/доставила/g,'доставил').replace(/набрала/g,'набрал').replace(/открыла/g,'открыл').replace(/приняла/g,'принял').replace(/отказалась/g,'отказался').replace(/поставила/g,'поставил').replace(/использовала/g,'использовал'));}}catch(e){} if(!S) fresh(15); }
+function log(msg){S.logs.unshift(msg); S.logs=S.logs.slice(0,18);}
+function toast(msg){const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2800);} 
+function isSelected(source,idx){return selection?.source===source && selection.idx===idx;}
+function selectionCard(){ if(!selection) return null; if(selection.source==='hand') return S.players[0].hand[selection.idx]; if(selection.source==='seed') return S.seed[selection.idx]; return null; }
+function removeSelected(){ if(!selection) return null; let card=null; if(selection.source==='hand') card=S.players[0].hand.splice(selection.idx,1)[0]; if(selection.source==='seed') card=S.seed.splice(selection.idx,1)[0]; selection=null; return card; }
+function drawObjects(type,n,small=false){ let html=''; for(let i=0;i<n;i++) html+=iconSvg(goodsOf(type).icon); return `<div class="${small?'small-objects':'objects'}">${html}</div>`; }
+function cardHtml(card,source,idx){ if(card.kind==='goods'){ const g=goodsOf(card.type); return `<div class="game-card ${isSelected(source,idx)?'active':''}" data-source="${source}" data-idx="${idx}"><div class="corner">по ${g.n}</div><div class="building">${g.box}</div><div class="kind">${g.name}</div>${drawObjects(card.type,g.n)}<div class="num">${g.n} ${g.item}<br>в коробке</div></div>`; } const s=SPECIALS[card.kind]; return `<div class="game-card special ${isSelected(source,idx)?'active':''}" data-source="${source}" data-idx="${idx}"><div class="special-icon">${s.icon}</div><div class="kind">${s.name}</div><div class="objects"></div><div class="num">${s.text}</div></div>`; }
+function miniCard(card){ if(card.kind==='goods'){const g=goodsOf(card.type); return `<div class="mini-card"><div class="sm-name">по ${g.n}</div>${drawObjects(card.type,g.n,true)}</div>`;} const s=SPECIALS[card.kind]; return `<div class="mini-card ${card.kind==='wild'?'wild':'booster'}"><div>${s.icon}</div><div class="sm-name">${s.name}</div></div>`; }
+function render(){ if(!S) return; $('#goalA').textContent='/' + S.goal; $('#goalB').textContent='/' + S.goal; $('#pcoins').textContent=S.players[0].coins; $('#acoins').textContent=S.players[1].coins; $('#pbar').style.width=(100*S.players[0].coins/S.goal)+'%'; $('#abar').style.width=(100*S.players[1].coins/S.goal)+'%'; $('#learnBtn').classList.toggle('selected',S.difficulty==='learn'); $('#normalBtn').classList.toggle('selected',S.difficulty==='normal');
+  const phaseNames={main:'Основная стадия: выкладывай карты и выполняй заказы',seed:'Стадия находок: используй 2 открытые карты',finished:'Партия завершена'}; $('#phaseText').textContent=phaseNames[S.phase]||''; $('#turnText').textContent=S.phase==='finished'?'Игра окончена':'Твой ход';
+  $('#market').innerHTML=S.orders.map((o,i)=>o?`<div class="order" data-order="${i}"><div class="type-icon">${goodsOf(o.type).icon}</div><div class="tag">${o.name}</div><div class="number">${o.total}</div><div class="bottom">${goodsOf(o.type).name}<br>по ${goodsOf(o.type).n} в коробку<br><strong>${o.total} : ${goodsOf(o.type).n} = ${o.boxes}</strong></div><div class="payout">+${o.coins} 🪙</div></div>`:`<div class="order empty"></div>`).join('');
+  $('#board').innerHTML=S.players[0].lanes.map((lane,i)=>{ const t=laneType(lane); if(!lane.length) return `<div class="lane empty ${selectedLane===i?'active':''}" data-lane="${i}"><div class="lane-title">Стол ${i+1}</div><div class="empty-icon">📦</div><div class="empty-sub">Пустой стол упаковки</div><div class="formula covered">Выбери карту и нажми сюда</div></div>`; return `<div class="lane ${selectedLane===i?'active':''}" data-lane="${i}"><div class="lane-title">Стол ${i+1}: ${goodsLabel(t)}</div><div class="lane-sub">${laneBoxes(lane)} коробок по ${goodsOf(t).n}</div><div class="groups">${lane.map(miniCard).join('')}</div><div class="formula">${laneFormula(lane)}</div></div>`; }).join('');
+  $('#aiBoard').innerHTML=S.players[1].lanes.map((lane,i)=>{ const t=laneType(lane); if(!lane.length) return `<div class="ai-lane"><div class="ai-num">—</div><div class="ai-mini">пусто</div></div>`; return `<div class="ai-lane"><div class="ai-num">${laneTotal(lane)}</div><div class="ai-mini">${goodsLabel(t)}</div><div class="ai-count">${laneBoxes(lane)} короб. по ${goodsOf(t).n}</div></div>`; }).join('');
+  $('#hand').innerHTML=S.players[0].hand.map((c,i)=>cardHtml(c,'hand',i)).join('');
+  $('#seedPanel').style.display=S.phase==='seed'?'block':'none'; $('#seedHand').innerHTML=S.seed.map((c,i)=>cardHtml(c,'seed',i)).join('');
+  $('#log').innerHTML=S.logs.map(x=>`<div>${x}</div>`).join('');
+  $('#seedBtn').disabled=S.phase!=='main'||S.finished; $('#removeBtn').disabled=S.phase!=='main'||selectedLane===null; $('#clearBtn').disabled=S.phase!=='main'||selectedLane===null; $('#offerBtn').disabled=!(S.phase==='main'&&selection?.source==='hand'); $('#passSeedBtn').disabled=!(S.phase==='seed'&&selection?.source==='seed'); $('#finishTurnBtn').disabled=S.phase!=='seed';
+  bind(); if(S.finished) showEnd(); else hideEnd(); save(); }
+function bind(){ $$('.game-card').forEach(el=>el.onclick=()=>doCard(el.dataset.source,+el.dataset.idx)); $$('.lane').forEach(el=>el.onclick=()=>clickLane(+el.dataset.lane)); $$('.order').forEach(el=>{const i=el.dataset.order; if(i!==undefined) el.onclick=()=>trySale(+i);}); }
+function applyCard(pnum,card,laneIdx){ const p=S.players[pnum]; if(card.kind==='market'){ S.orders=S.orders.map(o=>o?makeOrder():null); log((pnum?'Компьютер':'Игрок')+' сменил(а) все адреса доставки.'); return true; } if(card.kind==='raid'){ let other=S.players[1-pnum]; let candidates=other.lanes.map((lane,i)=>({lane,i,total:laneTotal(lane),cards:lane.filter(c=>c.kind==='goods').length})).filter(x=>x.cards); if(candidates.length){ candidates.sort((a,b)=>b.total-a.total); let l=other.lanes[candidates[0].i]; let idx=l.map(x=>x.kind).lastIndexOf('goods'); let removed=l.splice(idx,1)[0]; S.discard.push(removed); if(!l.some(c=>c.kind==='goods')) S.discard.push(...l.splice(0)); log((pnum?'Компьютер':'Игрок')+' задержал(а) посылку соперника.'); } else log('Задержка на складе: у соперника пока нет готовых коробок.'); return true; }
+ const lane=p.lanes[laneIdx]; if(!lane||!canPlant(card,lane)) return false; lane.push(card); return true; }
+function doCard(source,idx){ if(S.finished) return; if(source==='hand'&&S.phase!=='main') return; if(source==='seed'&&S.phase!=='seed') return; if(isSelected(source,idx)){selection=null; render(); return;} selection={source,idx}; const c=selectionCard(); if(c.kind==='market' || c.kind==='raid'){ const card=removeSelected(); applyCard(0,card,-1); S.discard.push(card); render(); return; } toast('Теперь нажми на стол упаковки.'); render(); }
+function clickLane(idx){ if(S.finished) return; const p=S.players[0]; let card=selectionCard(); if(card){ if(!canPlant(card,p.lanes[idx])) {toast('На один стол можно класть только один вид товара.'); return;} card=removeSelected(); applyCard(0,card,idx); selectedLane=idx; if(card.kind==='goods') log(`Игрок поставил коробку: ${goodsOf(card.type).n} ${goodsOf(card.type).item}.`); else log(`Игрок использовал карту «${SPECIALS[card.kind].name}».`); if(S.phase==='seed' && !S.seed.length) S.phase='main'; render(); return; }
+ if(S.phase==='main'){ selectedLane=idx; render(); } }
+function trySale(idx){ if(S.phase!=='main'){ toast('Сейчас нельзя выполнять заказ.'); return;} if(selection){toast('Сначала сними выбор карты.'); return;} if(selectedLane===null){toast('Сначала выбери стол упаковки, потом заказ.'); return;} const order=S.orders[idx]; if(!order) return; const lane=S.players[0].lanes[selectedLane]; const type=laneType(lane); if(!type){toast('Этот стол пустой.'); return;} if(type!==order.type || laneTotal(lane)!==order.total){toast('На столе должно быть ровно нужное количество именно этого товара.'); return;} logSale(0,selectedLane,order); selectedLane=null; refillOrders(); afterCheckWin(); render(); }
+function refillOrders(){ S.orders=S.orders.map(o=>o||makeOrder()); }
+function logSale(pnum,laneIdx,o){ let p=S.players[pnum],lane=p.lanes[laneIdx]; const formula=`${o.total} : ${goodsOf(o.type).n} = ${laneBoxes(lane)}`; p.coins+=o.coins; S.discard.push(...lane.splice(0)); S.orders[S.orders.findIndex(x=>x?.id===o.id)]=null; log(`${pnum?'Компьютер':'Игрок'} выполнил(а) заказ: ${formula}. +${o.coins} 🪙.`); }
+function removeTop(){ if(S.phase!=='main'||selectedLane===null) return; let l=S.players[0].lanes[selectedLane]; if(!l.length){toast('Стол пуст.'); return;} let c=l.pop(); S.discard.push(c); if(!l.some(x=>x.kind==='goods')) S.discard.push(...l.splice(0)); log('Игрок убрал верхнюю карту со стола.'); render(); }
+function clearLane(){ if(S.phase!=='main'||selectedLane===null) return; let l=S.players[0].lanes[selectedLane]; if(!l.length){toast('Стол и так пуст.'); return;} S.discard.push(...l.splice(0)); log('Игрок полностью освободил стол.'); render(); }
+function aiCanTakeGift(card){ return S.players[1].lanes.some(l=>canPlant(card,l)); }
+function aiPlant(card){ const p=S.players[1]; let best=-1,bestScore=-1; p.lanes.forEach((lane,i)=>{ if(!canPlant(card,lane)) return; let score=0; if(card.kind==='goods'){ const type=laneType(lane)||card.type; score += S.orders.some(o=>o&&o.type===type)?6:0; score += laneType(lane)===card.type?4:0; const tmp=[...lane,card]; S.orders.forEach(o=>{if(o&&o.type===type&&laneTotal(tmp)===o.total) score+=15;}); } else if(card.kind==='wild' || card.kind.startsWith('boost')) score+=5; else score+=3; if(score>bestScore){best=i; bestScore=score;} }); if(best<0) return false; applyCard(1,card,best); return true; }
+function offerHand(){ if(!(S.phase==='main'&&selection?.source==='hand')) return; const card=selectionCard(); if(card.kind==='market' || card.kind==='raid'){toast('Эту карту нельзя подарить прямо сейчас.'); return;} if(aiPlant(card)){ removeSelected(); log('Компьютер принял предложенную карту.'); toast('Соперник принял карту.'); } else toast('Компьютер отказался.'); render(); }
+function startSeed(){ if(S.phase!=='main') return; selection=null; selectedLane=null; S.phase='seed'; S.seed=[]; for(let i=0;i<2;i++){ const c=pullLucky(.44); if(c) S.seed.push(c); } log('Игрок открыл две находки на складе.'); render(); }
+function passSeed(){ if(!(S.phase==='seed'&&selection?.source==='seed')) return; const card=removeSelected(); if(aiPlant(card)){ log('Компьютер воспользовался переданной находкой.'); toast('Компьютер забрал карту.'); } else { S.discard.push(card); log('Находка никому не пригодилась и ушла в сброс.'); toast('Никто не взял карту.'); } render(); }
+function finishTurn(){ if(S.phase!=='seed'){toast('Сначала открой две находки.'); return;} if(S.seed.length){toast('Сначала разыграй или передай обе находки.'); return;} while(S.players[0].hand.length<5){ const c=pullLucky(.62); if(!c) break; S.players[0].hand.push(c);} S.phase='ai'; render(); setTimeout(aiTurn,500); }
+function afterCheckWin(){ if(S.players[0].coins>=S.goal || S.players[1].coins>=S.goal){ S.finished=true; S.phase='finished'; } }
+function chooseOrderForAI(){ const orders=S.orders.filter(Boolean); const p=S.players[1]; let best=null; p.lanes.forEach((lane,i)=>{ const type=laneType(lane), total=laneTotal(lane); orders.forEach(o=>{ if(o.type===type && o.total===total){ const score=o.coins*10+total; if(!best||score>best.score) best={lane:i,order:o,score}; } }); }); return best; }
+function aiUseHandSpecials(){ const p=S.players[1]; for(let i=0;i<p.hand.length;i++){ const c=p.hand[i]; if(c.kind==='market' && Math.random()<0.18){ p.hand.splice(i,1); applyCard(1,c,-1); S.discard.push(c); return true; } if(c.kind==='raid' && Math.random()<0.2){ p.hand.splice(i,1); applyCard(1,c,-1); S.discard.push(c); return true; } } return false; }
+function aiTurn(){ if(S.finished) return; const p=S.players[1]; log('Ход компьютера.'); let acted=false; for(let loop=0;loop<6;loop++){
+  let sale=chooseOrderForAI(); if(sale){ logSale(1,sale.lane,sale.order); refillOrders(); afterCheckWin(); acted=true; if(S.finished) break; continue; }
+  if(aiUseHandSpecials()){ acted=true; continue; }
+  let bestMove=null; p.hand.forEach((card,ci)=>{
+    p.lanes.forEach((lane,li)=>{ if(!canPlant(card,lane)) return; if(card.kind==='market'||card.kind==='raid') return; const tmp=[...lane,card]; const type=laneType(tmp); let score=1; S.orders.forEach(o=>{ if(o&&o.type===type){ if(laneTotal(tmp)===o.total) score+=20+o.coins; if(o.total>laneTotal(tmp) && (o.total-laneTotal(tmp))%goodsOf(type).n===0) score+=6; if(o.boxes===laneBoxes(tmp)) score+=3; }}); if(card.kind==='goods'&&laneType(lane)===card.type) score+=4; if(!bestMove || score>bestMove.score) bestMove={ci,li,score}; });
+  });
+  if(bestMove){ const c=p.hand.splice(bestMove.ci,1)[0]; applyCard(1,c,bestMove.li); acted=true; continue; }
+  break;
+ }
+ // AI seed stage
+ const seeds=[]; for(let i=0;i<2;i++){ const c=pull(); if(c) seeds.push(c); }
+ seeds.forEach(c=>{ if(!aiPlant(c)){ // maybe gift good to player if possible, else discard
+    const me=S.players[0]; let can=me.lanes.some(l=>canPlant(c,l)); if(can && Math.random()<0.45){ S.offer=c; S.phase='offers'; log('Компьютер предлагает тебе найденную карту.'); } else { S.discard.push(c); }
+ }});
+ while(p.hand.length<5){ const c=pull(); if(!c) break; p.hand.push(c);} if(S.phase!=='offers'){ S.phase='main'; log(acted?'Компьютер завершил ход.':'Компьютер почти ничего не смог сделать в этот ход.'); } afterCheckWin(); render(); }
+function answerGift(accept){ if(!S.offer) return; const c=S.offer; if(accept){ selection=null; // auto place? no, put to hand simpler? but maintain rule: not to hand. We'll place by player choosing lane via a temporary seed.
+   S.seed=[c]; S.phase='seed'; toast('Карта принята. Положи её сразу на стол.'); log('Игрок принял карту от компьютера.');
+ } else { S.discard.push(c); log('Игрок отказался от предложенной карты.'); S.phase='main'; }
+ S.offer=null; render(); }
+function showEnd(){ $('#overlay').classList.add('show'); const p=S.players[0].coins, a=S.players[1].coins; if(p>=S.goal && a>=S.goal){ $('#endTitle').textContent='Ничья!'; $('#endText').textContent=`Оба успели набрать по крайней мере ${S.goal} монет.`; }
+ else if(p>=S.goal){ $('#endTitle').textContent='Победа!'; $('#endText').textContent=`Отличная доставка! На твоём счету ${p} монет.`; }
+ else { $('#endTitle').textContent='Почти получилось'; $('#endText').textContent=`Компьютер набрал ${a} монет. Можно сыграть ещё и попытаться выиграть!`; }
+ }
+function hideEnd(){ $('#overlay').classList.remove('show'); }
+// controls
+$('#newBtn').onclick=()=>fresh(S?.goal||15); $('#shortBtn').onclick=()=>fresh(15); $('#longBtn').onclick=()=>fresh(33); $('#learnBtn').onclick=()=>{S.difficulty='learn'; render();}; $('#normalBtn').onclick=()=>{S.difficulty='normal'; render();}; $('#seedBtn').onclick=startSeed; $('#passSeedBtn').onclick=passSeed; $('#finishTurnBtn').onclick=finishTurn; $('#removeBtn').onclick=removeTop; $('#clearBtn').onclick=clearLane; $('#offerBtn').onclick=offerHand; $('#againBtn').onclick=()=>fresh(S.goal); $('#closeOverlayBtn').onclick=hideEnd; $('#declineGiftBtn').onclick=()=>answerGift(false);
+// keyboard-ish click for offered card
+$('#offerCard').onclick=()=>answerGift(true);
+// restore and render
+load(); if(!S.orders) fresh(15); render();
+// offer render hook
+const oldRender=render; render=function(){ oldRender(); $('#offerPanel').style.display=S.phase==='offers'&&S.offer?'block':'none'; $('#offerCard').innerHTML=S.offer?cardHtml(S.offer,'offer',0):''; if(S.phase==='offers'&&S.offer){ $('#offerCard .game-card').classList.remove('active'); $('#offerCard .game-card').style.cursor='pointer'; $('#offerCard .game-card').onclick=()=>answerGift(true); $('#phaseText').textContent='Компьютер предлагает тебе найденную карту'; $('#turnText').textContent='Твой выбор'; } if(S.phase==='main'){ $('#explain').textContent='Сначала выбери карту, потом нажми на стол упаковки. Для продажи: сначала стол, потом заказ.'; } else if(S.phase==='seed'){ $('#explain').textContent='Находки нельзя брать в руку: только сразу использовать или передать.'; } }
+render();
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
+}
+</script>
+</body>
+</html>

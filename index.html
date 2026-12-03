@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#225d6f"><meta name="description" content="МатКарта: математические тренажёры, микс уроков и игры. Собери свою математику.">
+<title>МатКарта — собери свою математику</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root {--ink:#193f48;--soft:#53717a;--blue:#245f71;--light:#eff7f7;--ivory:#fbfaf7;--coral:#df8358;--line:#dce7e5;--shadow:0 12px 35px #244e5e16}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(circle at 0% 5%,#e0f1ee,transparent 35%),radial-gradient(circle at 100% 20%,#fff0dd,transparent 32%),#f8f7f2}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eead65;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:24px 24px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:32px}
+.brand{display:flex;align-items:center;gap:13px}.brand img{width:53px;height:53px;border-radius:13px}.brand strong{display:block;font-size:23px;letter-spacing:-.7px}.brand small{font-size:12px;color:var(--soft)}
+.btn{border:1px solid #bad6d3;background:#fff;color:#245a63;border-radius:12px;font-weight:650;padding:11px 15px;box-shadow:0 2px 6px #14566112}.btn:hover{background:#e8f3f1}.btn.primary{background:#245f71;color:white;border:0}
+.hero{display:grid;grid-template-columns:1fr 240px;gap:20px;align-items:center;margin-bottom:27px}.hero h1{font-size:clamp(32px,5vw,51px);line-height:1.13;letter-spacing:-1.7px;margin:0 0 12px;font-weight:760}.hero .tag{font-weight:750;color:#377e89;letter-spacing:.09em;font-size:12px;margin:0 0 9px}.hero p{margin:0;color:var(--soft);max-width:620px;font-size:16px}
+.mapart{min-height:180px;border-radius:31px;background:linear-gradient(145deg,#d9eae8,#fcebd8);display:grid;place-items:center;box-shadow:var(--shadow);overflow:hidden}
+.mapart svg{width:100%;max-width:220px;height:auto}
+.tabs{display:flex;gap:7px;padding:6px;border-radius:17px;background:#e9efed;max-width:420px;margin:0 0 22px}.tab{border:0;border-radius:12px;padding:12px 16px;flex:1;background:transparent;color:#507079;font-weight:750}.tab[aria-selected=true]{background:white;color:#1b5160;box-shadow:0 2px 9px #0e4b5716}
+.panel[hidden]{display:none}.headline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}.headline h2{margin:0;font-size:23px;letter-spacing:-.5px}.muted{color:var(--soft);font-size:14px}.count{background:#e5f1ef;color:#226172;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:750}
+.section-info{margin:0 0 16px;max-width:750px;color:var(--soft);font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{display:flex;flex-direction:column;justify-content:space-between;min-height:151px;padding:18px;border:1px solid var(--line);border-radius:20px;background:#fffefa;box-shadow:0 8px 26px #244e5e0b;transition:transform .15s,box-shadow .15s;text-align:left;color:var(--ink);width:100%}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.card .eyebrow{display:flex;gap:7px;align-items:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:#5a838a}.card strong{display:block;font-size:20px;letter-spacing:-.45px;margin:11px 0 5px}.card p{margin:0 0 10px;color:var(--soft);font-size:13px}.arrow{align-self:flex-end;font-size:23px;color:#43818a;line-height:1}
+.card.mix{background:#f9f0e2;border-color:#efdec2}.card.mix .eyebrow{color:#a46b3f}.card.game{min-height:216px;background:linear-gradient(140deg,#ffffff,#f0faf7)}.card.game:nth-child(2){background:linear-gradient(140deg,#ffffff,#fcf4e9)}.game-visual{margin:11px 0 5px;display:flex;align-items:center;gap:11px}.shape{display:grid;place-items:center;font-size:26px;width:62px;height:62px;background:#ddede6;border:1px solid #cfe1dd;border-radius:16px}.shape.ochre{background:#f8e8d1;border-color:#ead6b9}.game-visual span:last-child{font-size:14px;color:var(--soft)}
+.notice{display:flex;align-items:flex-start;gap:9px;padding:13px 15px;margin-top:22px;border:1px solid #deebe8;border-radius:15px;color:#577780;background:#ffffffa8;font-size:13px}.notice b{color:#296371}
+.status{font-size:13px;color:var(--soft)}.skeleton{grid-column:1/-1;border-radius:17px;background:white;border:1px solid var(--line);padding:17px;color:var(--soft)}
+dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:18px;background:var(--ivory);box-shadow:0 20px 70px #173a4960}dialog::backdrop{background:#12333c9c}.viewer{height:min(91dvh,960px);display:flex;flex-direction:column}.viewerbar{display:flex;gap:10px;justify-content:space-between;align-items:center;background:white;border-bottom:1px solid var(--line);padding:9px 13px}.viewerbar strong{font-size:15px}.viewerbar .links{display:flex;gap:8px}.viewerbar a,.viewerbar button{font-size:13px;background:#eff6f5;padding:9px 12px;border:0;border-radius:10px;color:#255a65;font-weight:700}.viewerbar button{background:#215e6c;color:white}iframe{display:block;flex:1;width:100%;border:0;background:#fff}.noscript{padding:10px;background:white}
+#installHelp{width:min(470px,94vw);padding:22px}#installHelp h3{margin:0 0 13px}#installHelp p{color:var(--soft);line-height:1.5}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.mapart{display:none}.wrap{padding:16px 13px 40px}.top{margin-bottom:20px}.hero h1{font-size:37px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.card strong{font-size:17px}.card.game{min-height:194px}}
+@media (max-width:490px){.top{gap:7px}.brand img{width:44px;height:44px}.brand strong{font-size:20px}.brand small{font-size:11px}.btn{padding:8px 10px;font-size:12px}.hero{margin-bottom:22px}.hero h1{font-size:32px}.hero p{font-size:14px}.cards{gap:10px}.card{min-height:151px;padding:13px;border-radius:16px}.card strong{font-size:16px}.card p{font-size:12px}.headline h2{font-size:21px}.viewerbar a{display:none}.viewerbar button{font-size:12px;padding:8px}.viewer{height:100dvh}dialog{border-radius:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><img src="./icons/icon-192.png" width="53" height="53" alt="Логотип МатКарты"><div><strong>МатКарта</strong><small>Собери свою математику</small></div></div><button id="installBtn" class="btn" type="button">Установить приложение</button></header>
+<section class="hero"><div><p class="tag">ТВОЙ ПУТЬ В МАТЕМАТИКЕ</p><h1>Математика складывается<br>из понятных шагов.</h1><p>Тренируй один навык за раз, закрепляй его в игре и двигайся дальше в своём темпе. Здесь можно начать с любого урока.</p></div><div class="mapart" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none"><path d="M50 119L87 48L164 63L189 132L118 145L50 119Z" stroke="#639994" stroke-width="6" stroke-linejoin="round"/><path d="M87 48L118 145M164 63L118 145M50 119L164 63" stroke="#a4c5ba" stroke-width="4"/><circle cx="50" cy="119" r="19" fill="#fbe2b8"/><circle cx="87" cy="48" r="20" fill="#fafaf1"/><circle cx="164" cy="63" r="22" fill="#fcdfae"/><circle cx="118" cy="145" r="22" fill="#f7f7ef"/><circle cx="189" cy="132" r="18" fill="#d5ebe8"/><circle cx="50" cy="119" r="7" fill="#438582"/><circle cx="87" cy="48" r="7" fill="#438582"/><circle cx="164" cy="63" r="7" fill="#438582"/><circle cx="118" cy="145" r="7" fill="#438582"/><circle cx="189" cy="132" r="7" fill="#438582"/></svg></div></section>
+<nav class="tabs" aria-label="Разделы приложения"><button class="tab" type="button" data-tab="train" aria-selected="true">Тренажёры</button><button class="tab" type="button" data-tab="games" aria-selected="false">Игры</button></nav>
+<section id="panel-train" class="panel" aria-labelledby="training-title"><div class="headline"><h2 id="training-title">Тренажёры по урокам</h2><span id="lessonCount" class="count">Поиск уроков…</span></div><p class="section-info">Каталог находит готовые уроки из репозитория <a href="https://github.com/rulana/math" target="_blank" rel="noopener" style="text-decoration:underline">rulana/math</a>. Тренажёр «Микс уроков» добавлен отдельно. Содержание HTML-тренажёров не меняется.</p><div id="lessonList" class="cards" aria-live="polite"><div class="skeleton">Загружаем список тренажёров…</div></div><div id="catalogStatus" class="status" role="status" style="margin-top:13px"></div></section>
+<section id="panel-games" class="panel" hidden><div class="headline"><h2>Учимся через игру</h2><span class="count">2 игры</span></div><p class="section-info">Игры находятся внутри приложения и доступны без интернета после первой загрузки. У каждой свои правила, задания и соревнование с компьютером.</p><div class="cards"><a class="card game" href="./gorod-masterov.html"><div><div class="eyebrow">УМНОЖЕНИЕ</div><strong>Город мастеров</strong><div class="game-visual"><span class="shape">🏺</span><span>Создавай мастерские и выполняй заказы</span></div></div><span class="arrow" aria-hidden="true">↗</span></a><a class="card game" href="./sluzhba-dostavki.html"><div><div class="eyebrow">ДЕЛЕНИЕ</div><strong>Служба доставки</strong><div class="game-visual"><span class="shape ochre">📦</span><span>Собирай посылки и отправляй товары</span></div></div><span class="arrow" aria-hidden="true">↗</span></a></div></section>
+<div class="notice"><span aria-hidden="true">✦</span><span><b>Личный прогресс — следующий этап.</b> Пока это удобный каталог и две игры. Мы ещё не подключали общую статистику учеников, поэтому не будем показывать выдуманные «освоенные» навыки.</span></div>
+</div>
+<dialog id="trainerDialog" aria-label="Тренажёр"><div class="viewer"><div class="viewerbar"><strong id="viewerTitle">Тренажёр</strong><div class="links"><a id="openOriginal" target="_blank" rel="noopener">Открыть отдельно</a><button type="button" id="closeTrainer">← К каталогу</button></div></div><iframe id="trainerFrame" title="Тренажёр" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></dialog>
+<dialog id="installHelp"><h3>Как установить «МатКарту»</h3><p><strong>Android (Chrome или Samsung Internet):</strong> открой меню ⋮ и выбери «Установить приложение» или «Добавить на главный экран».</p><p><strong>iPhone (Safari):</strong> «Поделиться» → «На экран Домой».</p><p>Устанавливать нужно после размещения файлов приложения на GitHub Pages по HTTPS.</p><button class="btn primary" type="button" id="closeHelp">Понятно</button></dialog>
+<script>
+(()=>{'use strict';
+const REPO='rulana/math', TRAIN_BASE='https://rulana.github.io/math/';
+// Confirmed by the author: this trainer is the mixed-review module.
+const MIX_TRAINER={title:'Микс уроков',url:TRAIN_BASE+'mixed_section1',mix:true};
+const el=id=>document.getElementById(id);
+for(const tab of document.querySelectorAll('.tab')) tab.addEventListener('click',()=>{
+ const active=tab.dataset.tab;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===active)));
+ el('panel-train').hidden=active!=='train';el('panel-games').hidden=active!=='games';
+});
+const dialog=el('trainerDialog'), frame=el('trainerFrame');
+const close=()=>{dialog.close();frame.removeAttribute('src');};
+el('closeTrainer').addEventListener('click',close);
+dialog.addEventListener('close',()=>frame.removeAttribute('src'));
+function makeCard({num,title,url,mix=false}){
+ const b=document.createElement('button');b.type='button';b.className='card'+(mix?' mix':'');
+ const d=document.createElement('div');const tag=document.createElement('div');tag.className='eyebrow';tag.textContent=mix?'ПОВТОРЕНИЕ':'ПРАКТИКА';
+ const bold=document.createElement('strong');bold.textContent=title;const sub=document.createElement('p');sub.textContent=mix?'Задания из нескольких уроков':'Урок №'+num;
+ d.append(tag,bold,sub);const arrow=document.createElement('span');arrow.className='arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';b.append(d,arrow);
+ b.addEventListener('click',()=>openTrainer(url,title));return b;
+}
+function openTrainer(url,title){
+ // All links must remain on the confirmed training site.
+ try{const u=new URL(url);if(u.origin!==new URL(TRAIN_BASE).origin) return;}catch{return;}
+ el('viewerTitle').textContent=title;el('openOriginal').href=url;frame.title=title;
+ frame.src=url;
+ if(!dialog.open)dialog.showModal();
+}
+function normalise(data){
+ if(!Array.isArray(data))return null;
+ const byNum=new Map();let mix=null;
+ for(const row of data){
+  if(!row||typeof row.path!=='string') continue;
+  const path=row.path;
+  const seg=path.split('/');
+  const lessonPart=seg.find(x=>/^(\d+)_urok(?:\.html?)?$/i.test(x));
+  if(lessonPart){
+   const n=parseInt(lessonPart.match(/^(\d+)_urok/i)[1],10);
+   if(n>=1&&n<=250)byNum.set(n,{num:n,title:'Тренажёр '+n,url:TRAIN_BASE+n+'_urok'});
+  }
+  // Includes folder names as well as HTML files; preserve actual path when found.
+  const matched=/^(.*?)(?:mix|miks|mixed|микс|смешан|povtor|repeat)(.*)$/i.test(path);
+  if(!lessonPart && matched && (path.endsWith('.html')||path.endsWith('.htm')||path.endsWith('/index.html')||row.type==='tree')){
+   let finalPath=path.endsWith('/index.html')?path.slice(0,-10):path;
+   if(!finalPath.endsWith('.html')&&!finalPath.endsWith('.htm')&&!finalPath.endsWith('/')) finalPath+='/';
+   // Skip guessed matches in deeply nested assets.
+   if(!mix||finalPath.split('/').length<mix.path.split('/').length){mix={title:'Микс уроков',url:TRAIN_BASE+finalPath.split('/').map(encodeURIComponent).join('/'),path:finalPath};}
+  }
+ }
+ return {lessons:[...byNum.values()].sort((a,b)=>a.num-b.num),mix};
+}
+function render(list,source){
+ const target=el('lessonList');target.replaceChildren();
+ if(list.lessons.length===0)list.lessons=[{num:1,title:'Тренажёр 1',url:TRAIN_BASE+'1_urok'}];
+ list.lessons.forEach(lesson=>target.append(makeCard(lesson)));
+ // Keep the author's exact link even when GitHub API is blocked or cached data is old.
+ target.append(makeCard(MIX_TRAINER));
+ el('lessonCount').textContent=list.lessons.length+' '+(list.lessons.length%10===1 && list.lessons.length%100!==11?'урок':([2,3,4].includes(list.lessons.length%10) && ![12,13,14].includes(list.lessons.length%100)?'урока':'уроков'));
+ if(source==='live'){el('catalogStatus').textContent='Каталог уроков найден в GitHub; «Микс уроков» добавлен по ссылке автора.';}
+ else if(source==='cached'){el('catalogStatus').textContent='Показан сохранённый список уроков и «Микс уроков». Для обновления списка понадобится интернет.';}
+ else{el('catalogStatus').textContent='Не удалось получить список файлов из GitHub: доступны подтверждённые ссылки на первый урок и «Микс уроков». Остальные уроки появятся при доступе к репозиторию.';}
+}
+async function load(){
+ let saved=null;try{const raw=localStorage.getItem('matkarta_catalog_v1');if(raw)saved=JSON.parse(raw);}catch{}
+ if(saved&&saved.lessons)render(saved,'cached');
+ else render({lessons:[],mix:MIX_TRAINER},'fallback');
+ const urls=[`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`,`https://api.github.com/repos/${REPO}/git/trees/master?recursive=1`];
+ for(const api of urls){try{
+  const c=new AbortController();const timeout=setTimeout(()=>c.abort(),8500);
+  const response=await fetch(api,{headers:{Accept:'application/vnd.github+json'},signal:c.signal});clearTimeout(timeout);
+  if(!response.ok) continue;
+  const data=await response.json();const parsed=normalise(data.tree);
+  if(parsed && parsed.lessons.length>0){render(parsed,'live');try{localStorage.setItem('matkarta_catalog_v1',JSON.stringify(parsed));}catch{};return;}
+ }catch{}}
+ // The initial fallback remains usable when the API fails.
+ if(!saved)render({lessons:[],mix:MIX_TRAINER},'fallback');
+}
+load();
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+el('installBtn').addEventListener('click',async()=>{if(deferredPrompt){let p=deferredPrompt;deferredPrompt=null;p.prompt();try{await p.userChoice;}catch{}return;}el('installHelp').showModal();});
+el('closeHelp').addEventListener('click',()=>el('installHelp').close());
+if(window.matchMedia('(display-mode:standalone)').matches||navigator.standalone){el('installBtn').textContent='Приложение установлено';el('installBtn').disabled=true;}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));}
+})();
+</script>
+</body>
+</html>
