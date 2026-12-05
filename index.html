@@ -152,7 +152,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 const base='https://rulana.github.io/math/';
 const byId=id=>document.getElementById(id);
 const lessons=[
-{id:1,title:'Таблица умножения',section:'Умножение',summary:'Учим и закрепляем произведения от 2 до 9.',extras:['relax','game','delivery']},
+{id:1,title:'Таблица умножения',section:'Умножение',summary:'Учим и закрепляем произведения от 2 до 9.',extras:['relax','game']},
 {id:2,title:'Умножение столбиком без переноса',section:'Умножение',summary:'Умножаем по разрядам без переноса десятка.'},
 {id:3,title:'Умножение столбиком с переносом',section:'Умножение',summary:'Разбираемся, как переносить десятки.'},
 {id:4,title:'Умножение на десятки',section:'Умножение',summary:'Умножаем на 20, 30, …, 90 и записываем сразу итоговый ответ.'},
@@ -204,7 +204,7 @@ function makeLessonCard(lesson){
  const n=String(lesson.id).padStart(2,'0');
  button.innerHTML='<span class="lesson-number">'+n+'</span><span class="lesson-info"><strong></strong><small></small></span><span class="chevron" aria-hidden="true">→</span>';
  button.querySelector('strong').textContent=lesson.title;
- const desc=lesson.id===1?'Видео · Карточки · Тренажёр · Игры':lesson.id===6?'Видео · Карточки · Тренажёр · Игра':'Видео · Карточки · Тренажёр';
+ const desc=lesson.id===1?'Видео · Карточки · Тренажёр · Игра':lesson.id===6?'Видео · Карточки · Тренажёр · Игра':'Видео · Карточки · Тренажёр';
  button.querySelector('small').textContent=desc;
  button.addEventListener('click',()=>{location.hash='lesson/'+lesson.id;});
  return button;
