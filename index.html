@@ -91,37 +91,13 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 
 .lesson-video{display:block;width:100%;aspect-ratio:16/9;max-height:80dvh;object-fit:contain;background:#142b31;border:1px solid #dee8e5;border-radius:20px;box-shadow:var(--shadow)}
 @media(max-width:490px){.lesson-video{border-radius:13px}}
-/* The home-only progress mark shares the header background. */
-.top.home-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
-.skill-brain{display:block;width:clamp(72px,9vw,108px);height:auto;pointer-events:none;justify-self:end}
-.skill-brain .earned{fill:url(#skill-blue);stroke:#76baff;stroke-width:6;stroke-linejoin:round}
-.skill-brain .skill-name{fill:#737777;font-family:Arial,sans-serif;font-weight:400;text-anchor:middle;dominant-baseline:central}
-.skill-brain .earned + .skill-name{fill:white}
-.skill-brain .new-skill{animation:skill-light 1s ease-out}
-@keyframes skill-light{from{filter:brightness(1.7)}to{filter:brightness(1)}}
-@media(max-width:520px){.top.home-top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand brain' 'install brain';gap:7px 12px}.home-top .brand{grid-area:brand}.home-top #installBtn{grid-area:install;justify-self:start}.home-top .skill-brain{grid-area:brain;align-self:start}}
-@media(prefers-reduced-motion:reduce){.skill-brain .new-skill{animation:none}}
 </style>
-<script src="./skill-progress.js" defer></script>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#home" aria-label="МатКарта — к списку уроков"><img src="./icons/icon-192.png" width="53" height="53" alt=""><span><strong>МатКарта</strong><small>Собери свою математику</small></span></a>
   <button id="installBtn" class="btn" type="button">Установить МатКарту</button>
-  <svg id="skillBrain" class="skill-brain" width="108" height="73" viewBox="52 16 1440 1000" role="img" aria-label="Карта освоенных навыков" focusable="false" hidden>
-    <defs><linearGradient id="skill-blue" x2="0.22" y2="1"><stop stop-color="#83caff"/><stop offset=".23" stop-color="#287dff"/><stop offset="1" stop-color="#124ada"/></linearGradient></defs>
-    <image href="./icons/skill-brain.webp" width="1536" height="1024"/>
-    <path data-skill="1" data-label="778 954 14" d="M751,901 763,903 773,913 784,913 796,904 806,902 815,908 826,916 837,922 848,925 853,931 853,943 861,954 862,964 855,976 850,986 842,992 830,996 817,998 803,999 791,1000 778,1000 766,1000 753,999 740,997 726,995 715,992 706,986 700,975 696,964 695,954 703,943 704,931 707,923 721,922 733,918 742,909Z" display="none"/>
-    <path data-skill="2" data-label="636 946 14" d="M655,897 664,900 673,909 681,916 689,922 699,928 704,937 698,947 692,956 692,966 700,975 701,984 694,986 683,984 671,980 660,977 649,976 639,976 628,977 617,979 605,982 593,984 583,985 574,981 568,974 567,962 572,953 581,945 579,934 580,926 588,921 598,914 607,909 616,908 626,912 636,912 645,904Z" display="none"/>
-    <path data-skill="3" data-label="511 948 14" d="M532,897 541,898 550,905 558,913 566,920 573,927 579,936 578,945 570,954 564,963 566,973 570,982 569,988 560,991 548,992 536,993 525,993 514,992 504,991 493,990 482,987 472,984 461,979 452,972 445,964 440,954 439,944 445,936 453,928 461,920 468,911 475,906 485,905 495,909 505,914 514,913 523,905Z" display="none"/>
-    <path data-skill="4" data-label="664 846 13" d="M662,799 678,802 692,815 706,827 716,841 710,857 698,871 705,888 718,902 711,919 695,922 678,912 665,899 660,885 661,867 648,859 658,869 659,886 646,899 632,911 616,906 599,910 584,922 566,919 554,904 561,888 570,873 562,857 567,844 582,830 599,824 615,833 625,847 620,839 617,820 626,805 642,806Z" display="none"/>
-    <path data-skill="5" data-label="781 862 14" d="M806,806 820,809 831,818 842,826 845,836 844,849 853,860 862,872 856,883 845,894 842,906 841,918 831,919 820,908 809,899 797,903 785,911 773,908 761,901 749,900 738,909 727,918 718,916 719,903 713,891 702,881 701,869 711,857 718,847 716,833 722,826 734,818 745,810 758,812 770,820 782,822 794,814Z" display="none"/>
-    <path data-skill="6" data-label="920 946 14" d="M904,897 915,898 925,904 933,912 943,913 954,911 963,914 973,921 979,927 975,938 979,947 988,954 992,964 990,974 984,982 975,985 964,984 953,982 941,979 929,977 918,976 907,976 896,978 886,980 874,984 862,987 854,984 858,975 864,965 863,956 858,946 854,935 858,927 868,923 878,917 886,908 895,901Z" display="none"/>
-    <path data-skill="7" data-label="965 876 10" d="M900,801 919,804 938,805 948,816 951,835 947,848 954,837 971,827 987,836 1002,846 1011,858 1023,872 1028,887 1012,899 1000,910 984,923 968,915 952,910 935,910 921,900 911,884 915,867 923,859 909,871 912,889 902,897 884,906 872,919 853,921 842,907 851,892 863,878 857,860 845,846 853,830 870,824 885,811Z" display="none"/>
-    <path data-skill="8" data-label="1044 947 14" d="M1019,897 1029,900 1038,907 1047,912 1056,911 1066,909 1076,909 1083,917 1091,923 1101,925 1111,929 1117,938 1118,948 1113,957 1105,965 1097,972 1087,977 1077,981 1066,985 1056,988 1046,989 1035,991 1025,991 1013,991 1001,991 990,989 987,984 991,976 996,966 992,958 983,950 979,941 981,932 987,925 994,918 1003,911 1011,902Z" display="none"/>
-    <path data-skill="9" data-label="1109 887 13" d="M1118,830 1129,833 1139,840 1148,849 1151,858 1148,869 1152,880 1164,886 1170,895 1168,906 1159,915 1159,926 1164,936 1160,943 1146,946 1133,951 1123,952 1119,943 1115,930 1106,924 1093,923 1084,916 1076,906 1065,907 1053,910 1043,908 1033,901 1028,891 1030,880 1035,872 1047,869 1057,863 1066,855 1077,852 1090,853 1100,849 1107,838Z" display="none"/>
-  </svg>
 </header>
 
 <main>
@@ -254,55 +230,7 @@ function resetFrame(){
  if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}
  if(lastFrameUrl){byId('activityFrame').removeAttribute('src');lastFrameUrl='';}
 }
-const skillBrain=byId('skillBrain');
-const skillTiles=[...skillBrain.querySelectorAll('[data-skill]')];
-// Use the catalogue titles so the miniature labels follow lesson renames.
-for(const tile of skillTiles){
- const lesson=all.get(tile.dataset.skill);
- const [x,y,size]=tile.dataset.label.split(' ').map(Number);
- const lines=[];
- for(const word of lesson.title.match(/(?:(?:на|без|с|в)\s+)?\S+/gu)){
-  const last=lines.length-1;
-  if(last>=0 && lines[last].length+1+word.length<=14)lines[last]+=' '+word;
-  else lines.push(word);
- }
- const label=document.createElementNS(skillBrain.namespaceURI,'text');
- label.setAttribute('class','skill-name');
- label.setAttribute('font-size',size);
- label.setAttribute('aria-hidden','true');
- lines.forEach((line,i)=>{
-  const span=document.createElementNS(skillBrain.namespaceURI,'tspan');
-  span.setAttribute('x',x);
-  span.setAttribute('y',y+(i-(lines.length-1)/2)*(size+2));
-  span.textContent=(i?' ':'')+line;
-  label.append(span);
- });
- tile.after(label);
-}
-let shownProfile;
-function refreshSkillBrain(){
- const progress=window.MatKartaProgress;
- if(!progress || skillBrain.hasAttribute('hidden'))return;
- const profile=progress.current();
- let count=0;
- for(const tile of skillTiles){
-  const earned=progress.mastered(profile,Number(tile.dataset.skill));
-  const newlyEarned=earned && !tile.classList.contains('earned') && profile===shownProfile;
-  tile.classList.toggle('earned',earned);
-  tile.classList.toggle('new-skill',newlyEarned);
-  if(earned){tile.removeAttribute('display');count++;}else{tile.setAttribute('display','none');}
- }
- shownProfile=profile;
- skillBrain.setAttribute('aria-label','Освоено навыков: '+count+' из '+skillTiles.length);
-}
-window.addEventListener('DOMContentLoaded',refreshSkillBrain);
-window.addEventListener('pageshow',refreshSkillBrain);
-window.addEventListener('storage',event=>{if(window.MatKartaProgress?.isProgressKey(event.key))refreshSkillBrain();});
 function showPage(name){
- const home=name==='homeView';
- skillBrain.toggleAttribute('hidden',!home);
- skillBrain.closest('header').classList.toggle('home-top',home);
- if(home)refreshSkillBrain();
  ['homeView','lessonView','activityView'].forEach(id=>byId(id).hidden=(id!==name));
  document.title=(name==='homeView'?'МатКарта — собери свою математику':name==='lessonView'?byId('lessonTitle').textContent+' — МатКарта':byId('activityTitle').textContent+' — МатКарта');
  window.scrollTo(0,0);
