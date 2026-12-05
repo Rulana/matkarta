@@ -58,7 +58,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .summary .todo ul{margin:8px 0 0;padding-left:20px;font-variant-numeric:tabular-nums}
 .summary .closing{margin-top:16px;font-weight:600;font-size:18px}
 .summary .actions{display:flex;justify-content:center;margin-top:16px}
-</style></head><body>
+</style><script src="./skill-progress.js" defer></script>
+</head><body>
 <div class="wrap">
   <h1>Умножение в столбик</h1>
   <div class="card" id="app"></div>
@@ -198,7 +199,9 @@ function startScreen(){
   const go = () => {
     const v = nm.value.trim();
     if (!v){ fb.className = "fb bad"; fb.textContent = "Напиши имя."; return; }
-    playerName = v; restart();
+    playerName = v;
+    window.MatKartaProgress?.begin(playerName);
+    restart();
   };
   document.getElementById("go").addEventListener("click", go);
   nm.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
@@ -220,6 +223,7 @@ function next(){
 
 function renderSummary(){
   const pass = firstTry === total;
+  if (pass && firstTry === 15) window.MatKartaProgress?.complete(playerName, 5);
   const missedBlock = missed.length
     ? `<div class="todo">Повторить:<ul>${missed.map(m => `<li>${m}</li>`).join("")}</ul></div>` : "";
   app.innerHTML = `

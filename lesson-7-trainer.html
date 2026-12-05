@@ -116,6 +116,7 @@
   .done .check { font-size: 56px; color: var(--ok); }
   .done p { font-size: 18px; }
 </style>
+<script src="./skill-progress.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -503,6 +504,7 @@
 
   function finish() {
     const pass = firstTry === TOTAL;
+    if (pass && firstTry === 15) window.MatKartaProgress?.complete(playerName, 7);
     let text = `Сразу решено: ${firstTry} из ${TOTAL}. `;
     text += pass
       ? "Все примеры решены без ошибок. Отлично!"
@@ -521,6 +523,7 @@
       return;
     }
     playerName = v;
+    window.MatKartaProgress?.begin(playerName);
     document.getElementById("start").style.display = "none";
     restart();
   }
