@@ -1,0 +1,49 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Урок 7 · Пошаговый разбор</title><style>
+:root{--ink:#203b45;--muted:#607c82;--bg:#f4f6f2;--blue:#327c92;--gold:#eab874;--line:#cbd9d5}
+*{box-sizing:border-box}body{margin:0;padding:24px 12px 40px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(circle at 0% 0%,#dcefeb,transparent 58%),var(--bg)}
+.wrap{max-width:660px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(23px,4vw,32px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 7px}.intro{font-size:15px;color:var(--muted);margin:0 0 20px}
+.card{background:white;border:1px solid #dfe8e4;border-radius:22px;padding:24px;box-shadow:0 8px 35px #214c4c0e}
+.stepbadge{font-size:13px;font-weight:750;color:#347e84;letter-spacing:.05em}.steptitle{font-size:23px;margin:12px 0 8px;letter-spacing:-.03em}.explanation{font-size:16px;line-height:1.55;min-height:77px;max-width:530px;color:#425962}
+.visual{border:1px solid #dfe8e8;background:#fbfdfc;border-radius:17px;padding:16px;margin:15px auto 22px;display:grid;place-items:center;min-height:208px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),47px);grid-template-rows:repeat(5,42px);font-size:24px;line-height:1;font-weight:680;letter-spacing:0;font-variant-numeric:tabular-nums}
+.cell{display:grid;place-items:center;min-height:42px;width:47px;animation:show .23s ease both}.cell.divider{border-right:3px solid #3c6068}.cell.hrule{border-bottom:3px solid #3c6068}.cell.given{color:#1e4450}.cell.filled{color:#266f91;background:#e6f4f6}.cell:last-child{border-radius:0 0 8px 0}
+.note{font-size:13px;color:#55747c;text-align:center;margin-top:8px;min-height:18px}
+.progress{display:flex;gap:7px;justify-content:center;margin:15px 0 19px}.progress span{width:9px;height:9px;border-radius:50%;background:#cbdcd7}.progress span.active{background:#318e94}
+.actions{display:flex;justify-content:space-between;gap:10px}.actions button{font:inherit;font-weight:750;border:none;padding:12px 18px;border-radius:12px;background:#256d79;color:#fff;cursor:pointer;min-width:120px}.actions button.secondary{background:#ecf3f1;color:#34656b}.actions button:disabled{opacity:.35;cursor:default}
+.after{margin-top:16px;padding:14px 18px;border-radius:14px;background:#e9f2ee;color:#365f60;font-size:14px}
+@keyframes show{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:440px){.card{padding:18px 14px}.grid{grid-template-columns:repeat(var(--cols),40px);grid-template-rows:repeat(5,40px);font-size:22px}.cell{width:40px;height:40px}.visual{padding:10px}.explanation{min-height:100px}}
+</style></head>
+<body><main class="wrap"><div class="eyebrow">МатКарта · Урок 7</div><h1>Сносим следующую цифру</h1><p class="intro">Учимся выполнять два шага деления и записывать ноль в частном.</p>
+<section class="card"><div id="stepBadge" class="stepbadge"></div><h2 class="steptitle" id="stepTitle"></h2><p class="explanation" id="stepText"></p>
+<div class="visual"><div><div id="grid" class="grid" role="img" aria-label="Запись деления уголком"></div><div id="note" class="note"></div></div></div>
+<div class="progress" id="progress"></div><div class="actions"><button id="prev" class="secondary">Назад</button><button id="next">Далее</button></div></section>
+<p class="after">Это пошаговое интерактивное объяснение. Видеоурок с озвучкой будет добавлен отдельно.</p>
+</main><script>
+const slides=[{"title":"Когда одного шага мало","text":"В примере 56 : 4 частное состоит из двух цифр. Значит, деление придётся выполнить в два шага.","rows":["56","","","",""],"q":"","note":"56 : 4"},{"title":"Первый шаг: 5 делим на 4","text":"В числе 56 первая цифра 5 не меньше делителя 4. Подбираем 1 и пишем её в частном.","rows":["56","","","",""],"q":"1","note":"5 : 4 → первая цифра частного 1"},{"title":"Умножаем и вычитаем","text":"1 × 4 = 4. Записываем 4 под цифрой 5. Вычитаем 5 − 4 = 1.","rows":["56","4 ","1 ","",""],"q":"1","note":"После первого шага остался 1"},{"title":"Сносим следующую цифру","text":"Рядом с оставшейся единицей записываем следующую цифру делимого — 6. Получаем 16.","rows":["56","4 ","16","",""],"q":"1","note":"1 десяток и 6 единиц → 16"},{"title":"Делим снова","text":"16 : 4 = 4. Пишем вторую цифру частного 4. Теперь ответ — 14.","rows":["56","4 ","16","",""],"q":"14","note":"4 × 4 = 16"},{"title":"Проверяем второй шаг","text":"Под числом 16 записываем 16 и вычитаем. Получилось 0 — все цифры делимого использованы.","rows":["56","4 ","16","16"," 0"],"q":"14","note":"56 : 4 = 14"},{"title":"А что, если получился ноль?","text":"Например, 120 : 4 = 30. После деления 12 : 4 = 3 сносим 0. Ноль меньше 4, поэтому в частном обязательно пишем 0.","rows":["120","12 ","  0","  0","  0"],"q":"30","note":"Нельзя пропускать ноль в частном"},{"title":"Попробуй сам","text":"Реши уголком 84 : 3. Снеси вторую цифру, получи частное из двух цифр и проверь вычитанием. Затем приступай к тренажёру.","rows":["56","4 ","16","16"," 0"],"q":"14","note":"Вся последовательность: дели → умножай → вычитай → сноси"}], div="4", initial="56";
+const n=2; let index=0;
+const el=id=>document.getElementById(id);
+function render(){
+ const s=slides[index];el("stepBadge").textContent="ШАГ "+(index+1)+" / "+slides.length;
+ el("stepTitle").textContent=s.title;el("stepText").textContent=s.text;el("note").textContent=s.note;
+ const g=el("grid");g.innerHTML="";g.style.setProperty("--cols",n+2);
+ for(let r=0;r<5;r++)for(let c=0;c<n+2;c++){
+  const cell=document.createElement("span");cell.className="cell";
+  if(c===n-1)cell.classList.add("divider");
+  if(r===0&&c===n)cell.classList.add("hrule");
+  let value="";
+  if(r===0&&c<n){value=initial[c];cell.classList.add("given");}
+  if(r===0&&c===n){value=div;cell.classList.add("given");}
+  if(r>0&&c<n){value=(s.rows[r]||"").padEnd(n," ")[c]||"";if(value.trim())cell.classList.add("filled");}
+  if(r===1&&c>=n){value=s.q[c-n]||"";if(value)cell.classList.add("filled");}
+  cell.textContent=value===" "?"":value;
+  g.appendChild(cell);
+ }
+ el("progress").innerHTML=slides.map((_,k)=>'<span class="'+(k===index?"active":"")+'"></span>').join("");
+ el("prev").disabled=index===0;el("next").textContent=index===slides.length-1?"С начала":"Далее";
+}
+el("prev").addEventListener("click",()=>{index=Math.max(0,index-1);render();});
+el("next").addEventListener("click",()=>{index=index===slides.length-1?0:index+1;render();});
+render();
+</script></body></html>
