@@ -1,6 +1,6 @@
 /* МатКарта: offline cache only for app shell and packaged games.
    Remote math trainers stay online until their files are migrated into the app. */
-const CACHE='matkarta-shell-v9';
+const CACHE='matkarta-shell-v10';
 const FILES=['./','./index.html','./manifest.webmanifest','./favicon.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./gorod-masterov.html','./sluzhba-dostavki.html','./ozhivlenie_tsifr.html'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
