@@ -175,7 +175,11 @@ mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Смешанный тр�
 };
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
- const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение с голосом Светланы.',ready:true,url:'./lesson-3-video.mp4'}:lesson.id===4?{...names.video,desc:'Умножение на десятки. Цифры появляются в нужных разрядах, голос Светланы.',ready:true,url:'./lesson-4-video.mp4'}:lesson.id===5?{...names.video,desc:'Умножение на двузначное число: два промежуточных произведения, переносы, сложение. Голос Светланы.',ready:true,url:'./lesson-5-video.mp4'}:names.video;
+ const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение с голосом Светланы.',ready:true,url:'./lesson-3-video.mp4'}:lesson.id===4?{...names.video,desc:'Умножение на десятки. Цифры появляются в нужных разрядах, голос Светланы.',ready:true,url:'./lesson-4-video.mp4'}:lesson.id===5?{...names.video,desc:'Умножение на двузначное число: два промежуточных произведения, переносы, сложение. Голос Светланы.',ready:true,url:'./lesson-5-video.mp4'}:lesson.id===6?{...names.video,desc:'Первый шаг деления уголком: как выбрать частное, умножить и вычесть. Голос Светланы.',ready:true,url:'./lesson-6-video.mp4'}
+ :lesson.id===7?{...names.video,desc:'Два шага деления: сносим следующую цифру и записываем ноль в частном. Голос Светланы.',ready:true,url:'./lesson-7-video.mp4'}
+ :lesson.id===8?{...names.video,desc:'Деление с остатком: подбор частного, вычитание, проверка остатка. Голос Светланы.',ready:true,url:'./lesson-8-video.mp4'}
+ :lesson.id===9?{...names.video,desc:'Деление на двузначное число: подбор частного и проверка остатка. Голос Светланы.',ready:true,url:'./lesson-9-video.mp4'}
+ :names.video;
  const trainerUrl=lesson.id===5?'./lesson-5-trainer.html'
   :lesson.id===6?'./lesson-6-trainer.html'
   :lesson.id===7?'./lesson-7-trainer.html'
@@ -194,7 +198,7 @@ function makeLessonCard(lesson){
  const n=String(lesson.id).padStart(2,'0');
  button.innerHTML='<span class="lesson-number">'+n+'</span><span class="lesson-info"><strong></strong><small></small></span><span class="chevron" aria-hidden="true">→</span>';
  button.querySelector('strong').textContent=lesson.title;
- const desc=lesson.id===1?'Видео · Тренажёр · Разминка · 2 игры':lesson.id<=5?'Видео · Тренажёр':lesson.id===6?'Разбор · Тренажёр · Игра':lesson.id===7?'Разбор · Тренажёр':'Тренажёр';
+ const desc=lesson.id===1?'Видео · Тренажёр · Разминка · 2 игры':lesson.id===6?'Видео · Тренажёр · Разбор · Игра':lesson.id===7?'Видео · Тренажёр · Разбор':'Видео · Тренажёр';
  button.querySelector('small').textContent=desc;
  button.addEventListener('click',()=>{location.hash='lesson/'+lesson.id;});
  return button;
