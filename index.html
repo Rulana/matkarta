@@ -103,7 +103,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 <main>
 <section id="homeView" class="view">
   <div class="welcome">
-    <div><p class="overline">МАТКАРТА · ВЫЧИСЛЕНИЯ</p><h1>Один урок.<br>Всё необходимое внутри.</h1><p>Сначала посмотри короткое видео с анимацией, затем потренируйся. Если возникнут трудности, открой пошаговый разбор. Можно возвращаться к объяснению в любой момент.</p></div>
+    <div><p class="overline">МАТКАРТА · ВЫЧИСЛЕНИЯ</p><h1>Один урок.<br>Всё необходимое внутри.</h1><p>Выбирай, как тебе удобнее учиться: смотри видео с озвучкой или листай карточки с объяснением. Можно использовать оба способа, а затем закрепить навык в тренажёре.</p></div>
     <div class="welcome-mark" aria-hidden="true">×</div>
   </div>
   <section class="lesson-section" aria-labelledby="multiplicationTitle">
@@ -128,7 +128,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
   <p class="lesson-description" id="lessonDescription"></p>
   <h2 class="resource-heading">Как освоить навык?</h2>
   <div class="resource-grid" id="resourceGrid"></div>
-  <p class="lesson-footnote">Рекомендуемый путь: видео → тренажёр. Пошаговый разбор — дополнительная помощь при затруднениях.</p>
+  <p class="lesson-footnote">Можно начать с видео, карточек или посмотреть оба объяснения. Тренажёр поможет проверить, освоен ли навык.</p>
 </section>
 
 <section id="activityView" class="view" hidden>
@@ -167,7 +167,7 @@ const all=new Map(lessons.map(l=>[String(l.id),l]));all.set('review',review);
 const names={
 video:{tag:'ОБЪЯСНЕНИЕ',title:'Видеоурок',symbol:'▷',desc:'Видео добавим сюда, когда оно будет готово.',ready:false},
 trainer:{tag:'ПРАКТИКА',title:'Тренажёр',symbol:'✎',desc:'Закрепить навык на заданиях.',ready:true},
-guide:{tag:'ПОШАГОВЫЙ РАЗБОР',title:'Объяснение на примере',symbol:'▤',desc:'Понятное объяснение с последовательным появлением цифр.',ready:true},
+guide:{tag:'ЧИТАЙ И РАЗБИРАЙСЯ',title:'Карточки с объяснениями',symbol:'▤',desc:'Математические схемы и короткие пояснения шаг за шагом. Можно листать в своём темпе.',ready:true},
 relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Заполняй кратные и оживляй цифры цветом.',url:'./ozhivlenie_tsifr.html',ready:true},
 game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html',ready:true},
 delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html',ready:true},
@@ -186,8 +186,14 @@ function activities(lesson){
   :lesson.id===8?base+'7_urok.html'
   :lesson.id===9?base+'8_urok.html'
   :base+lesson.id+'_urok.html';
- const arr=[{key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}];
- if(lesson.id===6||lesson.id===7)arr.push({key:'guide',...names.guide,url:'./lesson-'+lesson.id+'-guide.html'});
+ const guideUrl=(lesson.id===6||lesson.id===7)
+   ? './lesson-'+lesson.id+'-guide.html'
+   : './lesson-cards.html?lesson='+lesson.id;
+ const arr=[
+   {key:'video',...video},
+   {key:'guide',...names.guide,url:guideUrl},
+   {key:'trainer',...names.trainer,url:trainerUrl}
+ ];
  for(const key of (lesson.extras||[]))arr.push({key,...names[key]});
  return arr;
 }
@@ -198,7 +204,7 @@ function makeLessonCard(lesson){
  const n=String(lesson.id).padStart(2,'0');
  button.innerHTML='<span class="lesson-number">'+n+'</span><span class="lesson-info"><strong></strong><small></small></span><span class="chevron" aria-hidden="true">→</span>';
  button.querySelector('strong').textContent=lesson.title;
- const desc=lesson.id===1?'Видео · Тренажёр · Разминка · 2 игры':lesson.id===6?'Видео · Тренажёр · Разбор · Игра':lesson.id===7?'Видео · Тренажёр · Разбор':'Видео · Тренажёр';
+ const desc=lesson.id===1?'Видео · Карточки · Тренажёр · Игры':lesson.id===6?'Видео · Карточки · Тренажёр · Игра':'Видео · Карточки · Тренажёр';
  button.querySelector('small').textContent=desc;
  button.addEventListener('click',()=>{location.hash='lesson/'+lesson.id;});
  return button;
