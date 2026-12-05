@@ -1,0 +1,49 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Урок 6 · Пошаговый разбор</title><style>
+:root{--ink:#203b45;--muted:#607c82;--bg:#f4f6f2;--blue:#327c92;--gold:#eab874;--line:#cbd9d5}
+*{box-sizing:border-box}body{margin:0;padding:24px 12px 40px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(circle at 0% 0%,#dcefeb,transparent 58%),var(--bg)}
+.wrap{max-width:660px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(23px,4vw,32px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 7px}.intro{font-size:15px;color:var(--muted);margin:0 0 20px}
+.card{background:white;border:1px solid #dfe8e4;border-radius:22px;padding:24px;box-shadow:0 8px 35px #214c4c0e}
+.stepbadge{font-size:13px;font-weight:750;color:#347e84;letter-spacing:.05em}.steptitle{font-size:23px;margin:12px 0 8px;letter-spacing:-.03em}.explanation{font-size:16px;line-height:1.55;min-height:77px;max-width:530px;color:#425962}
+.visual{border:1px solid #dfe8e8;background:#fbfdfc;border-radius:17px;padding:16px;margin:15px auto 22px;display:grid;place-items:center;min-height:208px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),47px);grid-template-rows:repeat(5,42px);font-size:24px;line-height:1;font-weight:680;letter-spacing:0;font-variant-numeric:tabular-nums}
+.cell{display:grid;place-items:center;min-height:42px;width:47px;animation:show .23s ease both}.cell.divider{border-right:3px solid #3c6068}.cell.hrule{border-bottom:3px solid #3c6068}.cell.given{color:#1e4450}.cell.filled{color:#266f91;background:#e6f4f6}.cell:last-child{border-radius:0 0 8px 0}
+.note{font-size:13px;color:#55747c;text-align:center;margin-top:8px;min-height:18px}
+.progress{display:flex;gap:7px;justify-content:center;margin:15px 0 19px}.progress span{width:9px;height:9px;border-radius:50%;background:#cbdcd7}.progress span.active{background:#318e94}
+.actions{display:flex;justify-content:space-between;gap:10px}.actions button{font:inherit;font-weight:750;border:none;padding:12px 18px;border-radius:12px;background:#256d79;color:#fff;cursor:pointer;min-width:120px}.actions button.secondary{background:#ecf3f1;color:#34656b}.actions button:disabled{opacity:.35;cursor:default}
+.after{margin-top:16px;padding:14px 18px;border-radius:14px;background:#e9f2ee;color:#365f60;font-size:14px}
+@keyframes show{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:440px){.card{padding:18px 14px}.grid{grid-template-columns:repeat(var(--cols),40px);grid-template-rows:repeat(5,40px);font-size:22px}.cell{width:40px;height:40px}.visual{padding:10px}.explanation{min-height:100px}}
+</style></head>
+<body><main class="wrap"><div class="eyebrow">МатКарта · Урок 6</div><h1>Первый шаг деления уголком</h1><p class="intro">Понимаем каждую запись, прежде чем начинать тренажёр.</p>
+<section class="card"><div id="stepBadge" class="stepbadge"></div><h2 class="steptitle" id="stepTitle"></h2><p class="explanation" id="stepText"></p>
+<div class="visual"><div><div id="grid" class="grid" role="img" aria-label="Запись деления уголком"></div><div id="note" class="note"></div></div></div>
+<div class="progress" id="progress"></div><div class="actions"><button id="prev" class="secondary">Назад</button><button id="next">Далее</button></div></section>
+<p class="after">Это пошаговое интерактивное объяснение. Видеоурок с озвучкой будет добавлен отдельно.</p>
+</main><script>
+const slides=[{"title":"Зачем нужен уголок?","text":"24 : 6 можно решить в уме. Мы учимся записывать этот простой пример уголком, чтобы потом тем же способом делить большие числа.","rows":["24","","","",""],"q":"","note":"24 — делимое, 6 — делитель"},{"title":"С чего начать?","text":"Смотрим на первую цифру делимого: 2 меньше 6. Поэтому берём сразу всё число 24.","rows":["24","","","",""],"q":"","note":"Выбрали число 24"},{"title":"Находим цифру частного","text":"6 умножить на какое число получится 24? На 4. Пишем 4 справа под чертой.","rows":["24","","","",""],"q":"4","note":"6 × 4 = 24"},{"title":"Записываем произведение","text":"Мы нашли 6 × 4 = 24. Записываем 24 точно под делимым, чтобы вычесть.","rows":["24","24","","",""],"q":"4","note":"Число 24 в строке под делимым"},{"title":"Вычитаем","text":"24 − 24 = 0. Ничего не осталось, все цифры делимого использованы. Деление закончено.","rows":["24","24"," 0","",""],"q":"4","note":"24 : 6 = 4, остаток 0"},{"title":"А теперь самостоятельно","text":"Попробуй решить уголком 56 : 7. Сначала найди частное, потом произведение под делимым и разность. В тренажёре тебя ждут 15 примеров.","rows":["24","24"," 0","",""],"q":"4","note":"Алгоритм: подбери → умножь → вычти"}], div="6", initial="24";
+const n=2; let index=0;
+const el=id=>document.getElementById(id);
+function render(){
+ const s=slides[index];el("stepBadge").textContent="ШАГ "+(index+1)+" / "+slides.length;
+ el("stepTitle").textContent=s.title;el("stepText").textContent=s.text;el("note").textContent=s.note;
+ const g=el("grid");g.innerHTML="";g.style.setProperty("--cols",n+2);
+ for(let r=0;r<5;r++)for(let c=0;c<n+2;c++){
+  const cell=document.createElement("span");cell.className="cell";
+  if(c===n-1)cell.classList.add("divider");
+  if(r===0&&c===n)cell.classList.add("hrule");
+  let value="";
+  if(r===0&&c<n){value=initial[c];cell.classList.add("given");}
+  if(r===0&&c===n){value=div;cell.classList.add("given");}
+  if(r>0&&c<n){value=(s.rows[r]||"").padEnd(n," ")[c]||"";if(value.trim())cell.classList.add("filled");}
+  if(r===1&&c>=n){value=s.q[c-n]||"";if(value)cell.classList.add("filled");}
+  cell.textContent=value===" "?"":value;
+  g.appendChild(cell);
+ }
+ el("progress").innerHTML=slides.map((_,k)=>'<span class="'+(k===index?"active":"")+'"></span>').join("");
+ el("prev").disabled=index===0;el("next").textContent=index===slides.length-1?"С начала":"Далее";
+}
+el("prev").addEventListener("click",()=>{index=Math.max(0,index-1);render();});
+el("next").addEventListener("click",()=>{index=index===slides.length-1?0:index+1;render();});
+render();
+</script></body></html>
