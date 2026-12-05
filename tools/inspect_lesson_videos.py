@@ -1,66 +1,58 @@
 #!/usr/bin/env python3
-"""Inspect frames from the actual published lesson MP4 files, not renderer previews."""
-import json, subprocess
+"""Read ACTUAL encoded MP4s, sample frames at the generated word-level timestamps."""
+import io,json,subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageStat
+from PIL import Image,ImageDraw,ImageFont,ImageChops
 
-durs={
- 6:[12.0,10.7,11.7,12.4,9.4,11.8,10.3,13.6],
- 7:[11.5,14.0,10.4,9.9,12.8,10.6,14.0,12.7,12.3],
- 8:[11.7,12.1,9.2,11.4,12.1,12.3,13.6,12.5,13.7],
- 9:[12.5,10.6,9.2,12.4,10.5,12.4,11.9,11.5,10.8,17.1,14.3],
+out=Path('qa/video-motion');out.mkdir(parents=True,exist_ok=True)
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',17)
+interest={
+ 6:[(4,'q0','Частное'),(5,'r1','Произведение'),(6,'r2','Вычитание')],
+ 7:[(4,'bring2','Снос шестёрки'),(5,'q1','Вторая цифра'),(8,'q1','Ноль в частном')],
+ 8:[(2,'q0','Частное'),(3,'r2','Остаток'),(9,'r4','Остаток в два шага')],
+ 9:[(4,'bring2','Снос шестёрки'),(5,'q1','Вторая цифра'),(10,'q1','Ноль в частном')]
 }
-select={
- 6:[(4,"Частное"),(5,"Произведение"),(6,"Вычитание")],
- 7:[(4,"Сносим шестёрку"),(5,"Вторая цифра частного"),(8,"Ноль в частном")],
- 8:[(2,"Подбор частного"),(3,"Вычитание"),(9,"Остаток в два шага")],
- 9:[(4,"Сносим шестёрку"),(5,"Новая цифра частного"),(10,"Ноль в частном")],
-}
-offsets=(0.45,1.36,2.06,3.35)
-out=Path("qa/video-motion");out.mkdir(parents=True,exist_ok=True)
-font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",19)
+
+def video_frame(path,t):
+ c=['ffmpeg','-hide_banner','-loglevel','error','-ss',str(round(t,3)),'-i',str(path),'-frames:v','1','-f','image2pipe','-vcodec','mjpeg','pipe:1']
+ data=subprocess.run(c,check=True,capture_output=True).stdout
+ return Image.open(io.BytesIO(data)).convert('RGB')
+
+def frac_changed(a,b):
+ h=ImageChops.difference(a,b).convert('L').histogram()
+ return round(sum(h[17:])/(a.width*a.height),5)
+
 report=[]
-def frame_at(mp4,t):
- command=["ffmpeg","-hide_banner","-loglevel","error","-ss",str(round(t,3)),"-i",str(mp4),"-frames:v","1","-f","image2pipe","-vcodec","mjpeg","pipe:1"]
- p=subprocess.run(command,capture_output=True,check=True)
- import io
- return Image.open(io.BytesIO(p.stdout)).convert("RGB")
-
-def fraction_changed(a,b):
- diff=ImageChops.difference(a,b).convert("L")
- hist=diff.histogram()
- return round(sum(hist[18:])/(a.width*a.height),5)
-
-for no in [6,7,8,9]:
- mp4=Path(f"lesson-{no}-video.mp4")
- assert mp4.exists(),mp4
- probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(mp4)],text=True))
- audio=[s for s in probe["streams"] if s["codec_type"]=="audio"]
- video=[s for s in probe["streams"] if s["codec_type"]=="video"]
- assert audio and video,(no,"missing media stream")
- w,h=int(video[0]["width"]),int(video[0]["height"])
- assert (w,h)==(1280,720),((w,h),no)
- lengths=durs[no]
- total=round(float(probe["format"]["duration"]),2)
- sheet=Image.new("RGB",(4*420+5*10,3*250+4*14),"#edf2ef")
- pen=ImageDraw.Draw(sheet)
- samples=[]
- for row,(i,label) in enumerate(select[no]):
-  start=sum(lengths[:i-1])
+for num in range(6,10):
+ video=Path(f'lesson-{num}-video.mp4')
+ probes=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(video)],text=True))
+ streams=probes['streams'];audio=[s for s in streams if s['codec_type']=='audio'];visual=[s for s in streams if s['codec_type']=='video']
+ assert audio and visual and (visual[0]['width'],visual[0]['height'])==(1280,720)
+ scenes=json.loads(Path(f'qa/timelines/lesson-{num}-events.json').read_text(encoding='utf-8'))
+ assert len(scenes)>7
+ durations=[s['duration'] for s in scenes]
+ total=float(probes['format']['duration'])
+ assert abs(sum(durations)-total)<1.9,(num,sum(durations),total)
+ contact=Image.new('RGB',(3*440+4*9,3*262+4*13),'#edf2ef');pen=ImageDraw.Draw(contact)
+ tests=[]
+ for i,(scene_no,tag,name) in enumerate(interest[num]):
+  ev=next((x for x in scenes[scene_no-1]['events'] if x['tag']==tag),None)
+  assert ev is not None,(num,scene_no,tag)
+  base=sum(durations[:scene_no-1])
+  start=base+ev['start']
+  times=[max(.1,start-.25),start+ev['duration']*.5,start+ev['duration']+.34]
   crops=[]
-  for j,off in enumerate(offsets):
-   t=start+off
-   raw=frame_at(mp4,t)
-   cr=raw.crop((536,250,1192,572))
-   crops.append(cr)
-   small=cr.resize((420,205),Image.Resampling.LANCZOS)
-   x=10+j*430; y=10+row*254
-   sheet.paste(small,(x,y+27))
-   pen.text((x+5,y+3),f"Шаг {i}, +{off:.2f} сек.",font=font,fill="#193b44")
-  changed=[fraction_changed(crops[z],crops[z+1]) for z in range(len(crops)-1)]
-  samples.append({"step":i,"name":label,"scene_start_estimated":round(start,2),"frame_timestamps":[round(start+x,2) for x in offsets],"changed_fraction_per_interval":changed})
- path=out/f"lesson-{no}-actual-frames.jpg"
- sheet.save(path,quality=88,optimize=True)
- report.append({"lesson":no,"duration_s":total,"audio_codec":audio[0]["codec_name"],"video_codec":video[0]["codec_name"],"selected_scenes":samples,"contact_sheet":str(path)})
- print("AUDITED",no,total,"seconds",[(x["step"],x["changed_fraction_per_interval"]) for x in samples],flush=True)
-(out/"audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+  for j,t in enumerate(times):
+   picture=video_frame(video,t).crop((536,250,1192,572))
+   crops.append(picture)
+   small=picture.resize((420,205),Image.Resampling.LANCZOS)
+   x=10+j*449;y=10+i*275
+   contact.paste(small,(x,y+30))
+   pen.text((x+4,y+2),f'{name}   {t:.2f} с',font=font,fill='#193b44')
+  motion=[frac_changed(crops[z],crops[z+1]) for z in range(2)]
+  assert max(motion)>.00025,(num,scene_no,tag,motion)
+  tests.append({'scene':scene_no,'tag':tag,'name':name,'speech_anchor':ev['anchor'],'word_time':ev['word_time'],'video_time':round(start,3),'motion':motion})
+ image=out/f'lesson-{num}-actual-frames.jpg';contact.save(image,quality=91)
+ report.append({'lesson':num,'duration':round(total,1),'video':visual[0]['codec_name'],'audio':audio[0]['codec_name'],'sampled_motion':tests})
+ print('VERIFIED',num,'duration',round(total,1),'motion events',tests,flush=True)
+(out/'audit.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
