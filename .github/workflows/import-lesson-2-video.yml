@@ -18,7 +18,7 @@ jobs:
           curl -fL --retry 3 --silent --show-error "$VIDEO_URL" -o lesson-2-video.mp4
           test "$(stat -c%s lesson-2-video.mp4)" -gt 300000
           file lesson-2-video.mp4
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 lesson-2-video.mp4
+
       - name: Commit imported video
         run: |
           git config user.name "github-actions[bot]"
