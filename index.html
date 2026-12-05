@@ -103,7 +103,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 <main>
 <section id="homeView" class="view">
   <div class="welcome">
-    <div><p class="overline">МАТКАРТА · ВЫЧИСЛЕНИЯ</p><h1>Один урок.<br>Всё необходимое внутри.</h1><p>Выбери тему, а затем сам решай, что делать: смотреть объяснение, тренироваться или играть. Никакой обязательной последовательности.</p></div>
+    <div><p class="overline">МАТКАРТА · ВЫЧИСЛЕНИЯ</p><h1>Один урок.<br>Всё необходимое внутри.</h1><p>Сначала посмотри короткое видео с анимацией, затем потренируйся. Если возникнут трудности, открой пошаговый разбор. Можно возвращаться к объяснению в любой момент.</p></div>
     <div class="welcome-mark" aria-hidden="true">×</div>
   </div>
   <section class="lesson-section" aria-labelledby="multiplicationTitle">
@@ -126,9 +126,9 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
   <p class="breadcrumb" id="lessonBreadcrumb"></p>
   <h1 class="lesson-title" id="lessonTitle"></h1>
   <p class="lesson-description" id="lessonDescription"></p>
-  <h2 class="resource-heading">Что хочешь сделать?</h2>
+  <h2 class="resource-heading">Как освоить навык?</h2>
   <div class="resource-grid" id="resourceGrid"></div>
-  <p class="lesson-footnote">Можно выбирать занятия в любом порядке и возвращаться к ним сколько угодно раз.</p>
+  <p class="lesson-footnote">Рекомендуемый путь: видео → тренажёр. Пошаговый разбор — дополнительная помощь при затруднениях.</p>
 </section>
 
 <section id="activityView" class="view" hidden>
@@ -182,10 +182,8 @@ function activities(lesson){
   :lesson.id===8?base+'7_urok.html'
   :lesson.id===9?base+'8_urok.html'
   :base+lesson.id+'_urok.html';
- const arr=(lesson.id===6||lesson.id===7)
-  ?[{key:'guide',...names.guide,url:'./lesson-'+lesson.id+'-guide.html'},
-    {key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}]
-  :[{key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}];
+ const arr=[{key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}];
+ if(lesson.id===6||lesson.id===7)arr.push({key:'guide',...names.guide,url:'./lesson-'+lesson.id+'-guide.html'});
  for(const key of (lesson.extras||[]))arr.push({key,...names[key]});
  return arr;
 }
