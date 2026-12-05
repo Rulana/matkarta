@@ -6,6 +6,7 @@ Voice requires a working edge-tts (learning preview only; commercial voice licen
 """
 from __future__ import annotations
 import argparse, asyncio, json, math, os, re, subprocess, sys, textwrap
+from functools import lru_cache
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -83,19 +84,51 @@ def validate():
    assert s['speech'] and len(s['speech'])>35
   print('lesson',no,'scenes',len(lesson['scenes']),'sample',[str(x['a'])+'÷'+str(x['d']) for x in lesson['scenes'][:2]])
 
+@lru_cache(maxsize=24)
 def fonts(sz,bold=False): return ImageFont.truetype(BOLD if bold else FONT,sz)
 def rounded(d,rect,fill,outline=None,r=22,width=1): d.rounded_rectangle(rect,radius=r,fill=fill,outline=outline,width=width)
 
-def wrap(s,limit=33):
+def wrap_pixels(s, font, max_width):
+ """Wrap mathematical cues by actual glyph width to avoid card overflow."""
  words=s.split();out=[];cur=''
  for word in words:
   candidate=(cur+' '+word).strip()
-  if len(candidate)>limit and cur:out.append(cur);cur=word
+  if font.getlength(candidate)>max_width and cur:out.append(cur);cur=word
   else:cur=candidate
  if cur:out.append(cur)
  return out
 
-def draw_frame(no,sc,idx,total,out):
+def clamp(v, low=0.0, high=1.0): return min(high,max(low,v))
+def ease(v):
+ v=clamp(v)
+ return 1-(1-v)**3
+
+def mix_color(src, dst, t):
+ """Fade a digit in without changing its final color."""
+ a=tuple(int(src.lstrip('#')[i:i+2],16) for i in (0,2,4))
+ b=tuple(int(dst.lstrip('#')[i:i+2],16) for i in (0,2,4))
+ return '#'+''.join(f'{round(x+(y-x)*t):02x}' for x,y in zip(a,b))
+
+def make_animation_plan(sc, previous):
+ """Find the exact new quotient digits and calculation rows for this spoken step."""
+ same=bool(previous and (sc['a'],sc['d'])==(previous['a'],previous['d']))
+ prev_q=previous['quot'] if same else ''
+ prior_lines={row:(text,index) for text,index,row in previous['lines']} if same else {}
+ newq={i for i,ch in enumerate(sc['quot']) if i>=len(prev_q) or (prev_q[i:i+1]!=ch)}
+ changes={}
+ last_digit=str(sc['a'])[-1]
+ for number,end,row in sc['lines']:
+  old=prior_lines.get(row)
+  if old==(number,end):continue
+  # In a bring-down step, move a COPY of the last dividend digit down to the
+  # same units column, keeping the dividend visible in the original row.
+  bring=(row==2 and 'снос' in (sc['cue']+' '+sc['speech']).lower()
+         and number.endswith(last_digit)
+         and (old is None or (number[:-1],end-1)==old))
+  changes[row]='bring' if bring else 'write'
+ return {'newq':newq,'rows':changes,'prior_lines':prior_lines}
+
+def draw_frame(no,sc,idx,total,out,motion=None,previous=None):
  image=Image.new('RGB',(W,H),C['bg']);d=ImageDraw.Draw(image)
  # Topographic subtle geometric decoration
  d.ellipse((1115,-110,1370,145),fill='#E2EFEC')
@@ -109,7 +142,7 @@ def draw_frame(no,sc,idx,total,out):
  d.text((91,195),name['subtitle'],font=fonts(20),fill=C['muted'])
  rounded(d,(84,250,506,569),'#ECF4F1',r=19)
  d.text((110,273),f'ШАГ {idx+1:02d} / {total:02d}',font=fonts(17,True),fill=C['teal'])
- for j,part in enumerate(wrap(sc['cue'],27)):
+ for j,part in enumerate(wrap_pixels(sc['cue'],fonts(27,True),367)):
   d.text((109,323+42*j),part,font=fonts(27,True),fill=C['ink'])
  if sc['highlight']:
   d.text((109,483),'Смотрим на '+sc['highlight'],font=fonts(20,True),fill=C['blue'])
@@ -118,27 +151,66 @@ def draw_frame(no,sc,idx,total,out):
  a,dv=sc['a'],sc['d'];astr=str(a);n=len(astr)
  unitx=835;space=62; topy=282
  xpos=lambda k:unitx-(n-1-k)*space
+ # A soft bracket follows the ACTIVE group of digits, not every equal digit.
+ if sc['highlight']:
+  begin=astr.find(str(sc['highlight']))
+  if begin>=0:
+   last=begin+len(str(sc['highlight']))-1
+   d.rounded_rectangle((xpos(begin)-27,topy-7,xpos(last)+31,topy+56),
+                       radius=12,fill='#D9F0EA',outline='#5EABA5',width=2)
  for k,ch in enumerate(astr):
-  color=C['teal'] if sc['highlight'] and ch in sc['highlight'] else C['ink']
-  image_draw=d
+  color=C['teal'] if sc['highlight'] and astr.find(str(sc['highlight']))<=k<astr.find(str(sc['highlight']))+len(str(sc['highlight'])) else C['ink']
   d.text((xpos(k)-20,topy),ch,font=fonts(43,True),fill=color)
  splitx=unitx+36
  d.line((splitx,topy-9,splitx,topy+87),fill=C['ink'],width=4)
  # quotient horizontal underline to the right of divide bar
  d.text((splitx+25,topy),str(dv),font=fonts(39,True),fill=C['ink'])
  d.line((splitx+6,topy+52,splitx+200,topy+52),fill=C['ink'],width=3)
+ plan=make_animation_plan(sc,previous) if motion is not None else None
+ progress=ease(motion) if motion is not None else 1.0
  for i,ch in enumerate(sc['quot']):
-  d.text((splitx+27+i*61,topy+61),ch,font=fonts(42,True),fill=C['teal'])
- posy={1:352,2:420,3:484,4:543}
+  incoming=bool(plan and i in plan['newq'])
+  # A newly selected quotient digit physically DESCENDS beneath the divider.
+  offset=round((1-progress)*62) if incoming else 0
+  background='#FAFCFC'
+  color=C['gold'] if ch=='0' else C['teal']
+  if incoming: color=mix_color(background,color,progress)
+  if ch=='0' and (not incoming or progress>.35):
+   d.rounded_rectangle((splitx+24+i*61,topy+58,splitx+72+i*61,topy+109),
+                       radius=10,fill='#FFF2D9')
+  d.text((splitx+27+i*61,topy+61-offset),ch,font=fonts(42,True),fill=color)
+ # Pull the lower subtraction row upward: keep the final zero INSIDE the card.
+ posy={1:350,2:407,3:462,4:514}
  for j,(number,k,row) in enumerate(sc['lines']):
   y=posy[row]
+  kind=plan['rows'].get(row) if plan else None
+  previous_line=plan['prior_lines'].get(row) if plan else None
   for m,ch in enumerate(number):
    p=k-len(number)+1+m
-   d.text((xpos(p)-17,y),ch,font=fonts(34,True),fill=C['blue'] if row in (1,3) else C['ink'])
+   is_new=bool(kind)
+   # The new units digit is brought DOWN from the dividend to the
+   # intermediate number; older remainder digits remain anchored in place.
+   if kind=='bring' and m==len(number)-1:
+    source_y=topy
+    text_y=round(source_y+(y-source_y)*progress)
+    text_x=xpos(p)-17
+    d.rounded_rectangle((text_x-8,text_y-4,text_x+42,text_y+45),
+                        radius=9,outline=C['gold'],width=3)
+    color=mix_color(C['muted'],C['teal'],progress)
+    d.text((text_x,text_y),ch,font=fonts(34,True),fill=color)
+    continue
+   if kind=='bring' and m<len(number)-1:
+    is_new=not (previous_line and previous_line==(number[:-1],k-1))
+   shift=round(34*(1-progress)) if is_new else 0
+   color=C['blue'] if row in (1,3) else C['ink']
+   if is_new:color=mix_color('#FAFCFC',color,progress)
+   d.text((xpos(p)-17,y-shift),ch,font=fonts(34,True),fill=color)
   if row in (1,3):
    x0=xpos(k-len(number)+1)-27; x1=xpos(k)+26
-   d.line((x0,y+44,x1,y+44),fill=C['muted'],width=2)
-   d.text((x0-32,y+4),'−',font=fonts(24,True),fill=C['red'])
+   # Show the subtraction stroke only after the product has reached its row.
+   if not kind or progress>.60:
+    d.line((x0,y+42,x1,y+42),fill=C['muted'],width=2)
+    d.text((x0-32,y+4),'−',font=fonts(24,True),fill=C['red'])
  bottom=f'{a} : {dv}'
  if sc['answer']:
   q,r=divmod(a,dv)
@@ -148,7 +220,7 @@ def draw_frame(no,sc,idx,total,out):
   d.text((670,611),sc['caption'],font=fonts(21,True),fill=C['teal'])
  d.line((88,647,1190,647),fill=C['border'],width=2)
  d.text((88,661),'ПОДБЕРИ   ·   УМНОЖЬ   ·   ВЫЧТИ   ·   СНЕСИ',font=fonts(15,True),fill=C['muted'])
- image.save(out,optimize=True)
+ image.save(out,optimize=not str(out).endswith('.jpg'), quality=90 if str(out).endswith('.jpg') else None)
 
 def ffprobe_duration(path):
  x=subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(path)],text=True)
@@ -176,12 +248,41 @@ async def run(outdir,lesson_ids,dry_run):
   temp=outdir/f'.lesson-{no}-parts';temp.mkdir(exist_ok=True)
   for i,s in enumerate(data['scenes']):
    pic=temp/f'{i:02d}.png';draw_frame(no,s,i,len(data['scenes']),pic)
-   if dry_run:continue
+   prev=data['scenes'][i-1] if i else None
+   if dry_run:
+    # Animation QA: save start/middle/finish for each scene, without speech.
+    for phase,suffix in [(0,'initial'),(.5,'moving'),(1,'final')]:
+     draw_frame(no,s,i,len(data['scenes']),temp/f'{i:02d}-{suffix}.png',motion=phase,previous=prev)
+    continue
    audio=temp/f'{i:02d}.mp3'; clip=temp/f'{i:02d}.mp4'
    if not audio.exists() or audio.stat().st_size<1000: await speak(s['speech'],audio)
    dur=ffprobe_duration(audio)+0.4
    if not clip.exists():
-    cmd(['ffmpeg','-hide_banner','-nostdin','-v','error','-y','-loop','1','-framerate','24','-i',str(pic),'-i',str(audio),'-t',str(dur),'-map','0:v','-map','1:a','-vf','fade=t=in:st=0:d=0.24,format=yuv420p','-af','aresample=48000,apad=pad_dur=0.5','-r','24','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart',str(clip)])
+    # The mathematical motion starts after a short spoken introduction.
+    # Only a brief motion burst is rendered at 12fps; the remainder is a
+    # crisp, static worked state. This avoids retiming the spoken narration.
+    lead=1.10;fps=12;frames=20;move=frames/fps
+    assert dur>lead+move+1,(no,i,dur)
+    seq=temp/f'motion-{i:02d}';seq.mkdir(exist_ok=True)
+    base=temp/f'{i:02d}-before.png'
+    draw_frame(no,s,i,len(data['scenes']),base,motion=0,previous=prev)
+    for j in range(frames):
+     draw_frame(no,s,i,len(data['scenes']),seq/f'{j:03d}.jpg',
+                motion=j/(frames-1),previous=prev)
+    still=round(dur-lead-move,3)
+    filters=("[0:v]fps=24,format=yuv420p,setsar=1[v0];"
+             "[1:v]fps=24,format=yuv420p,setsar=1[v1];"
+             "[2:v]fps=24,format=yuv420p,setsar=1[v2];"
+             "[v0][v1][v2]concat=n=3:v=1:a=0[v]")
+    cmd(['ffmpeg','-hide_banner','-nostdin','-v','error','-y',
+         '-loop','1','-framerate','24','-t',str(lead),'-i',str(base),
+         '-framerate',str(fps),'-i',str(seq/'%03d.jpg'),
+         '-loop','1','-framerate','24','-t',str(still),'-i',str(pic),
+         '-i',str(audio),'-filter_complex',filters,'-map','[v]','-map','3:a',
+         '-af','aresample=48000,apad=pad_dur=0.6','-t',str(dur),
+         '-c:v','libx264','-preset','veryfast','-crf','20',
+         '-pix_fmt','yuv420p','-c:a','aac','-b:a','128k',
+         '-movflags','+faststart',str(clip)])
    clips.append(clip)
    print('  scene',i+1,'/',len(data['scenes']),round(dur,1),'sec',flush=True)
   if not dry_run:
