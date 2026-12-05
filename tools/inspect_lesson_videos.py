@@ -51,7 +51,7 @@ for num in range(6,10):
    pen.text((x+4,y+2),f'{name}   {t:.2f} с',font=font,fill='#193b44')
   motion=[frac_changed(crops[z],crops[z+1]) for z in range(2)]
   assert max(motion)>.00025,(num,scene_no,tag,motion)
-  tests.append({'scene':scene_no,'tag':tag,'name':name,'speech_anchor':ev['anchor'],'word_time':ev['word_time'],'video_time':round(start,3),'motion':motion})
+  tests.append({'scene':scene_no,'tag':tag,'name':name,'speech_anchor':ev['anchor'],'word_time':ev.get('word_time',ev['start']),'video_time':round(start,3),'motion':motion})
  image=out/f'lesson-{num}-actual-frames.jpg';contact.save(image,quality=91)
  report.append({'lesson':num,'duration':round(total,1),'video':visual[0]['codec_name'],'audio':audio[0]['codec_name'],'sampled_motion':tests})
  print('VERIFIED',num,'duration',round(total,1),'motion events',tests,flush=True)
