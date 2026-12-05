@@ -1,0 +1,152 @@
+[
+  {
+    "scene": 1,
+    "duration": 11.7,
+    "events": []
+  },
+  {
+    "scene": 2,
+    "duration": 12.1,
+    "events": [
+      {
+        "tag": "focus",
+        "kind": "focus",
+        "start": 9.638,
+        "duration": 0.5,
+        "anchor": "выбираем семь"
+      },
+      {
+        "tag": "q0",
+        "kind": "quot",
+        "start": 9.638,
+        "duration": 0.55,
+        "anchor": "выбираем семь"
+      }
+    ]
+  },
+  {
+    "scene": 3,
+    "duration": 9.3,
+    "events": [
+      {
+        "tag": "r1",
+        "kind": "row",
+        "start": 0.1,
+        "duration": 0.72,
+        "anchor": "Записываем двадцать восемь"
+      },
+      {
+        "tag": "r2",
+        "kind": "row",
+        "start": 6.792,
+        "duration": 0.72,
+        "anchor": "равно одному"
+      }
+    ]
+  },
+  {
+    "scene": 4,
+    "duration": 11.4,
+    "events": []
+  },
+  {
+    "scene": 5,
+    "duration": 12.1,
+    "events": [
+      {
+        "tag": "q0",
+        "kind": "quot",
+        "start": 9.465,
+        "duration": 0.55,
+        "anchor": "это слишком много"
+      }
+    ]
+  },
+  {
+    "scene": 6,
+    "duration": 12.3,
+    "events": [
+      {
+        "tag": "r1",
+        "kind": "row",
+        "start": 1.51,
+        "duration": 0.72,
+        "anchor": "вычитаем шестьдесят четыре"
+      },
+      {
+        "tag": "r2",
+        "kind": "row",
+        "start": 4.252,
+        "duration": 0.72,
+        "anchor": "Получаем три"
+      }
+    ]
+  },
+  {
+    "scene": 7,
+    "duration": 13.6,
+    "events": [
+      {
+        "tag": "q0",
+        "kind": "quot",
+        "start": 10.502,
+        "duration": 0.55,
+        "anchor": "— два"
+      },
+      {
+        "tag": "r1",
+        "kind": "row",
+        "start": 10.551,
+        "duration": 0.72,
+        "anchor": "остаётся один"
+      },
+      {
+        "tag": "r2",
+        "kind": "row",
+        "start": 11.101,
+        "duration": 0.72,
+        "anchor": "остаётся один"
+      }
+    ]
+  },
+  {
+    "scene": 8,
+    "duration": 12.6,
+    "events": [
+      {
+        "tag": "bring2",
+        "kind": "bring",
+        "start": 0.1,
+        "duration": 0.85,
+        "anchor": "Сносим последнюю цифру"
+      },
+      {
+        "tag": "q1",
+        "kind": "quot",
+        "start": 7.284,
+        "duration": 0.55,
+        "anchor": "снова два"
+      },
+      {
+        "tag": "r3",
+        "kind": "row",
+        "start": 8.986,
+        "duration": 0.72,
+        "anchor": "Дважды шесть — двенадцать"
+      }
+    ]
+  },
+  {
+    "scene": 9,
+    "duration": 13.7,
+    "events": [
+      {
+        "tag": "r4",
+        "kind": "row",
+        "start": 1.895,
+        "duration": 0.72,
+        "anchor": "равно двум"
+      }
+    ]
+  }
+]
