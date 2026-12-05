@@ -174,7 +174,8 @@ mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Смешанный тр�
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
  const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение с голосом Светланы.',ready:true,url:'./lesson-3-video.mp4'}:lesson.id===4?{...names.video,desc:'Умножение на десятки. Цифры появляются в нужных разрядах, голос Светланы.',ready:true,url:'./lesson-4-video.mp4'}:lesson.id===5?{...names.video,desc:'Умножение на двузначное число: два промежуточных произведения, переносы, сложение. Голос Светланы.',ready:true,url:'./lesson-5-video.mp4'}:names.video;
- const arr=[{key:'video',...video},{key:'trainer',...names.trainer,url:base+lesson.id+'_urok.html'}];
+ const trainerUrl=lesson.id===5?'./lesson-5-trainer.html':base+lesson.id+'_urok.html';
+ const arr=[{key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}];
  for(const key of (lesson.extras||[]))arr.push({key,...names[key]});
  return arr;
 }
