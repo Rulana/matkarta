@@ -167,6 +167,7 @@ const all=new Map(lessons.map(l=>[String(l.id),l]));all.set('review',review);
 const names={
 video:{tag:'ОБЪЯСНЕНИЕ',title:'Видеоурок',symbol:'▷',desc:'Видео добавим сюда, когда оно будет готово.',ready:false},
 trainer:{tag:'ПРАКТИКА',title:'Тренажёр',symbol:'✎',desc:'Закрепить навык на заданиях.',ready:true},
+guide:{tag:'ПОШАГОВЫЙ РАЗБОР',title:'Объяснение на примере',symbol:'▤',desc:'Понятное объяснение с последовательным появлением цифр.',ready:true},
 relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Заполняй кратные и оживляй цифры цветом.',url:'./ozhivlenie_tsifr.html',ready:true},
 game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html',ready:true},
 delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html',ready:true},
@@ -181,7 +182,10 @@ function activities(lesson){
   :lesson.id===8?base+'7_urok.html'
   :lesson.id===9?base+'8_urok.html'
   :base+lesson.id+'_urok.html';
- const arr=[{key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}];
+ const arr=(lesson.id===6||lesson.id===7)
+  ?[{key:'guide',...names.guide,url:'./lesson-'+lesson.id+'-guide.html'},
+    {key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}]
+  :[{key:'video',...video},{key:'trainer',...names.trainer,url:trainerUrl}];
  for(const key of (lesson.extras||[]))arr.push({key,...names[key]});
  return arr;
 }
@@ -192,7 +196,7 @@ function makeLessonCard(lesson){
  const n=String(lesson.id).padStart(2,'0');
  button.innerHTML='<span class="lesson-number">'+n+'</span><span class="lesson-info"><strong></strong><small></small></span><span class="chevron" aria-hidden="true">→</span>';
  button.querySelector('strong').textContent=lesson.title;
- const desc=lesson.id===1?'Видео · Тренажёр · Разминка · 2 игры':lesson.id<=5?'Видео · Тренажёр':lesson.id===6?'Тренажёр · Игра':'Тренажёр';
+ const desc=lesson.id===1?'Видео · Тренажёр · Разминка · 2 игры':lesson.id<=5?'Видео · Тренажёр':lesson.id===6?'Разбор · Тренажёр · Игра':lesson.id===7?'Разбор · Тренажёр':'Тренажёр';
  button.querySelector('small').textContent=desc;
  button.addEventListener('click',()=>{location.hash='lesson/'+lesson.id;});
  return button;
