@@ -1,0 +1,96 @@
+[
+  {
+    "scene": 1,
+    "duration": 12,
+    "events": []
+  },
+  {
+    "scene": 2,
+    "duration": 10.7,
+    "events": []
+  },
+  {
+    "scene": 3,
+    "duration": 11.7,
+    "events": [
+      {
+        "tag": "focus",
+        "kind": "focus",
+        "start": 7.683,
+        "duration": 0.5,
+        "anchor": "берём обе цифры"
+      }
+    ]
+  },
+  {
+    "scene": 4,
+    "duration": 12.5,
+    "events": [
+      {
+        "tag": "q0",
+        "kind": "quot",
+        "start": 4.558,
+        "duration": 0.55,
+        "anchor": "На четыре"
+      }
+    ]
+  },
+  {
+    "scene": 5,
+    "duration": 9.4,
+    "events": [
+      {
+        "tag": "r1",
+        "kind": "row",
+        "start": 4.531,
+        "duration": 0.72,
+        "anchor": "Записываем произведение"
+      }
+    ]
+  },
+  {
+    "scene": 6,
+    "duration": 11.8,
+    "events": [
+      {
+        "tag": "r2",
+        "kind": "row",
+        "start": 4.385,
+        "duration": 0.72,
+        "anchor": "равно нулю"
+      }
+    ]
+  },
+  {
+    "scene": 7,
+    "duration": 10.3,
+    "events": []
+  },
+  {
+    "scene": 8,
+    "duration": 13.7,
+    "events": [
+      {
+        "tag": "q0",
+        "kind": "quot",
+        "start": 7.39,
+        "duration": 0.55,
+        "anchor": "Получится восемь"
+      },
+      {
+        "tag": "r1",
+        "kind": "row",
+        "start": 8.04,
+        "duration": 0.72,
+        "anchor": "Получится восемь"
+      },
+      {
+        "tag": "r2",
+        "kind": "row",
+        "start": 8.64,
+        "duration": 0.72,
+        "anchor": "Получится восемь"
+      }
+    ]
+  }
+]
