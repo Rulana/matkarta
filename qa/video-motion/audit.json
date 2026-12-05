@@ -1,0 +1,230 @@
+[
+  {
+    "lesson": 6,
+    "duration_s": 91.85,
+    "audio_codec": "aac",
+    "video_codec": "h264",
+    "selected_scenes": [
+      {
+        "step": 4,
+        "name": "Частное",
+        "scene_start_estimated": 34.4,
+        "frame_timestamps": [
+          34.85,
+          35.76,
+          36.46,
+          37.75
+        ],
+        "changed_fraction_per_interval": [
+          0.00381,
+          0.00436,
+          0.00138
+        ]
+      },
+      {
+        "step": 5,
+        "name": "Произведение",
+        "scene_start_estimated": 46.8,
+        "frame_timestamps": [
+          47.25,
+          48.16,
+          48.86,
+          50.15
+        ],
+        "changed_fraction_per_interval": [
+          0.00291,
+          0.00662,
+          0.00199
+        ]
+      },
+      {
+        "step": 6,
+        "name": "Вычитание",
+        "scene_start_estimated": 56.2,
+        "frame_timestamps": [
+          56.65,
+          57.56,
+          58.26,
+          59.55
+        ],
+        "changed_fraction_per_interval": [
+          0.00192,
+          0.00305,
+          0.00116
+        ]
+      }
+    ],
+    "contact_sheet": "qa/video-motion/lesson-6-actual-frames.jpg"
+  },
+  {
+    "lesson": 7,
+    "duration_s": 108.14,
+    "audio_codec": "aac",
+    "video_codec": "h264",
+    "selected_scenes": [
+      {
+        "step": 4,
+        "name": "Сносим шестёрку",
+        "scene_start_estimated": 35.9,
+        "frame_timestamps": [
+          36.35,
+          37.26,
+          37.96,
+          39.25
+        ],
+        "changed_fraction_per_interval": [
+          0.00857,
+          0.00869,
+          0.00511
+        ]
+      },
+      {
+        "step": 5,
+        "name": "Вторая цифра частного",
+        "scene_start_estimated": 45.8,
+        "frame_timestamps": [
+          46.25,
+          47.16,
+          47.86,
+          49.15
+        ],
+        "changed_fraction_per_interval": [
+          0.00226,
+          0.00442,
+          0.00136
+        ]
+      },
+      {
+        "step": 8,
+        "name": "Ноль в частном",
+        "scene_start_estimated": 83.2,
+        "frame_timestamps": [
+          83.65,
+          84.56,
+          85.26,
+          86.55
+        ],
+        "changed_fraction_per_interval": [
+          0.0059,
+          0.0107,
+          0.00316
+        ]
+      }
+    ],
+    "contact_sheet": "qa/video-motion/lesson-7-actual-frames.jpg"
+  },
+  {
+    "lesson": 8,
+    "duration_s": 108.53,
+    "audio_codec": "aac",
+    "video_codec": "h264",
+    "selected_scenes": [
+      {
+        "step": 2,
+        "name": "Подбор частного",
+        "scene_start_estimated": 11.7,
+        "frame_timestamps": [
+          12.15,
+          13.06,
+          13.76,
+          15.05
+        ],
+        "changed_fraction_per_interval": [
+          0.00278,
+          0.00329,
+          0.0014
+        ]
+      },
+      {
+        "step": 3,
+        "name": "Вычитание",
+        "scene_start_estimated": 23.8,
+        "frame_timestamps": [
+          24.25,
+          25.16,
+          25.86,
+          27.15
+        ],
+        "changed_fraction_per_interval": [
+          0.00446,
+          0.00907,
+          0.00321
+        ]
+      },
+      {
+        "step": 9,
+        "name": "Остаток в два шага",
+        "scene_start_estimated": 94.9,
+        "frame_timestamps": [
+          95.35,
+          96.26,
+          96.96,
+          98.25
+        ],
+        "changed_fraction_per_interval": [
+          0.00188,
+          0.00245,
+          0.0012
+        ]
+      }
+    ],
+    "contact_sheet": "qa/video-motion/lesson-8-actual-frames.jpg"
+  },
+  {
+    "lesson": 9,
+    "duration_s": 133.25,
+    "audio_codec": "aac",
+    "video_codec": "h264",
+    "selected_scenes": [
+      {
+        "step": 4,
+        "name": "Сносим шестёрку",
+        "scene_start_estimated": 32.3,
+        "frame_timestamps": [
+          32.75,
+          33.66,
+          34.36,
+          35.65
+        ],
+        "changed_fraction_per_interval": [
+          0.01026,
+          0.01123,
+          0.00641
+        ]
+      },
+      {
+        "step": 5,
+        "name": "Новая цифра частного",
+        "scene_start_estimated": 44.7,
+        "frame_timestamps": [
+          45.15,
+          46.06,
+          46.76,
+          48.05
+        ],
+        "changed_fraction_per_interval": [
+          0.00206,
+          0.00427,
+          0.00282
+        ]
+      },
+      {
+        "step": 10,
+        "name": "Ноль в частном",
+        "scene_start_estimated": 101.8,
+        "frame_timestamps": [
+          102.25,
+          103.16,
+          103.86,
+          105.15
+        ],
+        "changed_fraction_per_interval": [
+          0.01568,
+          0.02552,
+          0.01463
+        ]
+      }
+    ],
+    "contact_sheet": "qa/video-motion/lesson-9-actual-frames.jpg"
+  }
+]
