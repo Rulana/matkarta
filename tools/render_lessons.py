@@ -341,7 +341,7 @@ async def speak(text,destination,metadata):
   try:
    marks=[]
    with destination.open('wb') as audio:
-    async for chunk in edge_tts.Communicate(text,'ru-RU-SvetlanaNeural',rate='-6%').stream():
+    async for chunk in edge_tts.Communicate(text,'ru-RU-SvetlanaNeural',rate='-6%',boundary='WordBoundary').stream():
      if chunk['type']=='audio':audio.write(chunk['data'])
      elif chunk['type']=='WordBoundary':
       marks.append(dict(text=chunk['text'],offset=chunk['offset'],duration=chunk.get('duration',0)))
