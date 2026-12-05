@@ -25,7 +25,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
 .notice{display:flex;align-items:flex-start;gap:9px;padding:13px 15px;margin-top:22px;border:1px solid #deebe8;border-radius:15px;color:#577780;background:#ffffffa8;font-size:13px}.notice b{color:#296371}
 .status{font-size:13px;color:var(--soft)}.skeleton{grid-column:1/-1;border-radius:17px;background:white;border:1px solid var(--line);padding:17px;color:var(--soft)}
 dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:18px;background:var(--ivory);box-shadow:0 20px 70px #173a4960}dialog::backdrop{background:#12333c9c}.viewer{height:min(91dvh,960px);display:flex;flex-direction:column}.viewerbar{display:flex;gap:10px;justify-content:space-between;align-items:center;background:white;border-bottom:1px solid var(--line);padding:9px 13px}.viewerbar strong{font-size:15px}.viewerbar .links{display:flex;gap:8px}.viewerbar a,.viewerbar button{font-size:13px;background:#eff6f5;padding:9px 12px;border:0;border-radius:10px;color:#255a65;font-weight:700}.viewerbar button{background:#215e6c;color:white}iframe{display:block;flex:1;width:100%;border:0;background:#fff}.noscript{padding:10px;background:white}
-#installHelp{width:min(470px,94vw);padding:22px}#installHelp h3{margin:0 0 13px}#installHelp p{color:var(--soft);line-height:1.5}
+#installHelp{width:min(480px,94vw);padding:24px}#installHelp h3{margin:0 0 13px}#installHelp p{color:var(--soft);line-height:1.55}#installHelp ol{padding-left:23px;line-height:1.55}#installHelp li{margin:9px 0}#installHelp button{margin-top:8px}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.mapart{display:none}.wrap{padding:16px 13px 40px}.top{margin-bottom:20px}.hero h1{font-size:37px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.card strong{font-size:17px}.card.game{min-height:194px}}
 @media (max-width:490px){.top{gap:7px}.brand img{width:44px;height:44px}.brand strong{font-size:20px}.brand small{font-size:11px}.btn{padding:8px 10px;font-size:12px}.hero{margin-bottom:22px}.hero h1{font-size:32px}.hero p{font-size:14px}.cards{gap:10px}.card{min-height:151px;padding:13px;border-radius:16px}.card strong{font-size:16px}.card p{font-size:12px}.headline h2{font-size:21px}.viewerbar a{display:none}.viewerbar button{font-size:12px;padding:8px}.viewer{height:100dvh}dialog{border-radius:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -97,7 +97,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#home" aria-label="МатКарта — к списку уроков"><img src="./icons/icon-192.png" width="53" height="53" alt=""><span><strong>МатКарта</strong><small>Собери свою математику</small></span></a>
-  <button id="installBtn" class="btn" type="button">Установить приложение</button>
+  <button id="installBtn" class="btn" type="button">Установить МатКарту</button>
 </header>
 
 <main>
@@ -144,7 +144,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 </main>
 </div>
 
-<dialog id="installHelp"><h3>Как установить «МатКарту»</h3><p><strong>Android (Chrome или Samsung Internet):</strong> меню ⋮ → «Установить приложение» или «Добавить на главный экран».</p><p><strong>iPhone (Safari):</strong> «Поделиться» → «На экран Домой».</p><button id="closeHelp" class="btn primary" type="button">Понятно</button></dialog>
+<dialog id="installHelp" aria-labelledby="installHelpTitle"><h3 id="installHelpTitle">Установить «МатКарту»</h3><p id="installIntro">Приложение устанавливается прямо из браузера, скачивать отдельный файл не нужно.</p><ol id="installSteps"></ol><p id="installNote">После установки появится фирменный значок «МатКарты».</p><button id="closeHelp" class="btn primary" type="button">Понятно</button></dialog>
 <noscript><p class="noscript">Для работы каталога нужно включить JavaScript.</p></noscript>
 <script>
 (()=>{
@@ -270,14 +270,70 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 route();
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-byId('installBtn').addEventListener('click',async()=>{
- if(installPrompt){const p=installPrompt;installPrompt=null;p.prompt();try{await p.userChoice;}catch{}return;}
+// Offer the browser's real PWA installation flow. Instructions are a fallback,
+ // not a replacement for the system installation dialog.
+let installPrompt=null;
+const installBtn=byId('installBtn');
+function markAppInstalled(){
+ installPrompt=null;
+ installBtn.textContent='МатКарта установлена';
+ installBtn.disabled=true;
+}
+function showInstallHelp(){
+ const ua=navigator.userAgent||'';
+ let steps, note;
+ if(/android/i.test(ua)){
+  steps=[
+   'Откройте «МатКарту» в Google Chrome или Samsung Internet. Если ссылка открылась внутри мессенджера, выберите «Открыть в браузере».',
+   'Нажмите меню ⋮ и выберите «Установить приложение» или «Добавить на главный экран».',
+   'Подтвердите установку. Значок «МатКарты» появится на телефоне.'
+  ];
+  note='Если значок не оказался на главном экране, найдите «МатКарту» среди приложений и перенесите его туда.';
+ }else if(/iphone|ipad|ipod/i.test(ua)){
+  steps=[
+   'Откройте сайт в Safari.',
+   'Нажмите «Поделиться» и выберите «На экран Домой».',
+   'Нажмите «Добавить»: значок «МатКарты» появится на экране.'
+  ];
+  note='На iPhone установка выполняется через меню браузера, без отдельного файла.';
+ }else if(/edg\//i.test(ua)){
+  steps=[
+   'Откройте «МатКарту» в Microsoft Edge.',
+   'Нажмите ⋯ → «Приложения» → «Установить этот сайт как приложение».',
+   'Подтвердите установку. Если предлагается «Создать ярлык на рабочем столе», отметьте этот пункт.'
+  ];
+  note='Если значка на рабочем столе нет: откройте edge://apps и выберите создание ярлыка для «МатКарты».';
+ }else{
+  steps=[
+   'Откройте «МатКарту» в Google Chrome.',
+   'Нажмите значок установки справа в адресной строке или откройте ⋮ → «Трансляция, сохранение и отправка» → «Установить страницу как приложение».',
+   'Подтвердите установку «МатКарты».'
+  ];
+  note='На Windows, если ярлык не появился: откройте chrome://apps → правой кнопкой «МатКарта» → «Создать ярлык» → «Рабочий стол».';
+ }
+ const list=byId('installSteps');
+ list.replaceChildren();
+ for(const s of steps){const li=document.createElement('li');li.textContent=s;list.append(li);}
+ byId('installNote').textContent=note;
  byId('installHelp').showModal();
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+window.addEventListener('appinstalled',markAppInstalled);
+installBtn.addEventListener('click',async()=>{
+ if(installPrompt){
+  const event=installPrompt;installPrompt=null;
+  try{await event.prompt();await event.userChoice;}catch{showInstallHelp();}
+  return;
+ }
+ // Newer Chromium browsers may offer direct installation even without the legacy prompt event.
+ if(typeof navigator.install==='function'){
+  try{await navigator.install();return;}
+  catch(e){if(e && (e.name==='AbortError'||e.name==='NotAllowedError'))return;}
+ }
+ showInstallHelp();
 });
 byId('closeHelp').addEventListener('click',()=>byId('installHelp').close());
-if(window.matchMedia('(display-mode:standalone)').matches||navigator.standalone){byId('installBtn').textContent='Приложение установлено';byId('installBtn').disabled=true;}
+if(window.matchMedia('(display-mode:standalone)').matches||navigator.standalone)markAppInstalled();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));}
 })();
 </script>
