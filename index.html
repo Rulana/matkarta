@@ -89,6 +89,8 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 @media(max-width:490px){.welcome{margin-top:0;margin-bottom:28px;border-radius:21px}.welcome h1{font-size:32px}.welcome p:last-child{font-size:14px}.lesson-card{min-height:103px;padding:13px;gap:12px}.lesson-number{width:55px;height:59px;font-size:24px}.lesson-info strong{font-size:16px}.resource{min-height:158px;padding:17px 19px}.resource strong{font-size:19px}.activity-frame{height:80dvh;min-height:520px;border-radius:14px}.section-heading h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}.lesson-card,.resource{transition:none}}
 
+.lesson-video{display:block;width:100%;aspect-ratio:16/9;max-height:80dvh;object-fit:contain;background:#142b31;border:1px solid #dee8e5;border-radius:20px;box-shadow:var(--shadow)}
+@media(max-width:490px){.lesson-video{border-radius:13px}}
 </style>
 </head>
 <body>
@@ -136,6 +138,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
     <p id="activityDescription"></p>
   </div>
   <iframe id="activityFrame" class="activity-frame" title="Материал урока" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <video id="lessonVideo" class="lesson-video" controls playsinline preload="metadata" hidden aria-label="Видеоурок «Таблица умножения»"></video>
   <div class="activity-footer"><span class="muted">Материал открывается внутри «МатКарты»</span><a id="openOutside" href="#" target="_blank" rel="noopener noreferrer">Открыть на весь экран ↗</a></div>
 </section>
 </main>
@@ -170,7 +173,8 @@ mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Смешанный тр�
 };
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
- const arr=[{key:'video',...names.video},{key:'trainer',...names.trainer,url:base+lesson.id+'_urok.html'}];
+ const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4'}:names.video;
+ const arr=[{key:'video',...video},{key:'trainer',...names.trainer,url:base+lesson.id+'_urok.html'}];
  for(const key of (lesson.extras||[]))arr.push({key,...names[key]});
  return arr;
 }
@@ -202,6 +206,9 @@ function makeResource(activity,lesson){
 }
 let lastFrameUrl='';
 function resetFrame(){
+ const video=byId('lessonVideo');
+ video.pause();
+ if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}
  if(lastFrameUrl){byId('activityFrame').removeAttribute('src');lastFrameUrl='';}
 }
 function showPage(name){
@@ -226,7 +233,12 @@ function showActivity(lesson,key){
  byId('activityTitle').textContent=item.title;
  byId('activityDescription').textContent=lesson.title+' · '+item.tag.toLowerCase();
  byId('openOutside').href=item.url;
- if(lastFrameUrl!==item.url){byId('activityFrame').src=item.url;lastFrameUrl=item.url;}
+ resetFrame();
+ const videoMode=item.key==='video';
+ byId('activityFrame').hidden=videoMode;
+ byId('lessonVideo').hidden=!videoMode;
+ if(videoMode){byId('lessonVideo').src=item.url;byId('lessonVideo').load();}
+ else{byId('activityFrame').src=item.url;lastFrameUrl=item.url;}
  showPage('activityView');
 }
 function route(){
