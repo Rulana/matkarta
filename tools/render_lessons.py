@@ -337,7 +337,7 @@ def cmd(args):
 async def speak(text,destination,metadata):
  """Save the MP3 and exact word boundaries FROM THE SAME audio stream."""
  import edge_tts
- for k in range(2):
+ for k in range(12):
   try:
    marks=[]
    with destination.open('wb') as audio:
@@ -347,12 +347,15 @@ async def speak(text,destination,metadata):
       marks.append(dict(text=chunk['text'],offset=chunk['offset'],duration=chunk.get('duration',0)))
    if destination.stat().st_size>1000 and marks:
     metadata.write_text(json.dumps(marks,ensure_ascii=False),encoding='utf-8')
+    await asyncio.sleep(1.2)  # prevent short bursts of voice-service requests
     return
    raise RuntimeError(f'Audio or word timing metadata empty: bytes={destination.stat().st_size} words={len(marks)}')
-  except Exception:
+  except Exception as exc:
    destination.unlink(missing_ok=True)
-   if k==1:raise
-   await asyncio.sleep(4)
+   if k==11:raise
+   pause=min(5+3*k,38)
+   print('  Voice connection retry',k+1,'after',pause,'seconds:',str(exc)[:155],flush=True)
+   await asyncio.sleep(pause)
 
 async def run(outdir,lesson_ids,dry_run):
  outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
