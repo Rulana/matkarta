@@ -155,7 +155,7 @@ const lessons=[
 {id:1,title:'Таблица умножения',section:'Умножение',summary:'Учим и закрепляем произведения от 2 до 9.',extras:['relax','game','delivery']},
 {id:2,title:'Умножение столбиком без переноса',section:'Умножение',summary:'Умножаем по разрядам без переноса десятка.'},
 {id:3,title:'Умножение столбиком с переносом',section:'Умножение',summary:'Разбираемся, как переносить десятки.'},
-{id:4,title:'Умножение на двузначное число с нулём',section:'Умножение',summary:'Умножаем столбиком, когда во множителе есть ноль.'},
+{id:4,title:'Умножение на десятки',section:'Умножение',summary:'Умножаем на 20, 30, …, 90 и записываем сразу итоговый ответ.'},
 {id:5,title:'Умножение столбиком на двузначное число',section:'Умножение',summary:'Осваиваем общий случай умножения столбиком.'},
 {id:6,title:'Деление столбиком на однозначное число',section:'Деление',summary:'Шаг за шагом записываем деление столбиком.',extras:['delivery']},
 {id:7,title:'Деление столбиком с остатком',section:'Деление',summary:'Учимся правильно находить и записывать остаток.'},
@@ -173,7 +173,7 @@ mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Смешанный тр�
 };
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
- const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение с голосом Светланы.',ready:true,url:'./lesson-3-video.mp4'}:names.video;
+ const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение с голосом Светланы.',ready:true,url:'./lesson-3-video.mp4'}:lesson.id===4?{...names.video,desc:'Умножение на десятки. Цифры появляются в нужных разрядах, голос Светланы.',ready:true,url:'./lesson-4-video.mp4'}:names.video;
  const arr=[{key:'video',...video},{key:'trainer',...names.trainer,url:base+lesson.id+'_urok.html'}];
  for(const key of (lesson.extras||[]))arr.push({key,...names[key]});
  return arr;
