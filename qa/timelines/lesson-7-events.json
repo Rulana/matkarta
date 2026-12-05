@@ -1,0 +1,159 @@
+[
+  {
+    "scene": 1,
+    "duration": 11.5,
+    "events": []
+  },
+  {
+    "scene": 2,
+    "duration": 14,
+    "events": [
+      {
+        "tag": "focus",
+        "kind": "focus",
+        "start": 3.055,
+        "duration": 0.5,
+        "anchor": "начинаем с пятёрки"
+      },
+      {
+        "tag": "q0",
+        "kind": "quot",
+        "start": 11.327,
+        "duration": 0.55,
+        "anchor": "записываем справа"
+      }
+    ]
+  },
+  {
+    "scene": 3,
+    "duration": 10.5,
+    "events": [
+      {
+        "tag": "r1",
+        "kind": "row",
+        "start": 3.601,
+        "duration": 0.72,
+        "anchor": "Записываем четыре"
+      },
+      {
+        "tag": "r2",
+        "kind": "row",
+        "start": 7.936,
+        "duration": 0.72,
+        "anchor": "равно одному"
+      }
+    ]
+  },
+  {
+    "scene": 4,
+    "duration": 10,
+    "events": [
+      {
+        "tag": "focus",
+        "kind": "focus",
+        "start": 1.709,
+        "duration": 0.5,
+        "anchor": "сносим следующую цифру"
+      },
+      {
+        "tag": "bring2",
+        "kind": "bring",
+        "start": 1.709,
+        "duration": 0.85,
+        "anchor": "сносим следующую цифру"
+      }
+    ]
+  },
+  {
+    "scene": 5,
+    "duration": 12.9,
+    "events": [
+      {
+        "tag": "q1",
+        "kind": "quot",
+        "start": 3.893,
+        "duration": 0.55,
+        "anchor": "Записываем вторую цифру"
+      }
+    ]
+  },
+  {
+    "scene": 6,
+    "duration": 10.6,
+    "events": [
+      {
+        "tag": "r3",
+        "kind": "row",
+        "start": 3.853,
+        "duration": 0.72,
+        "anchor": "Записываем шестнадцать"
+      },
+      {
+        "tag": "r4",
+        "kind": "row",
+        "start": 8.069,
+        "duration": 0.72,
+        "anchor": "Получаем ноль"
+      }
+    ]
+  },
+  {
+    "scene": 7,
+    "duration": 14,
+    "events": [
+      {
+        "tag": "q0",
+        "kind": "quot",
+        "start": 5.476,
+        "duration": 0.55,
+        "anchor": "пишем два"
+      },
+      {
+        "tag": "r1",
+        "kind": "row",
+        "start": 7.151,
+        "duration": 0.72,
+        "anchor": "Восемь минус восемь"
+      },
+      {
+        "tag": "bring2",
+        "kind": "bring",
+        "start": 10.329,
+        "duration": 0.85,
+        "anchor": "Сносим последнюю цифру"
+      }
+    ]
+  },
+  {
+    "scene": 8,
+    "duration": 12.8,
+    "events": [
+      {
+        "tag": "q1",
+        "kind": "quot",
+        "start": 4.332,
+        "duration": 0.55,
+        "anchor": "цифра частного — ноль"
+      },
+      {
+        "tag": "r3",
+        "kind": "row",
+        "start": 9.532,
+        "duration": 0.72,
+        "anchor": "Получается двадцать"
+      },
+      {
+        "tag": "r4",
+        "kind": "row",
+        "start": 10.082,
+        "duration": 0.72,
+        "anchor": "Получается двадцать"
+      }
+    ]
+  },
+  {
+    "scene": 9,
+    "duration": 12.3,
+    "events": []
+  }
+]
