@@ -45,7 +45,7 @@
  .ai-board{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
-</head>
+<link rel="stylesheet" href="./game-tour.css"></head>
 <body>
 <div class="app">
   <div class="topbar">
@@ -65,7 +65,7 @@
         <p>Карточная игра на деление · упаковка и отправка заказов</p>
       </div>
     </div>
-    <div class="toolbar"><a class="btn" target="_top" href="./index.html#lesson/6" aria-label="Вернуться к уроку 6">← К уроку 6</a>
+    <div class="toolbar"><button class="btn" type="button" id="tourStart">Показать подсказки на поле</button><a class="btn" target="_top" href="./index.html#lesson/6" aria-label="Вернуться к уроку 6">← К уроку 6</a>
       <button class="btn" id="learnBtn">Режим: Учусь</button>
       <button class="btn" id="normalBtn">Режим: Обычный</button>
       <button class="btn" id="shortBtn">Короткая партия</button>
@@ -203,9 +203,9 @@ function luckyScore(card){if(!S||S.difficulty!=='learn')return 0; const player=S
  return best; }
 function pullLucky(chance=.6){ if(S.difficulty!=='learn'||Math.random()>=chance) return pull(); if(!S.deck.length) S.deck=shuffle(S.discard.splice(0)); if(!S.deck.length) return null; let choices=S.deck.map((card,index)=>({index,score:luckyScore(card)})).filter(x=>x.score>=45); if(!choices.length) return pull(); choices.sort((a,b)=>b.score-a.score); const pool=choices.slice(0,Math.min(7,choices.length)); const chosen=pool[Math.floor(Math.random()*pool.length)]; return S.deck.splice(chosen.index,1)[0]; }
 function seedHand(p,types=['books','toys']){ for(const type of types){ let i=S.deck.findIndex(x=>x.kind==='goods'&&x.type===type); if(i>=0) p.hand.push(S.deck.splice(i,1)[0]); } while(p.hand.length<5){ const c=p===S.players[0]?pullLucky(.57):pull(); if(!c) break; p.hand.push(c);} }
-function fresh(goal=15){ const difficulty=S?.difficulty||'learn'; S={goal,difficulty,phase:'main',round:1,deck:newDeck(),discard:[],orders:[makeOrder('books',6),makeOrder('toys',8),makeOrder('cakes',10)],players:[{coins:0,hand:[],lanes:[[],[],[]]},{coins:0,hand:[],lanes:[[],[],[]]}],seed:[],offer:null,logs:['Началась новая партия. Оба игрока соревнуются за общие заказы.'],cleared:[false,false,false],finished:false}; seedHand(S.players[0],['books','toys']); seedHand(S.players[1],['cakes','books']); selection=null; selectedLane=null; save(); render(); }
+function fresh(goal=15,firstDeal=false){ const difficulty=S?.difficulty||'learn'; S={goal,difficulty,phase:'main',round:1,deck:newDeck(),discard:[],orders:[makeOrder('books',6),makeOrder('toys',8),makeOrder('cakes',10)],players:[{coins:0,hand:[],lanes:[[],[],[]]},{coins:0,hand:[],lanes:[[],[],[]]}],seed:[],offer:null,logs:['Началась новая партия. Оба игрока соревнуются за общие заказы.'],cleared:[false,false,false],finished:false}; seedHand(S.players[0],firstDeal ? ['books','toys','books'] : ['books','toys']); seedHand(S.players[1],['cakes','books']); selection=null; selectedLane=null; save(); render(); }
 function save(){try{localStorage.setItem('delivery_game_v1',JSON.stringify(S));}catch(e){}}
-function load(){try{const x=localStorage.getItem('delivery_game_v1'); if(x) {S=JSON.parse(x); if(S?.logs) S.logs=S.logs.map(z=>z.replace(/Фариза/g,'Игрок').replace(/Фаризы/g,'игрока').replace(/доставила/g,'доставил').replace(/набрала/g,'набрал').replace(/открыла/g,'открыл').replace(/приняла/g,'принял').replace(/отказалась/g,'отказался').replace(/поставила/g,'поставил').replace(/использовала/g,'использовал'));}}catch(e){} if(!S) fresh(15); }
+function load(){try{const x=localStorage.getItem('delivery_game_v1'); if(x) {S=JSON.parse(x); if(S?.logs) S.logs=S.logs.map(z=>z.replace(/Фариза/g,'Игрок').replace(/Фаризы/g,'игрока').replace(/доставила/g,'доставил').replace(/набрала/g,'набрал').replace(/открыла/g,'открыл').replace(/приняла/g,'принял').replace(/отказалась/g,'отказался').replace(/поставила/g,'поставил').replace(/использовала/g,'использовал'));}}catch(e){} if(!S) fresh(15,true); }
 function log(msg){S.logs.unshift(msg); S.logs=S.logs.slice(0,18);}
 function toast(msg){const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2800);} 
 function isSelected(source,idx){return selection?.source===source && selection.idx===idx;}
@@ -283,5 +283,5 @@ if('serviceWorker' in navigator && location.protocol !== 'file:'){
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
 }
 </script>
-</body>
+<script src="./game-tour.js" data-game="sluzhba-dostavki"></script></body>
 </html>

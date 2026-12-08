@@ -1,0 +1,8 @@
+.tour-focus{outline:4px solid #006f62!important;outline-offset:-3px}
+.tour-tip{position:fixed;z-index:120;box-sizing:border-box;width:min(290px,calc(100vw - 24px));padding:14px 16px;border:2px solid #26796c;border-radius:14px;background:white;color:#163d34;box-shadow:0 6px 24px #163c3433;font:600 16px/1.35 system-ui,sans-serif}
+.tour-tip[hidden]{display:none}
+.tour-tip::before{content:'';position:absolute;left:var(--arrow);width:12px;height:12px;background:white;border-left:2px solid #26796c;border-top:2px solid #26796c;top:-9px;transform:rotate(45deg)}
+.tour-tip.above::before{top:auto;bottom:-9px;transform:rotate(225deg)}
+.tour-tip p{margin:0 0 8px}
+.tour-tip button{font:650 14px/1.35 system-ui,sans-serif;padding:9px 10px;border:0;border-radius:8px;background:#25665b;color:white;cursor:pointer}
+.tour-tip .skip{background:#edf4ef;color:#27564b}
