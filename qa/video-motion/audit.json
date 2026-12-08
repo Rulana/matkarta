@@ -1,7 +1,7 @@
 [
   {
     "lesson": 6,
-    "duration": 92.3,
+    "duration": 88.8,
     "video": "h264",
     "audio": "aac",
     "sampled_motion": [
@@ -11,7 +11,7 @@
         "name": "Частное",
         "speech_anchor": "На четыре",
         "word_time": 4.558,
-        "video_time": 38.958,
+        "video_time": 35.458,
         "motion": [
           0.00227,
           0.00249
@@ -23,7 +23,7 @@
         "name": "Произведение",
         "speech_anchor": "Записываем произведение",
         "word_time": 4.531,
-        "video_time": 51.431,
+        "video_time": 47.931,
         "motion": [
           0.00464,
           0.00303
@@ -35,7 +35,7 @@
         "name": "Вычитание",
         "speech_anchor": "равно нулю",
         "word_time": 4.385,
-        "video_time": 60.685,
+        "video_time": 57.185,
         "motion": [
           0.00169,
           0.00187

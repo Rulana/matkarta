@@ -11,14 +11,23 @@
   },
   {
     "scene": 3,
-    "duration": 11.7,
+    "duration": 8.2,
     "events": [
+      {
+        "tag": "firstDigit",
+        "kind": "focus",
+        "start": 0.911,
+        "duration": 0.5,
+        "anchor": "первую цифру",
+        "word_time": 0.911
+      },
       {
         "tag": "focus",
         "kind": "focus",
-        "start": 7.683,
+        "start": 4.704,
         "duration": 0.5,
-        "anchor": "берём обе цифры"
+        "anchor": "берём обе цифры",
+        "word_time": 4.704
       }
     ]
   },
