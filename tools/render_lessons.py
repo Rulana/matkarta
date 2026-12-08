@@ -30,7 +30,7 @@ LESSONS={
 6:{'title':'Первый шаг деления уголком','subtitle':'Подбираем · умножаем · вычитаем','scenes':[
  scene(24,6,'Зачем нужен уголок?', 'Двадцать четыре разделить на шесть можно и в уме. Но мы научимся записывать этот пример уголком. Так нам будет легче делить большие числа.'),
  scene(24,6,'Записываем пример', 'Слева записано делимое: двадцать четыре. Справа от черты — делитель шесть. Частное появится под делителем.'),
- scene(24,6,'С какой цифры начинаем?', 'Первая цифра числа двадцать четыре — два. Она меньше шести. Значит, для деления берём обе цифры, число двадцать четыре.',highlight='24'),
+ scene(24,6,'С какой цифры начинаем?', 'Смотрим на первую цифру. Два меньше шести, поэтому берём обе цифры — двадцать четыре.',highlight='24'),
  scene(24,6,'Находим частное', 'Шесть умножить на какое число получится двадцать четыре? На четыре. Записываем четвёрку под делителем. Это частное.',quot='4'),
  scene(24,6,'Умножаем', 'Проверяем: шесть умножить на четыре равно двадцать четыре. Записываем произведение двадцать четыре точно под делимым.',quot='4',lines=[line('24',1,1)]),
  scene(24,6,'Вычитаем', 'Теперь вычитаем. Двадцать четыре минус двадцать четыре равно нулю. Все цифры делимого использованы, поэтому вычисление закончено.',quot='4',lines=[line('24',1,1),line('0',1,2)]),
@@ -117,7 +117,7 @@ def mix_color(src, dst, t):
 # A third tuple value is an intentional delay (seconds) from the spoken anchor.
 EVENT_CUES={
  6:{
-  2:[('focus','берём обе цифры')],
+  2:[('firstDigit','первую цифру'),('focus','берём обе цифры')],
   3:[('q0','На четыре')],
   4:[('r1','Записываем произведение')],
   5:[('r2','равно нулю')],
@@ -239,8 +239,13 @@ def draw_frame(no,sc,idx,total,out,previous=None,events=(),at=None):
  d.text((110,273),f'ШАГ {idx+1:02d} / {total:02d}',font=fonts(17,True),fill=C['teal'])
  for j,part in enumerate(wrap_pixels(sc['cue'],fonts(27,True),367)):
   d.text((109,323+42*j),part,font=fonts(27,True),fill=C['ink'])
- if sc['highlight']:
-  d.text((109,483),'Смотрим на '+sc['highlight'],font=fonts(20,True),fill=C['blue'])
+ highlight=sc['highlight']
+ focus=action_progress(events,'focus',at)
+ if any(e['tag']=='firstDigit' for e in events) and focus==0:
+  highlight=highlight[:1]
+  focus=action_progress(events,'firstDigit',at)
+ if highlight:
+  d.text((109,483),'Смотрим на '+highlight,font=fonts(20,True),fill=C['blue'])
  rounded(d,(536,250,1192,572),'#FAFCFC','#D9E7E4',r=20,width=2)
  a,dv=sc['a'],sc['d'];astr=str(a);n=len(astr)
  unitx=835;space=62;topy=282
@@ -248,14 +253,13 @@ def draw_frame(no,sc,idx,total,out,previous=None,events=(),at=None):
  same=bool(previous and (sc['a'],sc['d'])==(previous['a'],previous['d']))
  prevq=previous['quot'] if same else ''
  prev_rows={row:(str(num),k) for num,k,row in previous['lines']} if same else {}
- focus=action_progress(events,'focus',at)
- active=astr.find(str(sc['highlight'])) if sc['highlight'] else -1
+ active=astr.find(str(highlight)) if highlight else -1
  if active>=0 and focus>.01:
-  last=active+len(str(sc['highlight']))-1
+  last=active+len(str(highlight))-1
   d.rounded_rectangle((xpos(active)-27,topy-7,xpos(last)+31,topy+56),radius=12,
       fill=mix_color('#FAFCFC','#D9F0EA',focus),outline='#5EABA5',width=2)
  for k,ch in enumerate(astr):
-  highlighted=active<=k<active+len(str(sc['highlight'])) if active>=0 else False
+  highlighted=active<=k<active+len(str(highlight)) if active>=0 else False
   color=mix_color(C['ink'],C['teal'],focus) if highlighted else C['ink']
   d.text((xpos(k)-20,topy),ch,font=fonts(43,True),fill=color)
  splitx=unitx+36
@@ -361,7 +365,7 @@ async def run(outdir,lesson_ids,dry_run):
  outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
  timeline_dir=outdir/'qa'/'timelines'
  if not dry_run:timeline_dir.mkdir(parents=True,exist_ok=True)
- for no in lesson_ids:
+ for no in [6]:
   data=LESSONS[no];clips=[];records=[]
   temp=outdir/f'.lesson-{no}-parts';temp.mkdir(exist_ok=True)
   for i,s in enumerate(data['scenes']):
