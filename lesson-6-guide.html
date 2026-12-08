@@ -21,13 +21,15 @@ h1{font-size:clamp(23px,4vw,32px);line-height:1.15;letter-spacing:-.04em;margin:
 <body><main class="wrap"><div class="eyebrow">МатКарта · Урок 6</div><h1>Первый шаг деления уголком</h1><p class="intro">Понимаем каждую запись, прежде чем начинать тренажёр.</p>
 <section class="card"><div id="stepBadge" class="stepbadge"></div><h2 class="steptitle" id="stepTitle"></h2><p class="explanation" id="stepText"></p>
 <div class="visual"><div><div id="grid" class="grid" role="img" aria-label="Запись деления уголком"></div><div id="note" class="note"></div></div></div>
-<div class="progress" id="progress"></div><div class="actions"><button id="prev" class="secondary">Назад</button><button id="next">Далее</button></div></section>
+<div id="practice" hidden><details><summary>Подсказка</summary><p>Сколько семёрок в числе 56?</p></details><details><summary>Проверить решение</summary><p>Частное 8. Под делимым запиши 56 и вычти: 56 − 56 = 0.</p></details><p><a target="_top" href="./index.html#lesson/6/trainer">Перейти к тренажёру</a></p></div><div class="progress" id="progress"></div><div class="actions"><button id="prev" class="secondary">Назад</button><button id="next">Далее</button></div></section>
 <p class="after">Выбирай удобный формат: эти карточки или видеоролик с озвучкой. Оба доступны в том же уроке МатКарты.</p>
 </main><script>
-const slides=[{"title":"Зачем нужен уголок?","text":"24 : 6 можно решить в уме. Мы учимся записывать этот простой пример уголком, чтобы потом тем же способом делить большие числа.","rows":["24","","","",""],"q":"","note":"24 — делимое, 6 — делитель"},{"title":"С чего начать?","text":"Смотрим на первую цифру делимого: 2 меньше 6. Поэтому берём сразу всё число 24.","rows":["24","","","",""],"q":"","note":"Выбрали число 24"},{"title":"Находим цифру частного","text":"6 умножить на какое число получится 24? На 4. Пишем 4 справа под чертой.","rows":["24","","","",""],"q":"4","note":"6 × 4 = 24"},{"title":"Записываем произведение","text":"Мы нашли 6 × 4 = 24. Записываем 24 точно под делимым, чтобы вычесть.","rows":["24","24","","",""],"q":"4","note":"Число 24 в строке под делимым"},{"title":"Вычитаем","text":"24 − 24 = 0. Ничего не осталось, все цифры делимого использованы. Деление закончено.","rows":["24","24"," 0","",""],"q":"4","note":"24 : 6 = 4, остаток 0"},{"title":"А теперь самостоятельно","text":"Попробуй решить уголком 56 : 7. Сначала найди частное, потом произведение под делимым и разность. В тренажёре тебя ждут 15 примеров.","rows":["24","24"," 0","",""],"q":"4","note":"Алгоритм: подбери → умножь → вычти"}], div="6", initial="24";
+const slides=[{"title":"Зачем нужен уголок?","text":"24 : 6 можно решить в уме. Мы учимся записывать этот простой пример уголком, чтобы потом тем же способом делить большие числа.","rows":["24","","","",""],"q":"","note":"24 — делимое, 6 — делитель"},{"title":"С чего начать?","text":"Смотрим на первую цифру делимого: 2 меньше 6. Поэтому берём сразу всё число 24.","rows":["24","","","",""],"q":"","note":"Выбрали число 24"},{"title":"Находим цифру частного","text":"6 умножить на какое число получится 24? На 4. Пишем 4 справа под чертой.","rows":["24","","","",""],"q":"4","note":"6 × 4 = 24"},{"title":"Записываем произведение","text":"Мы нашли 6 × 4 = 24. Записываем 24 точно под делимым, чтобы вычесть.","rows":["24","24","","",""],"q":"4","note":"Число 24 в строке под делимым"},{"title":"Вычитаем","text":"24 − 24 = 0. Ничего не осталось, все цифры делимого использованы. Деление закончено.","rows":["24","24"," 0","",""],"q":"4","note":"24 : 6 = 4, остаток 0"},{"title":"А теперь самостоятельно","text":"Попробуй решить уголком 56 : 7. Сначала найди частное, потом произведение под делимым и разность. В тренажёре тебя ждут 15 примеров.","rows":["56","","","",""],"q":"","note":"Алгоритм: подбери → умножь → вычти","dividend":"56","divisor":"7"}], div="6", initial="24";
 const n=2; let index=0;
 const el=id=>document.getElementById(id);
 function render(){
+ el("practice").hidden=index!==slides.length-1;
+ el("practice").querySelectorAll("details").forEach(d=>d.open=false);
  const s=slides[index];el("stepBadge").textContent="ШАГ "+(index+1)+" / "+slides.length;
  el("stepTitle").textContent=s.title;el("stepText").textContent=s.text;el("note").textContent=s.note;
  const g=el("grid");g.innerHTML="";g.style.setProperty("--cols",n+2);
@@ -36,8 +38,8 @@ function render(){
   if(c===n-1)cell.classList.add("divider");
   if(r===0&&c===n)cell.classList.add("hrule");
   let value="";
-  if(r===0&&c<n){value=initial[c];cell.classList.add("given");}
-  if(r===0&&c===n){value=div;cell.classList.add("given");}
+  if(r===0&&c<n){value=(s.dividend||initial)[c];cell.classList.add("given");}
+  if(r===0&&c===n){value=s.divisor||div;cell.classList.add("given");}
   if(r>0&&c<n){value=(s.rows[r]||"").padEnd(n," ")[c]||"";if(value.trim())cell.classList.add("filled");}
   if(r===1&&c>=n){value=s.q[c-n]||"";if(value)cell.classList.add("filled");}
   cell.textContent=value===" "?"":value;

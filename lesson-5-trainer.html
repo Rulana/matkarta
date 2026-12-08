@@ -85,7 +85,12 @@ function shuffle(arr){
   for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
   return arr;
 }
-function who(){ return `<div class="who">Ребёнок: ${playerName} · ${TODAY}</div>`; }
+function who(){
+  const label = document.createElement("div");
+  label.className = "who";
+  label.textContent = `Ребёнок: ${playerName} · ${TODAY}`;
+  return label.outerHTML;
+}
 
 // Ячейки: null — пусто; {g} — дано; {s} — знак; {e} — клетка ребёнка; t:1 — линия сверху
 function cellHtml(c){
@@ -180,7 +185,7 @@ function makeTasks(){
       if (used.has(key)) continue;
       used.add(key);
       const t=build(a,b);
-      t.task=level.name+" · Заполни все клетки столбика.";
+      t.task=level.name+" · "+t.task;
       tasks.push(t);
       if (++count===5) break;
     }
@@ -269,7 +274,7 @@ function renderTask(){
     // они не должны блокировать проверку правильного ответа.
     const empty = inputs.findIndex((i, k) => !i.disabled && i.value === "" && exps[k] !== "");
     if (empty !== -1){
-      fb.className = "fb bad"; fb.textContent = "Заполни все пустые клетки.";
+      fb.className = "fb bad"; fb.textContent = "В выделенную клетку нужно записать цифру. Ненужные разряды слева оставь пустыми.";
       inputs[empty].focus(); return;
     }
     const wrong = [];
