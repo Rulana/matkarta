@@ -1,71 +1,432 @@
-<!doctype html><html lang="ru"><head>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21676A">
 <link rel="icon" type="image/png" sizes="48x48" href="./icons/matkarta-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/matkarta-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./icons/matkarta-16.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Урок 6 · Пошаговый разбор</title><style>
-:root{--ink:#203b45;--muted:#607c82;--bg:#f4f6f2;--blue:#327c92;--gold:#eab874;--line:#cbd9d5}
-*{box-sizing:border-box}body{margin:0;padding:24px 12px 40px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(circle at 0% 0%,#dcefeb,transparent 58%),var(--bg)}
-.wrap{max-width:660px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(23px,4vw,32px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 7px}.intro{font-size:15px;color:var(--muted);margin:0 0 20px}
-.card{background:white;border:1px solid #dfe8e4;border-radius:22px;padding:24px;box-shadow:0 8px 35px #214c4c0e}
-.stepbadge{font-size:13px;font-weight:750;color:#347e84;letter-spacing:.05em}.steptitle{font-size:23px;margin:12px 0 8px;letter-spacing:-.03em}.explanation{font-size:16px;line-height:1.55;min-height:77px;max-width:530px;color:#425962}
-.visual{border:1px solid #dfe8e8;background:#fbfdfc;border-radius:17px;padding:16px;margin:15px auto 22px;display:grid;place-items:center;min-height:208px;overflow:hidden}
-.grid{display:grid;grid-template-columns:repeat(var(--cols),47px);grid-template-rows:repeat(5,42px);font-size:24px;line-height:1;font-weight:680;letter-spacing:0;font-variant-numeric:tabular-nums}
-.cell{display:grid;place-items:center;min-height:42px;width:47px;animation:show .23s ease both}.cell.divider{border-right:3px solid #3c6068}.cell.hrule{border-bottom:3px solid #3c6068}.cell.given{color:#1e4450}.cell.filled{color:#266f91;background:#e6f4f6}.cell:last-child{border-radius:0 0 8px 0}
-.note{font-size:13px;color:#55747c;text-align:center;margin-top:8px;min-height:18px}
-.progress{display:flex;gap:7px;justify-content:center;margin:15px 0 19px}.progress span{width:9px;height:9px;border-radius:50%;background:#cbdcd7}.progress span.active{background:#318e94}
-.actions{display:flex;justify-content:space-between;gap:10px}.actions button{font:inherit;font-weight:750;border:none;padding:12px 18px;border-radius:12px;background:#256d79;color:#fff;cursor:pointer;min-width:120px}.actions button.secondary{background:#ecf3f1;color:#34656b}.actions button:disabled{opacity:.35;cursor:default}
-.after{margin-top:16px;padding:14px 18px;border-radius:14px;background:#e9f2ee;color:#365f60;font-size:14px}
-@keyframes show{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:440px){.card{padding:18px 14px}.grid{grid-template-columns:repeat(var(--cols),40px);grid-template-rows:repeat(5,40px);font-size:22px}.cell{width:40px;height:40px}.visual{padding:10px}.explanation{min-height:100px}}
-.minus{position:relative}.minus:before{content:"−";position:absolute;left:-18px;color:#a64826}.product{border-bottom:2px solid #326170}.tens{background:#ffedb9!important}#try{border:0;border-radius:11px;padding:12px 16px;font:inherit;background:#256d79;color:white}</style></head>
-<body><main class="wrap"><div class="eyebrow">МатКарта · Урок 6</div><h1>Первый шаг деления уголком</h1><p class="intro">Понимаем каждую запись, прежде чем начинать тренажёр.</p>
-<section class="card"><div id="stepBadge" class="stepbadge"></div><h2 class="steptitle" id="stepTitle"></h2><p class="explanation" id="stepText"></p>
-<div class="visual"><div><div id="grid" class="grid" role="img" aria-label="Запись деления уголком"></div><div id="note" class="note"></div></div></div>
-<button id="try" hidden>Проверить выбор</button><div id="practice" hidden><details><summary>Подсказка</summary><p>Сколько семёрок в числе 56?</p></details><details><summary>Ещё подсказка</summary><p>Семь семёрок — 49. Сколько нужно добавить до 56? Сколько теперь семёрок?</p></details><details><summary>Проверить решение</summary><p>Частное 8. Под делимым запиши 56 и вычти. 56 − 56 = 0. Ноль поставь под шестёркой, в единицах.</p></details><p><a target="_top" href="./index.html#lesson/6/trainer">Перейти к тренажёру</a></p></div><div class="progress" id="progress"></div><div class="actions"><button id="prev" class="secondary">Назад</button><button id="next">Далее</button></div></section>
-<p class="after">Выбирай удобный формат: эти карточки или видеоролик с озвучкой. Оба доступны в том же уроке МатКарты.</p>
-</main><script>
-const slides=[{"title": "Зачем нужен уголок?", "text": "Разберём, как записать 24 : 6 уголком. Потом так же будем делить большие числа.", "rows": ["24", "", "", "", ""], "q": "", "note": "24 — делимое, 6 — делитель. Ответ появится под шестёркой."}, {"title": "С чего начать?", "text": "Смотрим на первую цифру. Два меньше шести, поэтому берём обе цифры — двадцать четыре.", "rows": ["24", "", "", "", ""], "q": "", "note": "Выбрали число 24"}, {"title": "Находим цифру частного", "text": "На какое число нужно умножить 6, чтобы получить 24?", "rows": ["24", "", "", "", ""], "q": "", "note": "6 × □ = 24"}, {"title": "Записываем произведение", "text": "Мы взяли четыре шестёрки. Это 24. Запишем их под верхним числом и вычтем. Так узнаем, сколько осталось.", "rows": ["24", "24", "", "", ""], "q": "4", "note": "Число 24 в строке под делимым"}, {"title": "Вычитаем", "text": "24 − 24 = 0. Ничего не осталось, все цифры делимого использованы. Деление закончено.", "rows": ["24", "24", " 0", "", ""], "q": "4", "note": "24 : 6 = 4, остаток 0"}, {"title": "А теперь самостоятельно", "text": "Попробуй решить уголком 56 : 7. Сначала найди частное, потом произведение под делимым и разность. В тренажёре тебя ждут 15 примеров.", "rows": ["56", "", "", "", ""], "q": "", "note": "Алгоритм: подбери → умножь → вычти", "dividend": "56", "divisor": "7"}], div="6", initial="24";
-const n=2; let index=0;
-const el=id=>document.getElementById(id);
-function render(open=false){
- el("practice").hidden=index!==slides.length-1;
- if(!open)el("practice").querySelectorAll("details").forEach(d=>d.open=false);
- if(render.started&&!open)document.querySelector('.card').scrollIntoView({block:'start'});render.started=true;
- const num=6,s=JSON.parse(JSON.stringify(slides[index]));
- const attempt=index===(num===6?2:1);
- el("try").hidden=!attempt||open;
- el("try").onclick=()=>render(true);
- if(attempt&&open){
-  s.q=num===6?'4':'1';
-  s.note=num===6?'6 × 4 = 24':'1 десяток в ответе';
-  s.text=num===6?'На 4, ведь 6 × 4 = 24. Пишем 4 справа под чертой. Это частное.':'По одному десятку хватит, по два понадобилось бы 8. Поэтому первая цифра ответа — 1. Это один десяток.';
- }
- if(index===slides.length-1){
-   s.text='Сначала реши в тетради. Потом открой решение и сравни записи.';
-   if(open&&num===6){s.rows=['56','56',' 0','',''];s.q='8';s.note='Остаток 0 под единицами'}
- }
- el("stepBadge").textContent="ШАГ "+(index+1)+" / "+slides.length;
- el("stepTitle").textContent=s.title;el("stepText").textContent=s.text;el("note").textContent=s.note;
- const g=el("grid");g.innerHTML="";g.style.setProperty("--cols",n+2);
- for(let r=0;r<5;r++)for(let c=0;c<n+2;c++){
-  const cell=document.createElement("span");cell.className="cell";
-  if(c===n-1)cell.classList.add("divider");
-  if(r===0&&c===n)cell.classList.add("hrule");
-  let value="";
-  if(r===0&&c<n){value=(s.dividend||initial)[c];cell.classList.add("given");}
-  if(r===0&&c===n){value=s.divisor||div;cell.classList.add("given");}
-  if(r>0&&c<n){value=(s.rows[r]||"").padEnd(n," ")[c]||"";if(value.trim())cell.classList.add("filled");}
-  if(r===1&&c>=n){value=s.q[c-n]||"";if(value)cell.classList.add("filled");}
-  if((r===1||r===3)&&c<n&&value.trim()){cell.classList.add('product');if(!s.rows[r][c-1]?.trim())cell.classList.add('minus')}
-  if(num===7&&[2,3].includes(index)&&c===0&&[0,2].includes(r))cell.classList.add('tens');
-  cell.textContent=value===" "?"":value;
-  g.appendChild(cell);
- }
- el("progress").innerHTML=slides.map((_,k)=>'<span class="'+(k===index?"active":"")+'"></span>').join("");
- el("prev").disabled=index===0;el("next").textContent=index===slides.length-1?"С начала":"Далее";
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/matkarta-16.png">
+<title>Карточки с объяснениями · МатКарта</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f6f9f6; --ink:#173c45; --muted:#4e6970; --teal:#176b69;
+  --dark:#115a59; --mint:#e6f4f0; --line:#d9e7e3; --amber:#ffe296;
+  --u:clamp(28px,8.4vw,39px);
 }
-el("prev").addEventListener("click",()=>{index=Math.max(0,index-1);render();});
-el("next").addEventListener("click",()=>{index=index===slides.length-1?0:index+1;render();});
-el('practice').querySelectorAll('details')[2].ontoggle=e=>{if(index===5&&e.target.open)render(true);};
-render();
-</script></body></html>
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.46 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#e0f0ea,transparent 72%);min-height:100vh}
+main{width:min(100%,668px);margin:auto;padding:clamp(10px,3vw,24px) 14px 24px}
+header{margin:0 3px 16px}
+#tag,.brand,.meter,.actions,.help,.top,.topic{display:flex;align-items:center}
+#tag,.brand,.top{gap:10px}
+#tag{font-size:12px;font-weight:790;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.brand{font-size:20px;letter-spacing:-.04em;font-weight:810}
+.brand img{width:42px;height:42px;border-radius:12px}
+.top,.meter,.actions,.topic{justify-content:space-between}
+select{font-family:inherit;font-weight:650;font-size:15px;border-radius:12px;border:1px solid #c6dad3;color:var(--dark);background:#fff;padding:9px 12px;cursor:pointer;max-width:58%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,4vw,28px);letter-spacing:-.035em;line-height:1.16;margin-top:10px;text-wrap:balance}
+article{position:relative;padding:clamp(16px,3vw,26px);border-radius:23px;background:white;border:1px solid var(--line);box-shadow:0 8px 30px #1948460b;scroll-margin:6px}
+.meter{gap:14px;color:var(--teal);font-size:12px;font-weight:740;letter-spacing:.045em}
+#counter{text-transform:uppercase;white-space:nowrap}
+#progress{display:flex;gap:4px;flex:1;max-width:194px}
+#progress i{height:5px;border-radius:3px;background:#deebe7;flex:1}
+#progress .past{background:#66a39e}
+#progress .active{background:var(--teal);flex:1.7}
+h2{font-size:clamp(21px,3.6vw,26px);line-height:1.17;letter-spacing:-.03em;margin:14px 0 8px;text-wrap:balance;outline:none}
+#stepBody{color:#304f57;text-wrap:pretty}
+.visual{
+  background-color:#f7fbf9;
+  background-image:linear-gradient(90deg,#20625508 1px,transparent 1px),linear-gradient(#20625508 1px,transparent 1px);
+  background-size:var(--u) var(--u);background-position:center;
+  border-radius:16px;border:1px solid #dcebe6;
+  display:grid;justify-items:center;align-content:center;gap:12px;
+  padding:16px 8px;margin:16px 0 12px;min-height:182px;
+}
+#visual{display:grid;place-content:center;width:100%}
+#formula{font-size:clamp(16px,3.5vw,20px);line-height:1.4;color:var(--dark);font-weight:710;letter-spacing:-.01em;text-align:center;max-width:100%;text-wrap:balance;font-variant-numeric:tabular-nums}
+#formula>div+div{margin-top:2px}
+mark{color:var(--ink);background:var(--amber);border-radius:.22em;padding:0 .07em}
+.dots{--side:clamp(15px,4.3vw,20px);display:grid;gap:4px;padding:2px 0}
+.dot{width:var(--side);height:var(--side);border-radius:26%;background:#55a49b;box-shadow:inset 0 0 0 1px #25685824}
+.gold{background:#f4c764;box-shadow:inset 0 0 0 1px #b8832866}
+.strike{position:relative;background:#f4e6cc}
+.strike::after{content:'';position:absolute;inset:46% -10% auto;height:2px;border-radius:3px;background:#9d5041;transform:rotate(-40deg)}
+.notebook{display:grid;grid-template-columns:repeat(var(--cols),var(--u));font:700 calc(.69 * var(--u))/1 ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+.cell{display:grid;place-items:center;height:var(--u);position:relative;isolation:isolate}
+.cell.small{font-size:.65em;height:calc(var(--u) * .7)}
+.cell::before{content:'';position:absolute;inset:2px;border-radius:7px;z-index:-1}
+.cell.written{color:var(--teal)}
+.cell.focus::before{background:var(--amber)}
+.cell.focus{color:#283f40}
+.cell.empty::before{border:1.5px dashed #729a94;background:#ffffff9c}
+.cell.empty.focus::before{border-color:#99752d;background:#ffefbd}
+.cell.bar{box-shadow:inset 0 -2px #42616a}
+.cell.vert{border-right:2px solid #42616a}
+.cell.sign{font-weight:570;color:#527278}
+.cell.minus::after{content:'−';position:absolute;right:100%;width:var(--u);text-align:center;color:#994b30;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .drop{animation:bring .42s ease-out both}
+  @keyframes bring{from{transform:translateY(calc(-2 * var(--u)));opacity:0}20%{opacity:.7}to{transform:translateY(0);opacity:1}}
+}
+button,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{border:0;cursor:pointer;font:670 15px/1.25 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;border-radius:12px;padding:11px 16px;min-height:44px;letter-spacing:-.01em;text-align:center}
+button{background:var(--teal);color:#fff}
+button:hover:enabled{background:var(--dark)}
+:is(button,a,select):focus-visible{outline:3px solid #ad7410;outline-offset:3px}
+button:disabled{opacity:.44;cursor:default}
+button.light{color:var(--dark);background:#ecf5f1}
+button.light:hover:enabled{background:#dcefea}
+button.outline{color:var(--teal);background:white;border:1px solid #b9d6cd}
+button.outline[aria-expanded=true],button.outline:hover:enabled{background:#edf7f3}
+.help{gap:8px;flex-wrap:wrap}
+#checked{margin-bottom:10px}
+.help:has(#answerStep[aria-expanded=true]) button{font-size:14px;padding:6px;min-height:40px;background:transparent;color:var(--dark);text-decoration:underline;text-underline-offset:3px}
+.help button{flex:1 1 auto;padding:10px 12px;font-size:14px}
+#hint,#checked{scroll-margin:14px;border-radius:13px;margin-top:10px;padding:12px 14px;color:#254a4b;background:#e9f5f0;line-height:1.45}
+#hint{background:#fff6db;color:#5b492c}
+#hint p+p{margin-top:8px}
+#advance{scroll-margin:14px;display:block;margin:10px auto 0}
+#more{color:#6b5114;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:6px 0 0}
+.actions{gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #e1ece8}
+.actions button{min-width:108px}
+#previous::before{content:'←';margin-right:7px}
+#next:not(.restart)::after{content:'→';margin-left:7px}
+#toTrainer{display:block;width:fit-content;margin:6px auto 0;font-size:14px;color:var(--dark);text-underline-offset:4px}
+#toTrainer.final{background:var(--teal);color:white;text-decoration:none;margin-top:12px}
+.inFrame header{display:none}
+.inFrame main{padding:12px}
+.inFrame article{padding:clamp(14px,3vw,24px)}
+@media(max-width:500px),(max-height:640px){
+  main,.inFrame main{padding:10px 8px 16px}
+  header{margin-bottom:12px}
+  article{padding:16px 14px;border-radius:18px}
+  .visual{padding:12px 4px;margin:12px 0;gap:9px;min-height:150px}
+  .actions{margin-top:13px;padding-top:12px}
+  h2{margin-top:11px}
+  .meter{font-size:11px}
+  #progress{max-width:132px}
+  .inFrame article{padding:14px}
+}
+@media(max-width:350px){
+  .actions button{min-width:0;padding:10px 12px}
+  .help button{padding:9px 7px;font-size:13px}
+  .brand{font-size:18px;gap:6px}
+  .brand img{width:34px;height:34px}
+  .inFrame main{padding:6px}
+  .inFrame article{padding:12px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div id="tag"></div>
+
+    <h1 id="lessonName"></h1>
+  </header>
+  <article id="card" aria-labelledby="stepTitle">
+    <div class="meter"><span id="counter"></span><span id="progress" aria-hidden="true"></span></div>
+    <h2 id="stepTitle" tabindex="-1"></h2>
+    <p id="stepBody"></p>
+    <div class="visual">
+      <div id="visual" role="img"></div>
+      <div id="formula"></div>
+    </div>
+    <div aria-live="polite" aria-atomic="true"><p id="checked" hidden></p></div>
+    <div class="help">
+      <button id="hintStep" class="outline" aria-controls="hint" aria-expanded="false">Подсказка</button>
+      <button id="answerStep" class="light" aria-controls="checked" aria-expanded="false"></button>
+    </div>
+    <div id="hint" hidden><div id="hintText"></div><button id="more">Ещё подсказка</button></div>
+    <button id="advance" hidden></button>
+    <div class="actions">
+      <button id="previous" class="light">Назад</button>
+      <button id="next">Далее</button>
+    </div>
+  </article>
+  <a id="toTrainer" target="_top">Перейти к тренажёру</a>
+</main>
+<script>
+'use strict';
+const lessons = new Map();
+const lesson = (id,title,steps) => lessons.set(id,{title,steps});
+const dots = (rows,cols,split=rows,strike=false,extra=0) => ({type:'dots',rows,cols,split,strike,extra});
+// Строки столбика: a и b — множители, p и q — произведения, z — сумма.
+// c и t — переносы при умножении и сложении. Разряды нумеруются с 0 справа.
+const m = (a,b,rows=[],focus='',carry='',sumCarry='') => ({type:'multiply',a,b,rows,focus,carry,sumCarry});
+// Стадии деления: 0 — условие, 1–3 — цифра, произведение, разность,
+// 4 — снос, 5–7 — вторая цифра, произведение, разность.
+const d = (a,b,stage=0,focus='') => ({type:'divide',a,b,stage,focus});
+const answer = (text,drawing,formula,label) => ({text,drawing,formula,label});
+function card(title,body,drawing,formula,hints=[],...answers) {
+  hints = [].concat(hints).map(h=>typeof h==='string'?{text:h}:h);
+  return {title,body,drawing,formula,hints,answers};
+}
+function practice(...args) { return {...card(...args),practice:true} }
+lesson(6, 'Первый шаг деления уголком', [
+  card('Что показывает уголок?',
+    'Разложим 24 карандаша в наборы по 6. Слева пишем 24 — это делимое. Справа пишем 6 — делитель. Число наборов запишем под шестёркой.',
+    d(24,6,0,'start'), '24 : 6 = ?'),
+  card('С чего начать?',
+    'Посмотри на первую цифру числа 24. Начнём делить с двойки или возьмём сразу 24?',
+    d(24,6,0,'first'), '2 или 24?', 'Сравни 2 и 6.',
+    answer('Два меньше шести, берём 24.',
+      d(24,6,0,'start'), '2 < 6', 'Сверить выбор')),
+  card('Сколько шестёрок в 24?',
+    'Чтобы найти число наборов, вспомни умножение. На какое число умножим 6, чтобы получить 24?',
+    d(24,6,0,'start'), '6 × □ = 24', 'Три шестёрки — это 18. Сколько не хватает до 24?',
+    answer('Четыре шестёрки дают 24. Под чертой справа пишем 4. Результат деления называют частным.',
+      d(24,6,1), '6 × 4 = 24', 'Проверить выбор')),
+  card('Зачем ещё раз писать 24?',
+    'Справа записали число наборов. А сколько карандашей мы в них положили? Это число запишем слева, под делимым.',
+    d(24,6,1), '4 × 6 = ?', 'В каждом из четырёх наборов по 6 карандашей.',
+    answer('Разложили 4 × 6 = 24 карандаша. Верхнее число показывает, сколько было, нижнее — сколько разложили.',
+      d(24,6,2), '4 × 6 = 24', 'Показать запись')),
+  card('Сколько осталось?',
+    'Из 24 карандашей разложили 24. Вычти нижнее число из верхнего. Куда запишешь остаток?',
+    d(24,6,2), '24 − 24 = ?', 'Последнюю цифру разности ставим под единицами.',
+    answer('Осталось 0 карандашей. Ноль пишем под четвёркой. Все цифры делимого использованы. Получилось ровно 4 набора.',
+      d(24,6,3), '24 − 24 = 0\n24 : 6 = 4')),
+  practice('Теперь самостоятельно',
+    'Раздели 56 на 7 уголком в тетради. Запиши частное, произведение под делимым и разность.',
+    d(56,7), '56 : 7 = ?', ['Какое число при умножении на 7 даст 56?', 'Семь семёрок — 49. Сколько не хватает до 56? Сколько это ещё семёрок?'],
+    answer('Семь семёрок и ещё одна дают 56. Пишем 8 справа. Произведение 8 × 7 = 56 ставим под делимым. Ноль пишем под шестёркой.',
+      d(56,7,3), '56 − 56 = 0\n56 : 7 = 8'))
+]);
+
+const byId = id => document.getElementById(id);
+function element(tag, name, value='') {
+  const el = document.createElement(tag);
+  el.className = name;
+  el.textContent = value;
+  return el;
+}
+function grid(width) {
+  const g = element('div','notebook');
+  g.style.setProperty('--cols',width);
+  return g;
+}
+function drawDots(v) {
+  const g = element('div','dots');
+  g.style.gridTemplateColumns = 'repeat('+v.cols+',var(--side))';
+  const count = v.rows*v.cols + v.extra;
+  for(let i=0;i<count;i++) {
+    const tile=element('span','dot');
+    if(Math.floor(i/v.cols)>=v.split) tile.classList.add('gold');
+    if(v.strike && i >= count-v.cols) tile.classList.add('strike');
+    g.append(tile);
+  }
+  let alt='Рядов по '+v.cols+' клеток — '+v.rows+'.';
+  if(v.extra) alt+=' Ещё одна клетка отдельно.';
+  if(v.strike) alt+=' Последний ряд зачёркнут.';
+  if(v.split<v.rows && !v.strike) alt+=' Отдельно выделены ряды после '+v.split+'-го.';
+  return [g,alt];
+}
+function multiply(v) {
+  const rows=[];
+  const add=(key,txt,sign='',bar=false,small=false)=>rows.push({key,txt:String(txt),sign,bar,small});
+  if(v.carry) add('c',v.carry,'',false,true);
+  add('a',v.a);
+  add('b',v.b,'×',true);
+  if(v.sumCarry) add('t',v.sumCarry,'',false,true);
+  v.rows.forEach((row,i)=>add('pqz'[i],row,i===1?'+':'',i===1));
+  const len=Math.max(...rows.map(r=>r.txt.length));
+  const g=grid(len+1), hot=v.focus.split(' ');
+  const desc=['Столбиком. '+v.a+' умножить на '+v.b+'.'];
+  for(const row of rows) {
+    const str=row.txt.padStart(len,' ');
+    const sign=element('span','cell sign',row.sign);
+    if(row.small)sign.classList.add('small');
+    if(row.bar)sign.classList.add('bar');
+    g.append(sign);
+    if(row.small)desc.push('Перенос '+row.txt.trim()+' в разряд '+(row.txt.endsWith('   ')?'тысяч':row.txt.endsWith('  ')?'сотен':'десятков')+'.');
+    if('pqz'.includes(row.key))desc.push((row.key==='z'?'Сумма ':row.key==='q'?'Вторая строка ':'Под чертой ')+row.txt.replaceAll('?',' пропуск ')+'.');
+    for(let j=0;j<len;j++) {
+      const key=row.key+(len-1-j);
+      const c=element('span','cell',str[j]==='?'?'':str[j].trim());
+      c.dataset.pos=key;
+      if(str[j]==='?') c.classList.add('empty');
+      if(hot.includes(key)) c.classList.add('focus');
+      if(row.small)c.classList.add('small');
+      if(row.bar)c.classList.add('bar');
+      if(!'ab'.includes(row.key))c.classList.add('written');
+      g.append(c);
+    }
+  }
+  return [g,desc.join(' ')];
+}
+function division(v,animate) {
+  const {a,b,stage,focus}=v, digits=String(a), n=digits.length;
+  const right=Math.max(2,String(b).length);
+  const span=n+right, g=grid(span);
+  let k=1;
+  while(k<n && Number(digits.slice(0,k))<b) k++;
+  const current=Number(digits.slice(0,k)), q1=Math.floor(current/b);
+  const rest=current-q1*b;
+  const second=rest*10+Number(digits[k]||0),q2=Math.floor(second/b);
+  const quotient=(stage>=1?String(q1):'')+(stage>=5?String(q2):'');
+  const h=stage>=7?5:stage>=6?4:stage>=3?3:2;
+  const cells=Array.from({length:h},(_,r)=>Array.from({length:span},(_,c)=>{
+    const cell=element('span','cell');
+    cell.dataset.pos=r+'-'+c;
+    if(c===n-1)cell.classList.add('vert');
+    if(r===0 && c>=n)cell.classList.add('bar');
+    g.append(cell);
+    return cell;
+  }));
+  const alt=[a+' разделить на '+b+' уголком.'];
+  function write(r,start,value,hot=false) {
+    [...String(value)].forEach((digit,i)=>{
+      const cell=cells[r][start+i];
+      cell.textContent=digit;
+      if(r>0)cell.classList.add('written');
+      if(hot)cell.classList.add('focus');
+    });
+  }
+  function subtract(r,end,product,hot) {
+    const start=end-String(product).length;
+    write(r,start,product,hot);
+    const from=end-String(r===1?current:second).length;
+    cells[r][from].classList.add('minus');
+    for(let c=from;c<end;c++) cells[r][c].classList.add('bar');
+    alt.push('Вычитаем '+product+'.');
+  }
+  write(0,0,digits);
+  write(0,n,b);
+  const part=focus==='pair'?2:focus==='first'?1:focus==='start'?k:0;
+  for(let i=0;i<part;i++) cells[0][i].classList.add('focus');
+  if(part)alt.push('Выделено '+digits.slice(0,part)+'.');
+  if(quotient) {
+    write(1,n,quotient);
+    alt.push('В частном записано '+quotient+'.');
+    if(stage===1 || stage===5)cells[1][n+quotient.length-1].classList.add('focus');
+  }
+  if(stage>=2)subtract(1,k,q1*b,stage===2);
+  if(stage===3) {
+    write(2,k-String(rest).length,rest,true);
+    alt.push('Осталось '+rest+'.');
+    if(focus==='before')cells[0][k].classList.add('focus');
+  }
+  if(stage>=4) {
+    if(rest>0)write(2,k-String(rest).length,rest,stage===4);
+    write(2,k,digits[k],stage===4);
+    alt.push('После сноса цифры '+digits[k]+' получилось '+second+'.');
+    if(stage===4) {
+      cells[0][k].classList.add('focus');
+      if(animate)cells[2][k].classList.add('drop');
+    }
+  }
+  if(stage>=6)subtract(3,n,q2*b,stage===6);
+  if(stage>=7) {
+    const remainder=second-q2*b;
+    write(4,n-String(remainder).length,remainder,true);
+    alt.push('Остаток '+remainder+'.');
+  }
+  return [g,alt.join(' ')];
+}
+function showMath(view,animate) {
+  const drawing=view.drawing||current().drawing;
+  const [g,alt]=drawing.type==='dots'?drawDots(drawing):
+    drawing.type==='multiply'?multiply(drawing):division(drawing,animate);
+  byId('visual').replaceChildren(g);
+  byId('visual').setAttribute('aria-label',alt);
+  byId('formula').replaceChildren(...view.formula.split('\n').map(line=>{
+    const el=element('div','');
+    line.split(/[{}]/).forEach((t,i)=>el.append(i%2?element('mark','',t):t));
+    return el;
+  }));
+}
+const standalone=!!byId('picker');
+const query=new URLSearchParams(location.search);
+let num=standalone?1:(lessons.size===1 ? lessons.keys().next().value : Number(query.get('lesson')));
+let index=0, hintCount=0, revealed=0;
+const current=()=>lessons.get(num).steps[index];
+const hintButton=byId('hintStep'), checkButton=byId('answerStep'), advance=byId('advance');
+const more=byId('more'), prev=byId('previous'), next=byId('next');
+if(!standalone && window!==window.top) document.body.classList.add('inFrame');
+function render(animate=false) {
+  const step=current(), opened=revealed>0, helped=hintCount>0;
+  const part=step.answers[revealed-1],hint=step.hints[hintCount-1];
+  showMath(opened?part:(helped && hint.drawing?{...step,drawing:hint.drawing}:step),animate && opened);
+  hintButton.hidden=!step.hints.length || opened;
+  hintButton.textContent=helped?'Скрыть подсказку':'Подсказка';
+  hintButton.setAttribute('aria-expanded',String(helped));
+  byId('hint').hidden=!helped;
+  byId('hintText').replaceChildren(...step.hints.slice(0,hintCount).map(h=>element('p','',h.text)));
+  more.hidden=hintCount>=step.hints.length;
+  checkButton.hidden=!step.answers.length;
+  checkButton.classList.toggle('light',opened);
+  next.classList.toggle('light',next.classList.contains('restart') || (step.answers.length && (!opened || revealed<step.answers.length)));
+  checkButton.setAttribute('aria-expanded',String(opened));
+  checkButton.textContent=opened?'Скрыть разбор':step.answers[0]?.label || (step.practice?'Проверить решение':'Проверить ответ');
+  byId('checked').hidden=!opened;
+  byId('checked').textContent=part?.text||'';
+  advance.hidden=!opened || revealed>=step.answers.length;
+  advance.textContent=advance.hidden?'':step.answers[revealed].label;
+  if(animate) {
+    const area=opened?(advance.hidden?byId('checked'):advance):byId('hint');
+    if(!area.hidden && area.getBoundingClientRect().bottom>innerHeight-8)area.scrollIntoView({block:'nearest'});
+  }
+}
+function showStep(i,focus=true) {
+  index=i;revealed=0;hintCount=0;
+  const step=current(), count=lessons.get(num).steps.length;
+  const last=i===count-1;
+  byId('counter').textContent=(step.practice?'Самостоятельно':'Карточка')+' · '+(i+1)+' из '+count;
+  byId('progress').replaceChildren(...Array.from({length:count},(_,j)=>element('i',j===i?'active':j<i?'past':'')));
+  byId('stepTitle').textContent=step.title;
+  byId('stepBody').textContent=step.body.replace(/(\d) ([×+−:≤≥<>=]) (?=\d)/g,'$1\u00a0$2\u00a0').replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0');
+  prev.disabled=i===0;
+  next.classList.toggle('restart',last);
+  next.textContent=last?'С начала':'Далее';
+  next.classList.toggle('light',last);
+  byId('toTrainer').classList.toggle('final',last);
+  render();
+  if(focus) {
+    byId('stepTitle').focus({preventScroll:true});
+    window.scrollTo(0,0);
+    if(document.body.classList.contains('inFrame'))byId('card').scrollIntoView({block:'start'});
+  }
+}
+function showLesson(id) {
+  num=id;
+  const course=lessons.get(num);
+  if(!course) {
+    byId('lessonName').textContent='Урок не найден';
+    byId('card').hidden=true;
+    byId('toTrainer').href='./index.html';
+    byId('toTrainer').textContent='К списку уроков';
+    return;
+  }
+  byId('tag').hidden=standalone;
+  byId('tag').textContent='МатКарта · Урок '+num;
+  document.title=course.title+' · Карточки · МатКарта';
+  byId('lessonName').textContent=course.title;
+  byId('toTrainer').href=(standalone?'https://rulana.github.io/matkarta/':'./index.html')+'#lesson/'+num+'/trainer';
+  showStep(0,false);
+}
+if(standalone) {
+  for(const [id,course] of lessons) {
+    const opt=new Option('Урок '+id,id);
+    opt.title=course.title;
+    byId('picker').add(opt);
+  }
+  byId('picker').onchange=e=>{showLesson(Number(e.target.value));window.scrollTo(0,0)};
+  window.addEventListener('pageshow',()=>{byId('picker').value=String(num)});
+}
+hintButton.onclick=()=>{hintCount=hintCount?0:1;render(true)};
+more.onclick=()=>{hintCount++;render(true);if(more.hidden)hintButton.focus({preventScroll:true})};
+checkButton.onclick=()=>{hintCount=0;revealed=revealed?0:1;render(true)};
+advance.onclick=()=>{revealed++;render(true);if(advance.hidden)checkButton.focus({preventScroll:true})};
+prev.onclick=()=>{if(index>0)showStep(index-1)};
+next.onclick=()=>showStep((index+1)%lessons.get(num).steps.length);
+showLesson(num);
+
+</script>
+</body>
+</html>

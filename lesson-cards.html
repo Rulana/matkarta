@@ -1,134 +1,698 @@
-<!doctype html><html lang="ru"><head>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21676A">
 <link rel="icon" type="image/png" sizes="48x48" href="./icons/matkarta-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/matkarta-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./icons/matkarta-16.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#287482"><title>Пошаговое объяснение · МатКарта</title><style>
-:root{--ink:#203c46;--muted:#607b83;--teal:#247e83;--blue:#327c99;--coral:#d9a36e;--pale:#e5f0ec;--line:#d7e3df}
-*{box-sizing:border-box}html{background:#f4f7f3}body{margin:0;font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);padding:24px 13px 42px;background:radial-gradient(circle at 0% 0%,#dfeeed,transparent 50%),#f4f7f3}
-.wrap{max-width:680px;margin:auto}.eyebrow{color:var(--teal);letter-spacing:.13em;font-size:12px;font-weight:800;text-transform:uppercase}h1{font-size:clamp(25px,4vw,32px);line-height:1.18;letter-spacing:-.04em;margin:7px 0 7px}.intro{margin:0 0 18px;color:var(--muted);font-size:14px}
-.card{background:#fff;border:1px solid #dce6e2;border-radius:24px;padding:24px;box-shadow:0 8px 30px #224c4c0d}.meta{display:flex;align-items:center;justify-content:space-between;color:#438484;font-size:12px;font-weight:750;letter-spacing:.08em}h2{font-size:clamp(21px,3vw,25px);letter-spacing:-.025em;line-height:1.25;margin:15px 0 8px}.body{min-height:77px;color:#415a63;margin:0 0 12px}
-.visual{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px;background:#f9fcfb;border:1px solid #e0e8e5;border-radius:17px;padding:18px 12px;margin:15px 0 12px;overflow:auto}.formula{font-weight:750;color:#226f75;font-size:clamp(15px,2.6vw,19px);min-height:30px;text-align:center;overflow-wrap:anywhere}
-.dots{display:grid;gap:5px;justify-content:center;margin:7px auto;max-width:100%}.dot{width:21px;height:21px;border-radius:5px;background:#77ada9;border:1px solid #539e9b}.dot.extra{background:#e7b57f;border-color:#d6a66d}.dot.strike{opacity:.38;position:relative}.dot.strike:after{content:'';position:absolute;height:2px;width:130%;background:#b96252;left:-15%;top:50%;transform:rotate(-28deg)}
-.column{font:700 clamp(25px,5vw,35px)/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;white-space:pre;margin:0;tab-size:4;color:#22434e;font-variant-numeric:tabular-nums}.column div{text-align:left}.column div:last-child{color:#227984}
-.division{display:grid;grid-template-columns:repeat(var(--cols),41px);grid-auto-rows:42px;font:750 24px/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.cell{display:grid;place-items:center;min-width:0;height:42px}.cell.divbar{border-right:3px solid #466773}.cell.quotbar{border-bottom:3px solid #466773}.cell.given{color:#244b5a}.cell.written{color:#247e87;background:#e8f3f1;border-radius:6px}.cell.subtract{color:#2d7194}
-.progress{display:flex;gap:6px;justify-content:center;margin:22px 0}.progress span{width:8px;height:8px;border-radius:50%;background:#d2e1db}.progress span.active{background:#258b8e;width:17px;border-radius:8px}
-.actions{display:flex;justify-content:space-between;gap:10px}.actions button,.finish a{font:700 15px system-ui,sans-serif;border:0;border-radius:12px;padding:12px 17px;background:#287482;color:white;text-decoration:none;cursor:pointer}.actions button.secondary{background:#eaf3f1;color:#326d70}.actions button:disabled{opacity:.32;cursor:default}.finish{margin-top:17px;text-align:center}.finish a{display:inline-block;font-size:13px;padding:10px 16px}.foot{font-size:13px;color:var(--muted);margin-top:16px}
-@media(max-width:450px){body{padding:14px 10px 35px}.card{padding:19px 14px}.visual{padding:12px 6px;min-height:215px}.dots{gap:4px}.dot{width:18px;height:18px}.division{grid-template-columns:repeat(var(--cols),36px);grid-auto-rows:38px;font-size:21px}.cell{height:38px}.body{min-height:94px}}
-@media(prefers-reduced-motion:no-preference){.visual,.body,h2,.formula{animation:reveal .2s ease}@keyframes reveal{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
-summary{cursor:pointer;color:#226f75;font-weight:650;padding:9px 0}details p{margin:0 0 10px}
-mark{color:#154b58;border-radius:4px;background:#ffe194}#extra button{padding:10px 14px;background:#256d79;color:white;border:0;border-radius:12px;font:inherit;cursor:pointer}#extra{overflow-wrap:anywhere}.formula{white-space:pre-wrap}#extra p{margin:8px 0}.card{scroll-margin:8px}</style></head>
-<body><main class="wrap"><div class="eyebrow" id="eyebrow">МатКарта · Пошаговый разбор</div><h1 id="lessonName"></h1><p class="intro" id="intro"></p>
-<section class="card" id="card"><div class="meta"><span id="counter"></span><span>Читай в своём темпе</span></div><h2 id="stepTitle"></h2><p class="body" id="stepBody"></p><div class="visual" id="visual" role="group" aria-label="Математическая схема"></div><div class="formula" id="formula"></div><details id="hintStep" hidden><summary>Подсказка</summary><p></p></details><details id="answerStep" hidden><summary>Проверить решение</summary><p></p></details><details id="fiveHelp" hidden><summary>Как найти пять семёрок?</summary><p>Десять семёрок — 70. Пять семёрок — половина этого количества: 70 ÷ 2 = 35.</p></details><div id="practiceHelp" hidden><details><summary>Подсказка</summary><p>Раздели семь рядов на пять и ещё два. Сколько клеток в каждой части?</p></details><details><summary>Показать решение</summary><p>7 × 8 = 5 × 8 + 2 × 8 = 40 + 16 = 56.</p></details></div><div id="extra"></div><div class="progress" id="progress" aria-hidden="true"></div><div class="actions"><button id="previous" class="secondary">Назад</button><button id="next">Далее</button></div><div class="finish"><a id="toTrainer" target="_top" href="#">Перейти к тренажёру</a></div></section></main>
-<script type="application/json" id="data">{"1":{"title":"Таблица умножения","subtitle":"Группы, перестановка множителей и удобные способы вычисления.","steps":[["Что означает умножение?","В каждом ряду по 7 клеток. Сколько таких рядов? Шесть. Чтобы не складывать семёрки по одной, запишем 6 × 7.","6 × 7 = 7 + 7 + 7 + 7 + 7 + 7",{"type":"dots","rows":6,"cols":7}],["От перестановки ответ не меняется","Если поменять местами число рядов и число столбцов, количество клеток останется прежним.","6 × 7 = 7 × 6",{"type":"dots","rows":7,"cols":6}],["Шесть — это пять и один","Посмотри на первые пять рядов. В них 5 × 7 = 35 клеток. Остался ещё один ряд. Сколько клеток нужно прибавить?","35 + ?",{"type":"dots","rows":6,"cols":7,"split":5}],["Семь — это пять и два","Можно разбить семь рядов на первые пять и ещё два. Сложи количество клеток в двух частях.","7 × 6 = 5 × 6 + 2 × 6 = 30 + 12 = 42",{"type":"dots","rows":7,"cols":6,"split":5}],["Девять — это десять без одного","Сначала посчитай десять четвёрок, затем убери одну четвёрку. Получишь девять четвёрок.","9 × 4 = 10 × 4 − 4 = 36",{"type":"dots","rows":10,"cols":4,"split":9,"strike_last":true}],["Попробуй самостоятельно","Сколько клеток в семи рядах по восемь?","7 × 8 = ?",{"type":"dots","rows":7,"cols":8}]]},"2":{"title":"Умножение столбиком без переноса","subtitle":"Каждая цифра ответа записывается в своём разряде.","steps":[["Записываем столбик","В числе 23 справа стоят единицы. Весь второй множитель — 3 единицы. Запишем его под единицами числа 23. А в примере 21 × 4 под какой цифрой поставишь четвёрку?","23 × 3",{"type":"column","lines":["  23","×  3","────"]}],["Начинаем с единиц","Три единицы умножаем на три — получается девять единиц. Запиши девятку справа. Полного десятка не набралось, поэтому в соседний разряд ничего не переносим.","3 × 3 = 9",{"type":"column","lines":["  23","×  3","────","   9"]}],["Переходим к десяткам","Два десятка умножаем на три — получаем шесть десятков. Шестёрку ставим слева от девятки.","2 десятка × 3 = 6 десятков",{"type":"column","lines":["  23","×  3","────","  69"]}],["Проверяем ответ","В числе 23 есть 20 и ещё 3. Три раза по 20 — это 60. Три раза по 3 — это 9. Сложи 60 и 9.","60 + 9 = 69",{"type":"column","lines":["  23","×  3","────","  69"]}],["Если в числе есть ноль","Начни справа. Четыре единицы умножаем на два.","4 × 2 = 8",{"type":"column","lines":["  204","×   2","─────","    8"]}],["Сохраняем место десятков","В разряде десятков стоит 0. Умножаем его на 2 и записываем 0 между сотнями и единицами.","0 × 2 = 0",{"type":"column","lines":["  204","×   2","─────","  □08"]}],["Заканчиваем сотнями","Две сотни умножаем на два. Получилось четыре сотни и восемь единиц.","204 × 2 = 408",{"type":"column","lines":["  204","×   2","─────","  408"]}],["Попробуй самостоятельно","Реши пример столбиком. Когда закончишь, открой решение для проверки.","21 × 4 = ?",{"type":"column","lines":[" 21","× 4","───"]},["Подумай: Начни с единиц, затем умножь десятки.","1 × 4 = 4, 2 десятка × 4 = 8 десятков. Ответ 84."]]]},"3":{"title":"Умножение столбиком с переносом","subtitle":"Отделяем единицы от десятков и не теряем перенос.","steps":[["Откуда взялся перенос?","Умножаем 16 на 4. Начнём с единиц. Шесть умножить на четыре — 24. Какая цифра останется в единицах? Сколько десятков перейдёт в соседний столбец?","6 × 4 = 24",{"type":"column","lines":["  16","×  4","────","  □□"]}],["Что пишем в ответе?","В числе 24 два десятка и 4 единицы. Четвёрку пишем под единицами. Два десятка переносим в соседний столбец.","4 единицы, переносим 2 десятка",{"type":"column","lines":["  ² ","  16","×  4","────","   4"]}],["Переходим к десяткам","Сначала умножь один десяток на 4. Это четыре десятка. Ещё два мы уже получили из единиц. Добавь их к четырём.","1 × 4 + 2 = 6",{"type":"column","lines":["  ² ","  16","×  4","────","  64"]}],["Проверяем","Как проверить, сколько получится, если четыре раза взять по 16?","16 + 16 + 16 + 16 = ?",{"type":"column","lines":["  16","×  4","────","  64"]}],["Попробуй самостоятельно","Реши пример столбиком. Когда закончишь, открой решение для проверки.","17 × 3 = ?",{"type":"column","lines":[" 17","× 3","───"]},["Подумай: Сколько десятков и единиц в произведении 7 × 3?","7 × 3 = 21. Пишем 1, переносим 2 десятка. Всего 1 × 3 + 2 = 5 десятков. Ответ 51."]]]},"4":{"title":"Умножение на десятки","subtitle":"Понимаем, почему итоговый результат заканчивается нулём.","steps":[["Что значит умножить на 20?","20 — это два десятка. Сколько десятков будет, если взять по два десятка 23 раза?","23 × 20 → 23 × 2 → ? × 10",{"type":"column","lines":["   23","×  20","─────"]}],["Умножаем на два","23 × 2 = 46. Получилось 46 десятков. Сколько это единиц?","23 × 2 = 46",{"type":"column","lines":["  23","×  2","────","  46"]}],["Сдвигаем разряды","Умножаем сорок шесть на десять. Шесть единиц превращаются в шесть десятков, четыре десятка — в четыре сотни.","46 × 10 = 460",{"type":"column","lines":["   23","×  20","─────","  460"]}],["Записываем итог сразу","46 десятков — это 460. В единицах пишем 0. В тренажёре запиши под чертой только ответ.","23 × 20 = 460",{"type":"column","lines":["   23","×  20","─────","  460"]}],["Попробуй самостоятельно","Реши пример столбиком. Когда закончишь, открой решение для проверки.","34 × 30 = ?",{"type":"column","lines":["   34","×  30","─────"]},["Подумай: Сколько будет 34 × 3? Сколько единиц в таком количестве десятков?","34 × 3 = 102. Получили 102 десятка, то есть 1020."]]]},"5":{"title":"Умножение столбиком на двузначное число","subtitle":"Два промежуточных произведения и сложение по разрядам.","steps":[["Разложим множитель на части","Двадцать четыре — это двадцать и четыре. Поэтому сто двадцать три умножим отдельно на четыре и на двадцать.","123 × 24 = 123 × 4 + 123 × 20",{"type":"column","lines":["    123","×    24","───────"]}],["Первая строка произведения","Сначала умножаем на 4 единицы. В первой строке 492. При умножении на 20 эта строка была бы нулевой, а здесь она нужна.","123 × 4 = 492",{"type":"column","lines":["    123","×    24","───────","    492"]}],["Умножаем на два десятка","Двойка в числе 24 означает 20. Получилось 246 десятков. Запиши 6 под десятками, а в единицах поставь 0. Вторая строка — 2460.","123 × 20 = 2460",{"type":"column","lines":["    123","×    24","───────","    492","+  2460"]}],["Складываем две строки","2 + 0 = 2. В десятках 9 + 6 = 15. Пишем 5, переносим одну сотню. В сотнях 4 + 4 + 1 = 9. Осталось 2 тысячи.","492 + 2460 = 2952",{"type":"column","lines":["    123","×    24","───────","    ¹  ","    492","+  2460","───────","   2952"]}],["Откуда взялась ещё одна сотня?","Откуда появилась единица при сложении сотен? Объясни, почему без неё получилось бы 2852.","4 + 4 + 1 = 9",{"type":"column","lines":["    123","×    24","───────","    ¹  ","    492","+  2460","───────","   2952"]}],["Попробуй самостоятельно","Реши пример столбиком. Когда закончишь, открой решение для проверки.","112 × 23 = ?",{"type":"column","lines":["  112","×  23","─────"]},["Подумай: Найди отдельно произведения на 3 и на 20. Сложи их по разрядам.","112 × 3 = 336, 112 × 20 = 2240. Сумма 2576."]]]},"8":{"title":"Деление уголком с остатком","subtitle":"Остаток всегда меньше делителя.","steps":[["Когда нацело не делится","Сравни 4 × 7 и 4 × 8 с числом 29. Сколько целых четвёрок поместится?","4 × 7 = 28     4 × 8 = 32",{"type":"division","a":29,"d":4,"q":"7","lines":[]}],["Вычитаем","Под числом 29 записываем 28. Вычитаем и получаем один.","29 − 28 = 1",{"type":"division","a":29,"d":4,"q":"7","lines":[["28",1,1],["1",1,2]]}],["Проверяем остаток","Осталась 1 единица. Ещё одну группу из четырёх уже не собрать. Сносить больше нечего. Значит, 7 полных групп и 1 в остатке.","29 : 4 = 7 (ост. 1)",{"type":"division","a":29,"d":4,"q":"7","lines":[["28",1,1],["1",1,2]]}],["Проверим, всё ли мы разделили","Могло ли остаться 5? Ведь 4 × 6 + 5 тоже даёт 29. Но из пяти ещё можно взять четвёрку. Поэтому проверяем и сумму, и размер остатка.","4 × 7 + 1 = 29     1 < 4",{"type":"division","a":29,"d":4,"q":"7","lines":[["28",1,1],["1",1,2]]}],["Остаток в нескольких шагах","1 меньше 6, берём 13. Две шестёрки — 12, остаётся 1 десяток. Сносим 4 и получаем 14.","13 − 12 = 1 → сносим 4 → 14",{"type":"division","a":134,"d":6,"q":"2","lines":[["12",1,1],["14",2,2]]}],["Завершаем вычисление","В 14 помещаются две шестёрки, ещё 2 остаются. В частном 22, остаток 2.","14 = 6 × 2 + 2",{"type":"division","a":134,"d":6,"q":"22","lines":[["12",1,1],["14",2,2],["12",2,3],["2",2,4]]}],["Ноль в частном и остаток","Сначала 8 : 4 = 2. Сносим 1. В одной единице нет целой четвёрки. Какую цифру допишем в ответе?","81 : 4",{"type":"division","a":81,"d":4,"q":"20","lines":[["8",0,1],["1",1,2],["0",1,3],["1",1,4]]}],["Попробуй самостоятельно","Запиши деление уголком. Найди частное и остаток, затем проверь обратным действием.","41 : 6 = ?",{"type":"division","a":41,"d":6,"q":"","lines":[]},["Сравни ближайшие произведения на 6 с числом 41.","6 × 6 = 36, а 6 × 7 = 42. Частное 6, остаток 5. Проверка: 36 + 5 = 41 и 5 < 6."]]]},"9":{"title":"Деление уголком на двузначное число","subtitle":"Подбираем цифры частного и проверяем результат.","steps":[["Начинаем с двузначного делителя","Начнём с 15. В нём уже есть одна двенадцатка. Если первых двух цифр не хватит, возьмём ещё одну. Так, в примере 235 : 24 число 23 меньше 24. Возьмём 235.","15 ≥ 12     23 < 24",{"type":"division","a":156,"d":12,"q":"","lines":[]}],["Первая цифра частного","Двенадцать помещается в пятнадцати один раз. Пишем один и умножаем его на двенадцать.","1 × 12 = 12",{"type":"division","a":156,"d":12,"q":"1","lines":[["12",1,1]]}],["Вычитаем и сносим","Пятнадцать минус двенадцать равно трём. Сносим шесть и получаем тридцать шесть.","15 − 12 = 3 → 36",{"type":"division","a":156,"d":12,"q":"1","lines":[["12",1,1],["36",2,2]]}],["Вторая цифра частного","Два раза по 12 — это 24. До 36 осталось ещё 12. Сколько всего двенадцаток?","12, 24, 36",{"type":"division","a":156,"d":12,"q":"13","lines":[["12",1,1],["36",2,2],["36",2,3]]}],["Ответ без остатка","Тридцать шесть минус тридцать шесть равно нулю. Частное тринадцать.","156 : 12 = 13",{"type":"division","a":156,"d":12,"q":"13","lines":[["12",1,1],["36",2,2],["36",2,3],["0",2,4]]}],["Как подобрать цифру","23 меньше 24, берём 235. Десять раз по 24 — это 240. Чуть больше, чем нужно. Уберём одну группу. Сколько групп останется?","24 × 10 = 240     240 − 24 = 216",{"type":"division","a":235,"d":24,"q":"9","lines":[["216",2,1],["19",2,2]]}],["Не пропускаем ноль в частном","Пятьсот двадцать делим на двадцать пять. Пятьдесят два делим на двадцать пять — два, после вычитания остаётся два. Сносим ноль и получаем двадцать. Двадцать меньше двадцати пяти, значит, в частном нужна цифра ноль.","520 = 25 × 20 + 20",{"type":"division","a":520,"d":25,"q":"20","lines":[["50",1,1],["20",2,2],["0",2,3],["20",2,4]]}],["Попробуй самостоятельно","Запиши деление уголком. Найди частное и остаток, затем проверь обратным действием.","173 : 16 = ?",{"type":"division","a":173,"d":16,"q":"","lines":[]},["Начни с 17. После вычитания снеси 3 и реши, какая цифра нужна в частном.","17 − 16 = 1. Сносим 3, получаем 13. Единица в частном означает десяток. В 13 нет целой группы из 16, поэтому рядом пишем 0. Ответ — 10, остаток 13. Проверка. 16 × 10 + 13 = 173 и 13 < 16."]]]}}</script><script>
-'use strict';
-const data=JSON.parse(document.getElementById('data').textContent);
-const params=new URLSearchParams(window.location.search);
-const num=Number(params.get('lesson'));
-const course=data[num];
-const byId=(id)=>document.getElementById(id);
-if(!course){byId('lessonName').textContent='Урок не найден';byId('intro').textContent='Вернись к списку уроков МатКарты.';byId('card').hidden=true;} else {
- let step=0;
- document.title='Пошаговое объяснение · Урок '+num+' · МатКарта';
- byId('eyebrow').textContent='МатКарта · Урок '+num;
- byId('lessonName').textContent=course.title;
- byId('intro').textContent=course.subtitle;
- byId('toTrainer').href='./index.html#lesson/'+num+'/trainer';
- function cell(v,cls){const x=document.createElement('div');x.className='cell '+(cls||'');x.textContent=v;return x;}
- function visualDraw(v){
-   const root=byId('visual');root.replaceChildren();
-   if(v.type==='dots'){
-     const grid=document.createElement('div');grid.className='dots';grid.style.gridTemplateColumns='repeat('+v.cols+',auto)';
-     for(let r=0;r<v.rows;r++)for(let c=0;c<v.cols;c++){
-       const square=document.createElement('div');square.className='dot';
-       if(r >= (v.split??v.rows))square.classList.add('extra');
-       if(v.strike_last && r===v.rows-1)square.classList.add('strike');
-       grid.append(square);
-     }
-     root.append(grid);
-   }else if(v.type==='column'){
-     const col=document.createElement('pre');col.className='column';col.textContent=v.lines.join('\n');root.append(col);
-   }else if(v.type==='division'){
-     const a=String(v.a),n=a.length,d=String(v.d),q=String(v.q),width=n+2;
-     const grid=document.createElement('div');grid.className='division';grid.style.setProperty('--cols',width);
-     const digitMap={};
-     for(const [txt,end,row] of v.lines){for(let i=0;i<txt.length;i++){
-       const pos=end-(txt.length-1-i);digitMap[row+','+pos]=txt[i];
-     }}
-     for(let r=0;r<5;r++)for(let c=0;c<width;c++){
-       let val='';let cls='';
-       if(r===0&&c<n){val=a[c];cls='given';}
-       else if(r===0&&c>=n){val=d[c-n]||'';cls='given quotbar';}
-       else if(r===1&&c>=n){val=q[c-n]||'';cls=val?'written':'';}
-       else if(c<n){val=digitMap[r+','+c]||'';cls=val?(r===1||r===3?'subtract':'written'):'';}
-       if(c===n-1)cls+=' divbar';
-       grid.append(cell(val,cls));
-     }
-     root.append(grid);
-   }
- }
- function show(){
-   document.querySelector('.secondHint')?.remove();const item=course.steps[step];
-   byId('counter').textContent='КАРТОЧКА '+(step+1)+' ИЗ '+course.steps.length;
-   byId('stepTitle').textContent=item[0];byId('stepBody').textContent=item[1];byId('formula').textContent=item[2];
-   byId('fiveHelp').hidden=!(num===1 && step===2);
-   byId('practiceHelp').hidden=!(num===1 && step===5);
-   document.querySelectorAll('details[open]').forEach(detail=>detail.open=false);
-   ['hintStep','answerStep'].forEach((id,i)=>{
-     const detail=byId(id);
-     detail.hidden=!item[4];
-     detail.querySelector('p').textContent=item[4]?.[i]||'';
-   });
-   const v=item[3],box=byId('extra'),id=num+'-'+(step+1);
-   box.replaceChildren();visualDraw(v);
-   function note(t){const p=document.createElement('p');p.textContent=t;box.append(p);return p}
-   function openStep(t,fn,at=box){const b=document.createElement('button');b.type='button';b.textContent=t;at.append(b);b.onclick=()=>{b.remove();fn()}}
-   function reveal(t,body){openStep(t,()=>note(body))}
-   function markPart(el,str){const [a,b]=el.textContent.split(str);if(b===undefined)return;const m=document.createElement('mark');m.textContent=str;el.replaceChildren(a,m,b)}
-   if(step===course.steps.length-1){
-     const ask=byId('stepBody');ask.textContent=(num===1?ask.textContent+' ':'')+'Сначала реши в тетради. Потом открой решение и сравни записи.';
-   }
-   if(id==='1-2')reveal('Удвоить дважды','Как найти 4 × 7? Две семёрки — 14. Удвоим ещё раз. 14 + 14 = 28.');
-   if(id==='1-3')openStep('Проверить ответ',()=>byId('formula').textContent='35 + 7 = 42');
-   const ph=byId('practiceHelp').querySelector('details');
-   ph.ontoggle=id==='1-6'?()=>{if(step===5&&ph.open)visualDraw({...v,split:5})}:null;
-   if(id==='1-6'){
-    openStep('Ещё пример без подсказки',()=>{
-     byId('practiceHelp').hidden=true;byId('stepBody').textContent='Как найти 8 × 6, если помнишь 5 × 6?';byId('formula').textContent='8 × 6 = ?';
-     const grid={type:'dots',rows:8,cols:6};visualDraw(grid);
-     openStep('Подсказка',()=>{visualDraw({...grid,split:5});note('Сколько рядов осталось?')});
-     reveal('Проверить ответ','Пять рядов и ещё три. 30 + 18 = 48.');byId('card').scrollIntoView();
-    })
-   }
-   if(id==='2-4'){markPart(byId('formula'),'60');markPart(byId('visual').querySelector('pre'),'6')}
-   if(id==='2-8'){note('Вычисли 302 × 2. В каком столбце появится ноль?');reveal('Проверить 302 × 2','Сравни 604 и 64. Где шесть сотен? В числе 604. Ноль стоит в десятках.')}
-   if(id==='3-3'){markPart(byId('formula'),'+ 2');markPart(byId('visual').querySelector('pre'),'²')}
-   if(id==='3-4')reveal('Проверить сложением','16 + 16 = 32. Ещё две шестнадцатки — тоже 32. Вместе 32 + 32 = 64.');
-   if(id==='3-5'){note('А если умножить 18 на 5? 8 × 5 = 40. Сколько отдельных единиц осталось?');openStep('Сверить перенос',()=>{visualDraw({type:'column',lines:['  ⁴ ','  18','×  5','────','  90']});byId('formula').textContent='1 × 5 + 4 = 9';byId('stepBody').textContent='В единицах 0. Над десятками записали 4.';byId('hintStep').hidden=byId('answerStep').hidden=true;byId('card').scrollIntoView()})}
-   if(id==='4-5'){
-    const second=document.createElement('details');second.innerHTML='<summary>Как посчитать 34 × 3?</summary><p>4 × 3 = 12. Пишем 2, переносим 1 десяток. 3 × 3 + 1 = 10 десятков. Это сотня, поэтому получилось 102. Значит, у нас 102 десятка. Сколько это единиц?</p>';byId('answerStep').before(second);second.className='secondHint'
-    note('30 × 30. У нас 30 × 3 = 90. Теперь это 90 десятков. Сколько это единиц?');reveal('Проверить 30 × 30','90 × 10 = 900.');
-   }
-   if(id==='5-5')reveal('Проверить объяснение','Из 15 десятков мы собрали сотню. Её прибавили к двум четвёркам.');
-   if(id==='5-6'){note('Попробуй 858 × 52.');reveal('Подсказка ко второй строке','858 × 5 = 4290. Это 4290 десятков. Как записать их в единицах?');reveal('Сверить сумму','1716 + 42 900 = 44 616.')}
-   function partial(q,n){visualDraw({...v,q,lines:v.lines.slice(0,n)})}
-   if(id==='8-1'){partial('',0);openStep('Сверить выбор',()=>{partial('7',0);note('Берём 7. Восьмая четвёрка уже не поместится.')})}
-   if(id==='8-7'){
-    partial('2',2);
-    openStep('Цифра частного',()=>{partial('20',2);byId('formula').textContent='Пишем 0 в ответе.';
-      openStep('Записать произведение',()=>{partial('20',3);byId('formula').textContent='Слева под 1 пишем 0 × 4 = 0.';
-        openStep('Вычесть',()=>{partial('20',4);byId('formula').textContent='1 − 0 = 1. Частное 20, остаток 1.'})})})
-   }
-   if(id==='9-4'){partial('1',2);openStep('Проверить',()=>{visualDraw(v);byId('formula').textContent='Три двенадцатки. 12 × 3 = 36.'})}
-   if(id==='9-6'){partial('',0);openStep('Проверить выбор',()=>{visualDraw(v);byId('formula').textContent='24 × 9 = 216. Взяли 9 групп. Осталось 19, ещё одну группу не собрать.'});
-   reveal('А если взяли 8 групп?','235 − 192 = 43. Хватит ещё на одну группу из 24? Да. Берём 9 групп, остаётся 19.')}
-   if(id==='9-8'){note('Сравни две пробы для 178 : 23. Подойдёт 7 или 8?');reveal('Проверить пробы','23 × 7 = 161. А 23 × 8 = 184, это много. Частное 7, остаток 17.')}
-   if(show.started)byId('card').scrollIntoView({block:'start'});show.started=true;
-   const progress=byId('progress');progress.replaceChildren();
-   for(let k=0;k<course.steps.length;k++){const dot=document.createElement('span');if(k===step)dot.className='active';progress.append(dot);}
-   byId('previous').disabled=step===0;
-   byId('next').textContent=step===course.steps.length-1?'С начала':'Далее';
- }
- byId('previous').addEventListener('click',()=>{if(step>0){step--;show();}});
- byId('next').addEventListener('click',()=>{step=(step+1)%course.steps.length;show();});
- show();
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/matkarta-16.png">
+<title>Карточки с объяснениями · МатКарта</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f6f9f6; --ink:#173c45; --muted:#4e6970; --teal:#176b69;
+  --dark:#115a59; --mint:#e6f4f0; --line:#d9e7e3; --amber:#ffe296;
+  --u:clamp(28px,8.4vw,39px);
 }
-</script></body></html>
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.46 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#e0f0ea,transparent 72%);min-height:100vh}
+main{width:min(100%,668px);margin:auto;padding:clamp(10px,3vw,24px) 14px 24px}
+header{margin:0 3px 16px}
+#tag,.brand,.meter,.actions,.help,.top,.topic{display:flex;align-items:center}
+#tag,.brand,.top{gap:10px}
+#tag{font-size:12px;font-weight:790;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.brand{font-size:20px;letter-spacing:-.04em;font-weight:810}
+.brand img{width:42px;height:42px;border-radius:12px}
+.top,.meter,.actions,.topic{justify-content:space-between}
+select{font-family:inherit;font-weight:650;font-size:15px;border-radius:12px;border:1px solid #c6dad3;color:var(--dark);background:#fff;padding:9px 12px;cursor:pointer;max-width:58%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,4vw,28px);letter-spacing:-.035em;line-height:1.16;margin-top:10px;text-wrap:balance}
+article{position:relative;padding:clamp(16px,3vw,26px);border-radius:23px;background:white;border:1px solid var(--line);box-shadow:0 8px 30px #1948460b;scroll-margin:6px}
+.meter{gap:14px;color:var(--teal);font-size:12px;font-weight:740;letter-spacing:.045em}
+#counter{text-transform:uppercase;white-space:nowrap}
+#progress{display:flex;gap:4px;flex:1;max-width:194px}
+#progress i{height:5px;border-radius:3px;background:#deebe7;flex:1}
+#progress .past{background:#66a39e}
+#progress .active{background:var(--teal);flex:1.7}
+h2{font-size:clamp(21px,3.6vw,26px);line-height:1.17;letter-spacing:-.03em;margin:14px 0 8px;text-wrap:balance;outline:none}
+#stepBody{color:#304f57;text-wrap:pretty}
+.visual{
+  background-color:#f7fbf9;
+  background-image:linear-gradient(90deg,#20625508 1px,transparent 1px),linear-gradient(#20625508 1px,transparent 1px);
+  background-size:var(--u) var(--u);background-position:center;
+  border-radius:16px;border:1px solid #dcebe6;
+  display:grid;justify-items:center;align-content:center;gap:12px;
+  padding:16px 8px;margin:16px 0 12px;min-height:182px;
+}
+#visual{display:grid;place-content:center;width:100%}
+#formula{font-size:clamp(16px,3.5vw,20px);line-height:1.4;color:var(--dark);font-weight:710;letter-spacing:-.01em;text-align:center;max-width:100%;text-wrap:balance;font-variant-numeric:tabular-nums}
+#formula>div+div{margin-top:2px}
+mark{color:var(--ink);background:var(--amber);border-radius:.22em;padding:0 .07em}
+.dots{--side:clamp(15px,4.3vw,20px);display:grid;gap:4px;padding:2px 0}
+.dot{width:var(--side);height:var(--side);border-radius:26%;background:#55a49b;box-shadow:inset 0 0 0 1px #25685824}
+.gold{background:#f4c764;box-shadow:inset 0 0 0 1px #b8832866}
+.strike{position:relative;background:#f4e6cc}
+.strike::after{content:'';position:absolute;inset:46% -10% auto;height:2px;border-radius:3px;background:#9d5041;transform:rotate(-40deg)}
+.notebook{display:grid;grid-template-columns:repeat(var(--cols),var(--u));font:700 calc(.69 * var(--u))/1 ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+.cell{display:grid;place-items:center;height:var(--u);position:relative;isolation:isolate}
+.cell.small{font-size:.65em;height:calc(var(--u) * .7)}
+.cell::before{content:'';position:absolute;inset:2px;border-radius:7px;z-index:-1}
+.cell.written{color:var(--teal)}
+.cell.focus::before{background:var(--amber)}
+.cell.focus{color:#283f40}
+.cell.empty::before{border:1.5px dashed #729a94;background:#ffffff9c}
+.cell.empty.focus::before{border-color:#99752d;background:#ffefbd}
+.cell.bar{box-shadow:inset 0 -2px #42616a}
+.cell.vert{border-right:2px solid #42616a}
+.cell.sign{font-weight:570;color:#527278}
+.cell.minus::after{content:'−';position:absolute;right:100%;width:var(--u);text-align:center;color:#994b30;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .drop{animation:bring .42s ease-out both}
+  @keyframes bring{from{transform:translateY(calc(-2 * var(--u)));opacity:0}20%{opacity:.7}to{transform:translateY(0);opacity:1}}
+}
+button,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{border:0;cursor:pointer;font:670 15px/1.25 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;border-radius:12px;padding:11px 16px;min-height:44px;letter-spacing:-.01em;text-align:center}
+button{background:var(--teal);color:#fff}
+button:hover:enabled{background:var(--dark)}
+:is(button,a,select):focus-visible{outline:3px solid #ad7410;outline-offset:3px}
+button:disabled{opacity:.44;cursor:default}
+button.light{color:var(--dark);background:#ecf5f1}
+button.light:hover:enabled{background:#dcefea}
+button.outline{color:var(--teal);background:white;border:1px solid #b9d6cd}
+button.outline[aria-expanded=true],button.outline:hover:enabled{background:#edf7f3}
+.help{gap:8px;flex-wrap:wrap}
+#checked{margin-bottom:10px}
+.help:has(#answerStep[aria-expanded=true]) button{font-size:14px;padding:6px;min-height:40px;background:transparent;color:var(--dark);text-decoration:underline;text-underline-offset:3px}
+.help button{flex:1 1 auto;padding:10px 12px;font-size:14px}
+#hint,#checked{scroll-margin:14px;border-radius:13px;margin-top:10px;padding:12px 14px;color:#254a4b;background:#e9f5f0;line-height:1.45}
+#hint{background:#fff6db;color:#5b492c}
+#hint p+p{margin-top:8px}
+#advance{scroll-margin:14px;display:block;margin:10px auto 0}
+#more{color:#6b5114;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:6px 0 0}
+.actions{gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #e1ece8}
+.actions button{min-width:108px}
+#previous::before{content:'←';margin-right:7px}
+#next:not(.restart)::after{content:'→';margin-left:7px}
+#toTrainer{display:block;width:fit-content;margin:6px auto 0;font-size:14px;color:var(--dark);text-underline-offset:4px}
+#toTrainer.final{background:var(--teal);color:white;text-decoration:none;margin-top:12px}
+.inFrame header{display:none}
+.inFrame main{padding:12px}
+.inFrame article{padding:clamp(14px,3vw,24px)}
+@media(max-width:500px),(max-height:640px){
+  main,.inFrame main{padding:10px 8px 16px}
+  header{margin-bottom:12px}
+  article{padding:16px 14px;border-radius:18px}
+  .visual{padding:12px 4px;margin:12px 0;gap:9px;min-height:150px}
+  .actions{margin-top:13px;padding-top:12px}
+  h2{margin-top:11px}
+  .meter{font-size:11px}
+  #progress{max-width:132px}
+  .inFrame article{padding:14px}
+}
+@media(max-width:350px){
+  .actions button{min-width:0;padding:10px 12px}
+  .help button{padding:9px 7px;font-size:13px}
+  .brand{font-size:18px;gap:6px}
+  .brand img{width:34px;height:34px}
+  .inFrame main{padding:6px}
+  .inFrame article{padding:12px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div id="tag"></div>
+
+    <h1 id="lessonName"></h1>
+  </header>
+  <article id="card" aria-labelledby="stepTitle">
+    <div class="meter"><span id="counter"></span><span id="progress" aria-hidden="true"></span></div>
+    <h2 id="stepTitle" tabindex="-1"></h2>
+    <p id="stepBody"></p>
+    <div class="visual">
+      <div id="visual" role="img"></div>
+      <div id="formula"></div>
+    </div>
+    <div aria-live="polite" aria-atomic="true"><p id="checked" hidden></p></div>
+    <div class="help">
+      <button id="hintStep" class="outline" aria-controls="hint" aria-expanded="false">Подсказка</button>
+      <button id="answerStep" class="light" aria-controls="checked" aria-expanded="false"></button>
+    </div>
+    <div id="hint" hidden><div id="hintText"></div><button id="more">Ещё подсказка</button></div>
+    <button id="advance" hidden></button>
+    <div class="actions">
+      <button id="previous" class="light">Назад</button>
+      <button id="next">Далее</button>
+    </div>
+  </article>
+  <a id="toTrainer" target="_top">Перейти к тренажёру</a>
+</main>
+<script>
+'use strict';
+const lessons = new Map();
+const lesson = (id,title,steps) => lessons.set(id,{title,steps});
+const dots = (rows,cols,split=rows,strike=false,extra=0) => ({type:'dots',rows,cols,split,strike,extra});
+// Строки столбика: a и b — множители, p и q — произведения, z — сумма.
+// c и t — переносы при умножении и сложении. Разряды нумеруются с 0 справа.
+const m = (a,b,rows=[],focus='',carry='',sumCarry='') => ({type:'multiply',a,b,rows,focus,carry,sumCarry});
+// Стадии деления: 0 — условие, 1–3 — цифра, произведение, разность,
+// 4 — снос, 5–7 — вторая цифра, произведение, разность.
+const d = (a,b,stage=0,focus='') => ({type:'divide',a,b,stage,focus});
+const answer = (text,drawing,formula,label) => ({text,drawing,formula,label});
+function card(title,body,drawing,formula,hints=[],...answers) {
+  hints = [].concat(hints).map(h=>typeof h==='string'?{text:h}:h);
+  return {title,body,drawing,formula,hints,answers};
+}
+function practice(...args) { return {...card(...args),practice:true} }
+lesson(1, 'Таблица умножения', [
+  card('Что означает 6 × 7?',
+    'В каждом ряду по 7 клеток. Таких рядов 6. Вместо длинной суммы запишем произведение.',
+    dots(6,7), '6 × 7 = 7 + 7 + 7 + 7 + 7 + 7'),
+  card('А если повернуть рисунок?',
+    'Представь, что ряды стали столбцами. Сколько будет рядов и сколько клеток в каждом? Изменится ли число клеток?',
+    dots(6,7), '6 × 7 = 7 × □', 'Посчитай, сколько столбцов на рисунке. Каждый станет рядом.',
+    answer('Теперь 7 рядов по 6 клеток. Повернули тот же прямоугольник, поэтому клеток столько же.',
+      dots(7,6), '6 × 7 = 7 × 6', 'Повернуть')),
+  card('К пяти рядам добавим один',
+    'В первых пяти рядах 5 × 7 = 35 клеток. Сколько клеток нужно прибавить, чтобы посчитать все шесть рядов?',
+    dots(6,7,5), '35 + ?', ['В жёлтом ряду столько же клеток, сколько в любом другом.',
+      'Как найти 5 × 7? В десяти рядах по 7 клеток будет 70. Пять рядов — половина, то есть 35.'],
+    answer('Добавляем один ряд из 7 клеток. Так из пяти семёрок получаем шесть.',
+      null, '35 + 7 = 42\n6 × 7 = 42')),
+  card('Семь рядов по шесть',
+    'Первые пять рядов дают 5 × 6 = 30 клеток. Сколько клеток в двух оставшихся рядах? Сложи обе части.',
+    dots(7,6,5), '7 × 6 = 30 + □', 'В каждом жёлтом ряду по 6 клеток. Сложи две шестёрки.',
+    answer('Два ряда дают 6 + 6 = 12 клеток. Ответ тот же, что и у шести рядов по семь.',
+      null, '7 × 6 = 30 + 12 = 42')),
+  card('Девять рядов из десяти',
+    'В десяти рядах по 4 клетки, всего 40. Убираем один ряд целиком. Сколько клеток останется?',
+    dots(10,4,9,true), '9 × 4 = 40 − □', 'Сколько клеток зачёркнуто? Вычти их из 40.',
+    answer('Убрали одну четвёрку. Осталось девять четвёрок.',
+      null, '9 × 4 = 40 − 4 = 36')),
+  card('Как найти четыре семёрки?',
+    'Можно сначала взять два ряда по 7, а потом ещё столько же. Сколько клеток получится?',
+    dots(4,7,2), '4 × 7 = ?', 'Два ряда — это 7 + 7 = 14 клеток. Сколько таких пар рядов на рисунке?',
+    answer('По 14 клеток в каждой из двух пар рядов. Сложим их.',
+      null, '4 × 7 = 14 + 14 = 28')),
+  practice('Семь рядов по восемь',
+    'Сколько клеток на рисунке? Попробуй посчитать их по частям. Запиши решение в тетради.',
+    dots(7,8), '7 × 8 = ?', {text:'Раздели семь рядов на пять и ещё два. Сколько клеток в каждой части?',drawing:dots(7,8,5)},
+    answer('В пяти рядах 5 × 8 = 40 клеток. Ещё в двух — 2 × 8 = 16.',
+      dots(7,8,5), '7 × 8 = 40 + 16 = 56')),
+  practice('Ещё один пример',
+    'Найди 8 × 6. Какое знакомое произведение тебе поможет?',
+    dots(8,6), '8 × 6 = ?', {text:'В пяти рядах по 6 клеток. Сколько ещё рядов нужно добавить?',drawing:dots(8,6,5)},
+    answer('К пяти рядам добавляем три. В первых 5 × 6 = 30 клеток, в остальных 3 × 6 = 18.',
+      dots(8,6,5), '8 × 6 = 30 + 18 = 48'))
+]);
+
+lesson(2, 'Умножение столбиком без переноса', [
+  card('Единицы под единицами',
+    'В числе 23 справа стоят 3 единицы. Умножаем на 3. Это тоже единицы, поэтому пишем тройку под тройкой. А под какой цифрой поставишь 4 в примере 21 × 4?',
+    m(23,3,[],'a0 b0'), '23 = 20 + 3', 'Найди цифру единиц в числе 21.',
+    answer('Под единицей. Так цифры единиц попадают в один столбец.',
+      m(21,4,[],'a0 b0'), '21 × 4', 'Сверить запись')),
+  card('Начинаем справа',
+    'Возвращаемся к 23 × 3. В каждом из трёх чисел по 3 единицы. Сколько единиц запишем под чертой?',
+    m(23,3,['?'],'a0 b0'), '3 × 3 = ?', 'Сложи 3 + 3 + 3. Набрался ли целый десяток?',
+    answer('Получили 9 единиц. Полного десятка нет, поэтому ничего переносить не нужно.',
+      m(23,3,['9'],'p0'), '3 × 3 = 9')),
+  card('Что означает двойка?',
+    'Двойка в числе 23 — это 2 десятка. Берём их три раза. Сколько десятков получится?',
+    m(23,3,['?9'],'a1 b0'), '20 × 3 = ?', 'Сложи 20 + 20 + 20. Какой цифрой запишешь десятки?',
+    answer('Получилось 6 десятков. Пишем 6 слева от 9, в столбце десятков.',
+      m(23,3,['69'],'a1 p1'), '20 × 3 = {60}')),
+  card('Собираем число',
+    'Шестёрка в ответе означает 60. Девятка — это 9 единиц. Если сложить обе части, получится то же число, что и в столбике.',
+    m(23,3,['69'],'p1'), '{60} + 9 = 69'),
+  card('А если в середине ноль?',
+    'Умножим 204 на 2. Четыре единицы берём дважды. Какую цифру поставим справа?',
+    m(204,2,['?'],'a0 b0'), '4 × 2 = ?', 'Начни с 4 + 4.',
+    answer('Получилось 8 единиц. Записываем их под единицами.',
+      m(204,2,['8'],'p0'), '4 × 2 = 8')),
+  card('Место десятков',
+    'В разряде десятков стоит 0. От единиц мы ничего не переносили. Какую цифру запишем слева от восьмёрки?',
+    m(204,2,['?8'],'a1 p1'), '0 × 2 = ?', 'Мы берём 0 десятков два раза. Сколько это всего?',
+    answer('Пишем 0 в столбце десятков. Так для сотен останется своё место.',
+      m(204,2,['?08'],'a1 p1'), '0 × 2 = 0')),
+  card('Где будут четыре сотни?',
+    'Дважды по 2 сотни — это 4 сотни. Как записать 4 сотни и 8 единиц одним числом?',
+    m(204,2,['?08'],'a2 p2'), '400 + 8 = ?', 'Сравни разряды. В числе 48 четвёрка означала бы четыре десятка.',
+    answer('Четвёрку пишем в сотнях. Ноль между ней и восьмёркой показывает, что отдельных десятков нет.',
+      m(204,2,['408'],'p2 p1'), '204 × 2 = 408')),
+  practice('Теперь самостоятельно', 'Реши пример столбиком в тетради. Сверь разряды.',
+    m(21,4), '21 × 4 = ?', 'Начни с единиц. Затем умножь два десятка на четыре.',
+    answer('1 × 4 = 4 единицы. Два десятка берём четыре раза и получаем 8 десятков.',
+      m(21,4,['84']), '80 + 4 = 84')),
+  practice('В каком столбце будет ноль?', 'Умножь 302 на 2. Объясни, что означает каждая цифра ответа.',
+    m(302,2), '302 × 2 = ?', 'Сколько сотен в числе 302? Сколько их станет, если взять 302 дважды?',
+    answer('2 × 2 = 4 единицы, 0 × 2 = 0 десятков, 3 × 2 = 6 сотен. В числе 64 было бы только 6 десятков.',
+      m(302,2,['604'],'p1'), '302 × 2 = 604'))
+]);
+
+lesson(3, 'Умножение столбиком с переносом', [
+  card('Куда записать 24 единицы?',
+    'Умножаем 16 на 4. Начнём с единиц. Шесть умножить на четыре — 24. Под единицами место для одной цифры. Что запишешь внизу? Сколько десятков перенесёшь?',
+    m(16,4,['??'],'a0 b0'), '6 × 4 = 24', 'Собери из 24 единиц полные десятки. Сколько единиц останется?',
+    answer('В 24 единицах два десятка и ещё четыре единицы. Внизу пишем 4, а над десятками маленькую 2.',
+      m(16,4,['?4'],'c1 p0','2 '), '24 = 20 + 4', 'Сверить перенос')),
+  card('Что означает маленькая двойка?',
+    'Из 24 единиц мы уже собрали 2 десятка. Пометка над десятками помогает их не забыть. Эти десятки нужно ещё раз умножить на 4 или прибавить?',
+    m(16,4,['?4'],'c1','2 '), '6 × 4 = {20} + 4', 'Эти два десятка получились после умножения. Посмотри, что ещё осталось умножить в числе 16.',
+    answer('Прибавить. Умножаем только один десяток из числа 16. Потом к результату добавим два готовых десятка.',
+      m(16,4,['?4'],'a1 c1','2 '), '1 × 4 {+ 2} = ?', 'Сверить рассуждение')),
+  card('Сколько всего десятков?',
+    'Один десяток берём 4 раза. Получается 4 десятка. Добавь ещё два, которые мы перенесли. Какую цифру напишешь слева от четвёрки?',
+    m(16,4,['?4'],'p1 c1','2 '), '1 × 4 {+ 2} = ?', 'Сложи 4 десятка и 2 десятка.',
+    answer('Получили 6 десятков. Вместе с четырьмя единицами это 64.',
+      m(16,4,['64'],'c1 p1','2 '), '1 × 4 {+ 2} = 6\n16 × 4 = 64')),
+  card('Проверим сложением',
+    'Четыре раза по 16 — это две пары шестнадцаток. Посчитай сумму каждой пары, а потом сложи их.',
+    m(16,4,['64']), '16 + 16 + 16 + 16 = ?', 'Сколько будет 16 + 16?',
+    answer('В одной паре 16 + 16 = 32. Во второй столько же. Результат совпадает.',
+      null, '32 + 32 = 64', 'Проверить сложением')),
+  practice('Теперь самостоятельно', 'Реши в тетради. Пометь перенос над десятками. В тренажёре в клетки впиши только ответ.',
+    m(17,3), '17 × 3 = ?', 'Сколько десятков и единиц получится, если умножить 7 на 3?',
+    answer('7 × 3 = 21. Пишем 1, переносим 2 десятка. В десятках получаем 1 × 3 + 2 = 5.',
+      m(17,3,['51'],'c1','2 '), '17 × 3 = 51')),
+  practice('Куда запишешь цифры?', 'Вычисли 18 × 5. Что запишешь внизу под единицами, а что над десятками?',
+    m(18,5), '18 × 5 = ?', '8 × 5 = 40. Сколько отдельных единиц осталось?',
+    answer('40 единиц — это 4 десятка и 0 единиц. Внизу пишем 0. В десятках получаем 1 × 5 + 4 = 9.',
+      m(18,5,['90'],'c1 p0','4 '), '18 × 5 = 90'))
+]);
+
+lesson(4, 'Умножение на десятки', [
+  card('Что означает 20?',
+    'Представь 23 пачки по 20 листов. В каждой пачке два десятка листов. Как узнать, сколько десятков во всех пачках?',
+    m(23,20,[],'b1'), '20 = 2 × 10', 'Два десятка в одной пачке. Сколько раз возьмём по два десятка?',
+    answer('В каждой из 23 пачек по 2 десятка. Сначала умножим 23 на 2. Так мы посчитаем десятки.',
+      null, '23 × 20 = (23 × 2) × 10', 'Сверить способ')),
+  card('Считаем десятки',
+    'Удвоим 23. Получится 40 + 6 = 46. Мы считали десятки листов. Сколько это отдельных листов?',
+    m(23,2,['46'],'p1 p0'), '23 × 2 = 46\n46 десятков = ?', 'Один десяток — 10 листов. Умножь число десятков на 10.',
+    answer('В 40 десятках 400 листов. Ещё в 6 десятках 60 листов. Всего 460.',
+      m(23,20,['460'],'p2 p1'), '46 × 10 = 460')),
+  card('Почему справа ноль?',
+    '46 десятков — это 4 сотни и 6 десятков. Отдельных единиц нет. Если написать только 46, что будет означать шестёрка?',
+    m(23,20,['46?'],'p1 p0'), '400 + 60 = ?', 'Сравни место шестёрки в числах 46 и 460.',
+    answer('В числе 46 шестёрка означает 6 единиц. Нам нужно 6 десятков. Поэтому шестёрку пишем под десятками, а справа ставим 0.',
+      m(23,20,['460'],'p1 p0'), '23 × 20 = 460')),
+  card('Хватит одной строки',
+    'В числе 20 ноль единиц. Если умножить 23 на эти 0 единиц, получится 0. Он не изменит сумму. Поэтому в тренажёре сразу запиши под чертой итог.',
+    m(23,20,['460'],'b0 p0'), '460 + 0 = 460'),
+  practice('Теперь самостоятельно',
+    'Вычисли в тетради 34 × 30 столбиком. Объясни, что означает каждая цифра ответа.',
+    m(34,30), '34 × 30 = ?', ['30 — это три десятка. Сначала найди 34 × 3. Что именно показывает это число?',
+      'Вычислим 34 × 3. Из 4 × 3 = 12 пишем 2, переносим 1 десяток. Дальше 3 × 3 + 1 = 10 десятков. Получилось 102. Вернись к 34 × 30. Сколько единиц в 102 десятках?'],
+    answer('34 × 3 = 102. В сотне десятков 1 000 единиц, ещё в двух — 20. Поэтому в разряде сотен ноль.',
+      m(34,30,['1020'],'p2 p0'), '102 × 10 = 1 020')),
+  practice('Сколько нулей получится?',
+    'Реши 30 × 30. Сколько в ответе сотен, десятков и единиц?',
+    m(30,30), '30 × 30 = ?', '30 × 3 = 90. Получилось 90 десятков. Сколько это единиц?',
+    answer('В 90 десятках ровно 9 сотен. Нет ни отдельных десятков, ни отдельных единиц.',
+      m(30,30,['900'],'p1 p0'), '90 × 10 = 900'))
+]);
+
+lesson(5, 'Умножение столбиком на двузначное число', [
+  card('Зачем нужны две строки?',
+    'В 24 коробках по 123 детали. Сначала посчитаем детали в 4 коробках, потом в оставшихся 20. Что покажет каждая строка?',
+    m(123,24,[],'b1 b0'), '24 = 20 + 4', 'Четвёрка означает единицы. Что означает двойка слева от неё?',
+    answer('В первой строке посчитаем детали в 4 коробках, во второй — в 20. Сложим строки и узнаем, сколько деталей во всех 24 коробках.',
+      null, '123 × 24 = 123 × 4 + 123 × 20', 'Сверить способ')),
+  card('Первая строка. Начнём с единиц',
+    'Умножаем 123 на 4. Три единицы берём 4 раза и получаем 12. Какую цифру запишешь в строке и что перенесёшь?',
+    m(123,24,['?'],'a0 b0'), '3 × 4 = 12', 'Сколько в числе 12 десятков и сколько отдельных единиц?',
+    answer('Пишем 2 в разряде единиц. Переносим один десяток и отмечаем его над двойкой в числе 123.',
+      m(123,24,['2'],'c1 p0','1 '), '12 = 10 + 2', 'Сверить перенос')),
+  card('Закончим первую строку',
+    'Два десятка умножаем на 4. Получилось 8 десятков. Что ещё нужно учесть? Затем умножь сотню на 4.',
+    m(123,24,['??2'],'a1 c1 b0','1 '), '2 × 4 + □ = ?', 'Маленькая единица над двойкой — десяток, который мы собрали из 12 единиц.',
+    answer('8 десятков и ещё 1 дают 9 десятков. Одна сотня, взятая 4 раза, даёт 4 сотни. В первой строке 492.',
+      m(123,24,['492'],'p1 c1','1 '), '2 × 4 {+ 1} = 9\n123 × 4 = 492')),
+  card('Вторая строка. Два десятка',
+    'Двойка в числе 24 означает 20. Удвоим 123 и получим 246. Это 246 десятков. Под какой цифрой первой строки напишешь 6?',
+    m(123,24,['492','????'],'b1'), '123 × 2 = 246\n123 × 20 = ?', 'Шестёрка означает 6 десятков. Найди столбец десятков в первой строке.',
+    answer('Шестёрку ставим под девяткой. В единицах пишем 0. Теперь во второй строке 246 десятков.',
+      m(123,24,['492','2460'],'p1 q1 q0'), '246 × 10 = 2 460')),
+  card('Складываем единицы и десятки',
+    'В единицах 2 + 0 = 2. В десятках 9 + 6 = 15. Какую цифру оставим в десятках? Что перейдёт к сотням?',
+    m(123,24,['492','2460','?2'],'p1 q1'), '15 десятков = 150', 'Из 10 десятков получается одна сотня. Сколько десятков останется?',
+    answer('15 десятков — это сотня и 5 десятков. Внизу пишем 5. Сотню пометим над столбцом сотен.',
+      m(123,24,['492','2460','52'],'t2 z1','','1  '), '150 = 100 + 50', 'Сверить перенос')),
+  card('Хватит ли двух четвёрок?',
+    'В столбце сотен две четвёрки. Если записать 8 сотен, что мы упустим? Закончи сложение.',
+    m(123,24,['492','2460','??52'],'p2 q2 t2','','1  '), '4 + 4 + □ = ?', 'Вернись к 15 десяткам. Вспомни, что означает маленькая единица.',
+    answer('К 4 + 4 добавляем сотню из десятков. Получаем 9 сотен. В тысячах осталась двойка из второй строки.',
+      m(123,24,['492','2460','2952'],'z2 t2','','1  '), '4 + 4 {+ 1} = 9\n492 + 2 460 = 2 952')),
+  practice('Теперь самостоятельно',
+    'Умножь 112 на 23. Запиши в тетради обе строки и сложи их по разрядам.',
+    m(112,23), '112 × 23 = ?', 'Разложи 23 на 3 и 20. Какая строка будет заканчиваться нулём?',
+    answer('Сначала 112 × 3 = 336. Затем 112 × 2 = 224. Это 224 десятка, поэтому во второй строке 2 240.',
+      m(112,23,['336','2240','2576']), '336 + 2 240 = 2 576')),
+  practice('Пример с переносами',
+    'Вычисли 858 × 52. Прежде чем сложить строки, объясни, сколько нулей в конце второй строки.',
+    m(858,52), '858 × 52 = ?', ['Сначала умножь на 2. Для второй строки найди 858 × 5. Во сколько раз больше произведение на 50?',
+      '858 × 5 = 4 290. Это 4 290 десятков. Сколько это единиц?'],
+    answer('В первой строке 858 × 2 = 1 716. Во второй умножаем на 50. Сначала 858 × 5 = 4 290. Это десятки, поэтому справа появится ещё один ноль.',
+      m(858,52,['1716','42900'],'q0 q1'), '1 716 + 42 900 = ?', 'Сверить строки'),
+    answer('При сложении единиц получаем 6, десятков — 1. В сотнях 7 + 9 = 16. Оставляем 6 сотен и переносим тысячу. В тысячах 1 + 2 + 1 = 4.',
+      m(858,52,['1716','42900','44616'],'t3 z3','','1   '), '1 716 + 42 900 = 44 616', 'Сверить сумму'))
+]);
+
+lesson(8, 'Деление уголком с остатком', [
+  card('Сколько полных четвёрок?',
+    'Из 29 карандашей собираем наборы по 4. Какое наибольшее число полных наборов получится?',
+    d(29,4), '29 : 4 = ?', 'Сравни два произведения с числом 29. Семь четвёрок — 28, восемь — 32.',
+    answer('На 7 наборов нужно 28 карандашей. На 8 понадобилось бы 32, а у нас только 29.',
+      d(29,4,1), '4 × 7 = 28\n28 < 29 < 32', 'Сверить выбор')),
+  card('Что останется?',
+    'В 7 наборов положили 7 × 4 = 28 карандашей. Запишем 28 под числом 29. Сколько карандашей осталось вне наборов?',
+    d(29,4,2), '29 − 28 = ?', 'Верхнее число показывает, сколько было, нижнее — сколько разложили.',
+    answer('Остался один карандаш. Эту единицу записываем под чертой. Она и есть остаток.',
+      d(29,4,3), '29 − 28 = 1')),
+  card('Можно ли закончить деление?',
+    'Цифр для сноса больше нет. Из одного карандаша получится ещё один полный набор по четыре?',
+    d(29,4,3), '1 и 4', 'Сравни остаток с числом карандашей в одном наборе.',
+    answer('Нет. Остаток 1 меньше делителя 4. Когда все цифры использованы и ещё одну группу собрать нельзя, мы закончили.',
+      null, '1 < 4\n29 : 4 = 7 (ост. 1)', 'Проверить объяснение')),
+  card('Можно ли оставить 5?',
+    'Предложили другой ответ — 6 наборов и 5 карандашей. Всего и правда 29. Что можно сделать с пятью оставшимися карандашами?',
+    dots(7,4,6,false,1), '4 × 6 + 5 = 29', 'Посмотри на жёлтые клетки. Получится ли из них ещё одна четвёрка?',
+    answer('Из пяти карандашей собираем ещё один набор. Теперь наборов семь и остался один карандаш. Проверяем и сумму, и размер остатка.',
+      dots(7,4,7,false,1), '4 × 7 + 1 = 29\n1 < 4', 'Проверить объяснение')),
+  card('Остался десяток. Это конец?',
+    'Разделим 134 на 6. Один меньше шести, берём 13 десятков. Дважды по 6 — это 12. Остался 1 десяток. Какую цифру мы ещё не использовали?',
+    d(134,6,3,'before'), '13 − 12 = 1', 'Посмотри на единицы числа 134. Добавь их к оставшемуся десятку.',
+    answer('Сносим 4. Вместе с оставшимся десятком получаем 14 единиц. Теперь делим их на 6.',
+      d(134,6,4), '10 + 4 = 14', 'Сверить снос')),
+  card('Ищем последний остаток',
+    'Сколько полных шестёрок помещается в 14? Какую цифру допишешь к двойке в частном? Сколько единиц останется?',
+    d(134,6,4), '14 : 6 = ?', 'Две шестёрки — это 12, а три — уже 18. Выбери подходящее произведение и вычти его из 14.',
+    answer('Берём 2 шестёрки. Вычитаем 2 × 6 = 12. Осталось 2 единицы. Два меньше шести, а сносить больше нечего.',
+      d(134,6,7), '14 − 12 = 2\n134 : 6 = 22 (ост. 2)'),
+    answer('Умножаем частное на делитель и прибавляем остаток. Получилось исходное число.',
+      d(134,6,7), '22 × 6 = 132\n132 + 2 = 134', 'Проверить умножением')),
+  card('Единиц меньше делителя',
+    'В примере 81 : 4 делим 8 десятков на 4. Получаем 2 десятка и сносим 1. Сколько полных четвёрок в одной единице?',
+    d(81,4,4), '1 < 4', 'Двойка в ответе обозначает десятки. Как показать, что целых четвёрок в единицах нет?',
+    answer('Ни одной. Пишем 0 рядом с двойкой. Получилось 20. Что поставим под снесённой единицей?',
+      d(81,4,5), '0 × 4 = ?', 'Сверить цифру'),
+    answer('В полные группы из этой единицы ничего не взяли. Под единицей пишем 0. Сколько останется?',
+      d(81,4,6), '0 × 4 = 0\n1 − 0 = ?', 'Записать произведение'),
+    answer('Осталась 1 единица. Получились 20 полных групп и 1 единица в остатке.',
+      d(81,4,7), '81 : 4 = 20 (ост. 1)\n20 × 4 + 1 = 81', 'Вычесть')),
+  practice('Теперь самостоятельно',
+    'Раздели 41 на 6 в тетради. Проверь, меньше ли остаток делителя и получается ли исходное число.',
+    d(41,6), '41 : 6 = ?', 'Сравни произведения 6 × 6 и 6 × 7 с числом 41.',
+    answer('Берём 6 шестёрок, ведь 36 < 41 < 42. Вычитаем 41 − 36 = 5. Остаток 5 меньше 6.',
+      d(41,6,3), '41 : 6 = 6 (ост. 5)\n6 × 6 + 5 = 41'))
+]);
+
+lesson(9, 'Деление уголком на двузначное число', [
+  card('С какого числа начнём?',
+    'Делим 156 на 12. Первая цифра 1 меньше 12. Берём две цифры слева. Хватит ли 15, чтобы взять хотя бы одну группу по 12?',
+    d(156,12,0,'pair'), '15 и 12', 'Сравни 15 и 12. Если число слева меньше делителя, понадобится ещё одна цифра.',
+    answer('Да, 15 больше 12. Начинаем с 15 десятков, а 6 единиц оставляем для следующего шага.',
+      d(156,12,0,'start'), '15 ≥ 12', 'Сверить выбор')),
+  card('Первая цифра частного',
+    'Сколько раз по 12 помещается в 15? Реши, какую цифру написать справа под чертой.',
+    d(156,12,0,'start'), '12 × □ ≤ 15', 'Один раз по 12 — это 12. А два раза?',
+    answer('Дважды по 12 — уже 24. Берём один раз. Пишем 1 в частном. Это один десяток. Под числом 15 пишем 12.',
+      d(156,12,2), '1 × 12 = 12\n12 ≤ 15 < 24')),
+  card('Что будем делить дальше?',
+    'Из 15 десятков вычли 12. Осталось 3 десятка. Сносим шестёрку. Сколько единиц получится?',
+    d(156,12,3,'before'), '15 − 12 = 3', 'Три десятка — это 30 единиц. Добавь к ним 6 единиц исходного числа.',
+    answer('Получилось 36 единиц. Теперь выясним, сколько раз по 12 в них помещается.',
+      d(156,12,4), '30 + 6 = 36', 'Сверить снос')),
+  card('Вторая цифра частного',
+    'Два раза по 12 — это 24. До 36 не хватает ещё 12. Сколько всего двенадцаток мы взяли?',
+    d(156,12,4), '12, 24, 36', 'Сосчитай слагаемые в сумме 12 + 12 + 12.',
+    answer('Три раза по 12. Пишем 3 рядом с единицей. Под числом 36 записываем произведение 3 × 12.',
+      d(156,12,6), '3 × 12 = 36')),
+  card('Как проверить частное?',
+    'Вычитаем 36 − 36 = 0. Получили 13. Как проверить, что тринадцать групп по 12 дают ровно 156?',
+    d(156,12,7), '13 × 12 = ?', 'Возьми сначала 10 групп по 12, потом ещё 3 группы по 12.',
+    answer('В десяти группах 120, в трёх — 36. Вместе 156. Остатка нет.',
+      null, '120 + 36 = 156\n156 : 12 = 13', 'Сверить проверку')),
+  card('Если двух цифр не хватает',
+    'В примере 235 : 24 первые две цифры дают 23. Это меньше 24. Берём 235. Десять групп по 24 — это 240. Что будет, если убрать одну группу?',
+    d(235,24,0,'pair'), '24 × 10 = 240\n240 − 24 = ?', ['Из 240 вычти одну группу из 24. Сравни результат с числом 235.',
+      'Если взять 8 групп, получим 8 × 24 = 192. Останется 235 − 192 = 43. Можно ли взять ещё одну группу?'],
+    answer('Останется 9 групп. В них 240 − 24 = 216 единиц. Десятая группа уже не поместится. Теперь найди остаток.',
+      d(235,24,2), '24 × 9 = 216\n235 − 216 = ?', 'Сверить выбор'),
+    answer('Осталось 19. Это меньше 24, значит, ещё одной полной группы нет. Проверим сумму.',
+      d(235,24,3), '235 : 24 = 9 (ост. 19)\n216 + 19 = 235', 'Сверить остаток')),
+  card('Что означает двойка в ответе?',
+    'Делим 520 на 25. Берём 52 десятка. Дважды по 25 — это 50. После вычитания осталось 2 десятка. Сносим ноль. Сколько раз по 25 помещается в 20?',
+    d(520,25,4), '52 − 50 = 2\n20 < 25', 'Уже получили 2 десятка. Какую цифру дописать справа, если в 20 нет целой группы из 25?',
+    answer('Ни разу. Дописываем 0, чтобы двойка осталась в десятках. Под числом 20 пишем произведение 0 × 25 = 0.',
+      d(520,25,6), '20 − 0 = ?', 'Сверить запись'),
+    answer('Вычитаем и получаем остаток 20. Он меньше 25. Здесь и частное, и остаток равны 20.',
+      d(520,25,7), '520 : 25 = 20 (ост. 20)\n25 × 20 + 20 = 520', 'Сверить остаток')),
+  practice('Теперь самостоятельно',
+    'Раздели 173 на 16 уголком в тетради. Проверь обе части ответа.',
+    d(173,16), '173 : 16 = ?', 'Начни с 17. После вычитания снеси 3. Сколько целых групп по 16 теперь получится?',
+    answer('17 − 16 = 1. Сносим 3 и получаем 13. В 13 нет целой группы из 16. Дописываем 0 справа от единицы. Остаток 13 меньше 16.',
+      d(173,16,7), '173 : 16 = 10 (ост. 13)\n16 × 10 + 13 = 173')),
+  practice('Какую цифру выберешь?',
+    'Найди частное и остаток в примере 178 : 23. Проверь, можно ли взять ещё одну группу.',
+    d(178,23), '178 : 23 = ?', 'Сравни две пробы. Сколько получится, если взять 23 семь раз? А восемь раз?',
+    answer('23 × 7 = 161, а 23 × 8 = 184. Восемь групп — слишком много. Вычитаем 178 − 161 = 17. Остаток меньше 23.',
+      d(178,23,3), '178 : 23 = 7 (ост. 17)\n23 × 7 + 17 = 178'))
+]);
+
+const byId = id => document.getElementById(id);
+function element(tag, name, value='') {
+  const el = document.createElement(tag);
+  el.className = name;
+  el.textContent = value;
+  return el;
+}
+function grid(width) {
+  const g = element('div','notebook');
+  g.style.setProperty('--cols',width);
+  return g;
+}
+function drawDots(v) {
+  const g = element('div','dots');
+  g.style.gridTemplateColumns = 'repeat('+v.cols+',var(--side))';
+  const count = v.rows*v.cols + v.extra;
+  for(let i=0;i<count;i++) {
+    const tile=element('span','dot');
+    if(Math.floor(i/v.cols)>=v.split) tile.classList.add('gold');
+    if(v.strike && i >= count-v.cols) tile.classList.add('strike');
+    g.append(tile);
+  }
+  let alt='Рядов по '+v.cols+' клеток — '+v.rows+'.';
+  if(v.extra) alt+=' Ещё одна клетка отдельно.';
+  if(v.strike) alt+=' Последний ряд зачёркнут.';
+  if(v.split<v.rows && !v.strike) alt+=' Отдельно выделены ряды после '+v.split+'-го.';
+  return [g,alt];
+}
+function multiply(v) {
+  const rows=[];
+  const add=(key,txt,sign='',bar=false,small=false)=>rows.push({key,txt:String(txt),sign,bar,small});
+  if(v.carry) add('c',v.carry,'',false,true);
+  add('a',v.a);
+  add('b',v.b,'×',true);
+  if(v.sumCarry) add('t',v.sumCarry,'',false,true);
+  v.rows.forEach((row,i)=>add('pqz'[i],row,i===1?'+':'',i===1));
+  const len=Math.max(...rows.map(r=>r.txt.length));
+  const g=grid(len+1), hot=v.focus.split(' ');
+  const desc=['Столбиком. '+v.a+' умножить на '+v.b+'.'];
+  for(const row of rows) {
+    const str=row.txt.padStart(len,' ');
+    const sign=element('span','cell sign',row.sign);
+    if(row.small)sign.classList.add('small');
+    if(row.bar)sign.classList.add('bar');
+    g.append(sign);
+    if(row.small)desc.push('Перенос '+row.txt.trim()+' в разряд '+(row.txt.endsWith('   ')?'тысяч':row.txt.endsWith('  ')?'сотен':'десятков')+'.');
+    if('pqz'.includes(row.key))desc.push((row.key==='z'?'Сумма ':row.key==='q'?'Вторая строка ':'Под чертой ')+row.txt.replaceAll('?',' пропуск ')+'.');
+    for(let j=0;j<len;j++) {
+      const key=row.key+(len-1-j);
+      const c=element('span','cell',str[j]==='?'?'':str[j].trim());
+      c.dataset.pos=key;
+      if(str[j]==='?') c.classList.add('empty');
+      if(hot.includes(key)) c.classList.add('focus');
+      if(row.small)c.classList.add('small');
+      if(row.bar)c.classList.add('bar');
+      if(!'ab'.includes(row.key))c.classList.add('written');
+      g.append(c);
+    }
+  }
+  return [g,desc.join(' ')];
+}
+function division(v,animate) {
+  const {a,b,stage,focus}=v, digits=String(a), n=digits.length;
+  const right=Math.max(2,String(b).length);
+  const span=n+right, g=grid(span);
+  let k=1;
+  while(k<n && Number(digits.slice(0,k))<b) k++;
+  const current=Number(digits.slice(0,k)), q1=Math.floor(current/b);
+  const rest=current-q1*b;
+  const second=rest*10+Number(digits[k]||0),q2=Math.floor(second/b);
+  const quotient=(stage>=1?String(q1):'')+(stage>=5?String(q2):'');
+  const h=stage>=7?5:stage>=6?4:stage>=3?3:2;
+  const cells=Array.from({length:h},(_,r)=>Array.from({length:span},(_,c)=>{
+    const cell=element('span','cell');
+    cell.dataset.pos=r+'-'+c;
+    if(c===n-1)cell.classList.add('vert');
+    if(r===0 && c>=n)cell.classList.add('bar');
+    g.append(cell);
+    return cell;
+  }));
+  const alt=[a+' разделить на '+b+' уголком.'];
+  function write(r,start,value,hot=false) {
+    [...String(value)].forEach((digit,i)=>{
+      const cell=cells[r][start+i];
+      cell.textContent=digit;
+      if(r>0)cell.classList.add('written');
+      if(hot)cell.classList.add('focus');
+    });
+  }
+  function subtract(r,end,product,hot) {
+    const start=end-String(product).length;
+    write(r,start,product,hot);
+    const from=end-String(r===1?current:second).length;
+    cells[r][from].classList.add('minus');
+    for(let c=from;c<end;c++) cells[r][c].classList.add('bar');
+    alt.push('Вычитаем '+product+'.');
+  }
+  write(0,0,digits);
+  write(0,n,b);
+  const part=focus==='pair'?2:focus==='first'?1:focus==='start'?k:0;
+  for(let i=0;i<part;i++) cells[0][i].classList.add('focus');
+  if(part)alt.push('Выделено '+digits.slice(0,part)+'.');
+  if(quotient) {
+    write(1,n,quotient);
+    alt.push('В частном записано '+quotient+'.');
+    if(stage===1 || stage===5)cells[1][n+quotient.length-1].classList.add('focus');
+  }
+  if(stage>=2)subtract(1,k,q1*b,stage===2);
+  if(stage===3) {
+    write(2,k-String(rest).length,rest,true);
+    alt.push('Осталось '+rest+'.');
+    if(focus==='before')cells[0][k].classList.add('focus');
+  }
+  if(stage>=4) {
+    if(rest>0)write(2,k-String(rest).length,rest,stage===4);
+    write(2,k,digits[k],stage===4);
+    alt.push('После сноса цифры '+digits[k]+' получилось '+second+'.');
+    if(stage===4) {
+      cells[0][k].classList.add('focus');
+      if(animate)cells[2][k].classList.add('drop');
+    }
+  }
+  if(stage>=6)subtract(3,n,q2*b,stage===6);
+  if(stage>=7) {
+    const remainder=second-q2*b;
+    write(4,n-String(remainder).length,remainder,true);
+    alt.push('Остаток '+remainder+'.');
+  }
+  return [g,alt.join(' ')];
+}
+function showMath(view,animate) {
+  const drawing=view.drawing||current().drawing;
+  const [g,alt]=drawing.type==='dots'?drawDots(drawing):
+    drawing.type==='multiply'?multiply(drawing):division(drawing,animate);
+  byId('visual').replaceChildren(g);
+  byId('visual').setAttribute('aria-label',alt);
+  byId('formula').replaceChildren(...view.formula.split('\n').map(line=>{
+    const el=element('div','');
+    line.split(/[{}]/).forEach((t,i)=>el.append(i%2?element('mark','',t):t));
+    return el;
+  }));
+}
+const standalone=!!byId('picker');
+const query=new URLSearchParams(location.search);
+let num=standalone?1:(lessons.size===1 ? lessons.keys().next().value : Number(query.get('lesson')));
+let index=0, hintCount=0, revealed=0;
+const current=()=>lessons.get(num).steps[index];
+const hintButton=byId('hintStep'), checkButton=byId('answerStep'), advance=byId('advance');
+const more=byId('more'), prev=byId('previous'), next=byId('next');
+if(!standalone && window!==window.top) document.body.classList.add('inFrame');
+function render(animate=false) {
+  const step=current(), opened=revealed>0, helped=hintCount>0;
+  const part=step.answers[revealed-1],hint=step.hints[hintCount-1];
+  showMath(opened?part:(helped && hint.drawing?{...step,drawing:hint.drawing}:step),animate && opened);
+  hintButton.hidden=!step.hints.length || opened;
+  hintButton.textContent=helped?'Скрыть подсказку':'Подсказка';
+  hintButton.setAttribute('aria-expanded',String(helped));
+  byId('hint').hidden=!helped;
+  byId('hintText').replaceChildren(...step.hints.slice(0,hintCount).map(h=>element('p','',h.text)));
+  more.hidden=hintCount>=step.hints.length;
+  checkButton.hidden=!step.answers.length;
+  checkButton.classList.toggle('light',opened);
+  next.classList.toggle('light',next.classList.contains('restart') || (step.answers.length && (!opened || revealed<step.answers.length)));
+  checkButton.setAttribute('aria-expanded',String(opened));
+  checkButton.textContent=opened?'Скрыть разбор':step.answers[0]?.label || (step.practice?'Проверить решение':'Проверить ответ');
+  byId('checked').hidden=!opened;
+  byId('checked').textContent=part?.text||'';
+  advance.hidden=!opened || revealed>=step.answers.length;
+  advance.textContent=advance.hidden?'':step.answers[revealed].label;
+  if(animate) {
+    const area=opened?(advance.hidden?byId('checked'):advance):byId('hint');
+    if(!area.hidden && area.getBoundingClientRect().bottom>innerHeight-8)area.scrollIntoView({block:'nearest'});
+  }
+}
+function showStep(i,focus=true) {
+  index=i;revealed=0;hintCount=0;
+  const step=current(), count=lessons.get(num).steps.length;
+  const last=i===count-1;
+  byId('counter').textContent=(step.practice?'Самостоятельно':'Карточка')+' · '+(i+1)+' из '+count;
+  byId('progress').replaceChildren(...Array.from({length:count},(_,j)=>element('i',j===i?'active':j<i?'past':'')));
+  byId('stepTitle').textContent=step.title;
+  byId('stepBody').textContent=step.body.replace(/(\d) ([×+−:≤≥<>=]) (?=\d)/g,'$1\u00a0$2\u00a0').replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0');
+  prev.disabled=i===0;
+  next.classList.toggle('restart',last);
+  next.textContent=last?'С начала':'Далее';
+  next.classList.toggle('light',last);
+  byId('toTrainer').classList.toggle('final',last);
+  render();
+  if(focus) {
+    byId('stepTitle').focus({preventScroll:true});
+    window.scrollTo(0,0);
+    if(document.body.classList.contains('inFrame'))byId('card').scrollIntoView({block:'start'});
+  }
+}
+function showLesson(id) {
+  num=id;
+  const course=lessons.get(num);
+  if(!course) {
+    byId('lessonName').textContent='Урок не найден';
+    byId('card').hidden=true;
+    byId('toTrainer').href='./index.html';
+    byId('toTrainer').textContent='К списку уроков';
+    return;
+  }
+  byId('tag').hidden=standalone;
+  byId('tag').textContent='МатКарта · Урок '+num;
+  document.title=course.title+' · Карточки · МатКарта';
+  byId('lessonName').textContent=course.title;
+  byId('toTrainer').href=(standalone?'https://rulana.github.io/matkarta/':'./index.html')+'#lesson/'+num+'/trainer';
+  showStep(0,false);
+}
+if(standalone) {
+  for(const [id,course] of lessons) {
+    const opt=new Option('Урок '+id,id);
+    opt.title=course.title;
+    byId('picker').add(opt);
+  }
+  byId('picker').onchange=e=>{showLesson(Number(e.target.value));window.scrollTo(0,0)};
+  window.addEventListener('pageshow',()=>{byId('picker').value=String(num)});
+}
+hintButton.onclick=()=>{hintCount=hintCount?0:1;render(true)};
+more.onclick=()=>{hintCount++;render(true);if(more.hidden)hintButton.focus({preventScroll:true})};
+checkButton.onclick=()=>{hintCount=0;revealed=revealed?0:1;render(true)};
+advance.onclick=()=>{revealed++;render(true);if(advance.hidden)checkButton.focus({preventScroll:true})};
+prev.onclick=()=>{if(index>0)showStep(index-1)};
+next.onclick=()=>showStep((index+1)%lessons.get(num).steps.length);
+showLesson(num);
+
+</script>
+</body>
+</html>
