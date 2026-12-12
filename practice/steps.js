@@ -1,12 +1,11 @@
 /* Общие подсказки для самостоятельной записи. Пустая клетка не считается ошибкой. */
 const Steps=(()=>{
   const byId=id=>document.getElementById(id);
-  const number=['ноль','один','два','три','четыре','пять','шесть','семь','восемь','девять'];
   const expr=p=>p.divisor?p.dividend+' : '+p.divisor:p.answer.split(' =')[0];
   const next=n=>{
     const route=n<9?'lesson/'+(n+1):n===9?'review':'home';
     const name=n<9?'К уроку '+(n+1):n===9?'К миксу':'К карте';
-    const url=new URL((location.pathname.includes('/practice/')?'../':'./')+'#'+route,location.href);
+    const url=new URL((location.pathname.includes('/practice/')?'../':'./')+(location.protocol==='file:'?'index.html':'')+'#'+route,location.href);
     return '<p>Все 15 с первой попытки! '+(n<9?'Можешь перейти к следующему уроку.':'')+'</p><a class="stepNext" target="_top" href="'+url+'">'+name+'</a>';
   };
   function table(a,b,done=false){
@@ -29,11 +28,17 @@ const Steps=(()=>{
         'Сколько отдельных единиц в числе '+u*b+'?';
     }
     const d=Math.floor(b/10);
-    if(n===4)return b+' — это '+number[d]+' '+(d===1?'десяток':d<5?'десятка':'десятков')+'. Сколько будет '+a+' × '+d+'? Столько десятков в ответе.';
-    if(n===5){
-      if (+row===3)return d===b%10?'Справа цифра '+d+' означает единицы. Что она означает слева? Во сколько раз вторая строка больше первой?':
-        'На сколько умножаешь '+a+' во второй строке — на '+d+' или на '+(d*10)+'?';
-      return +row===2?'Первая строка — это '+a+' × '+(b%10)+'. Начни с единиц.':'Сложи две строки справа налево. Проверь переносы.';
+    if(n===4||n===5){
+      // Опираемся на вид примера и в миксе, и в открытых до обновления вкладках.
+      if(b%10===0 || +row===3){
+        const right=el.dataset.r!==undefined ? el.nextElementSibling?.tagName!=='INPUT' : !el.parentElement.nextElementSibling?.querySelector('input');
+        if(right)return 'В крайней правой клетке напиши 0.';
+        const cell=el.closest('td');
+        if(cell && cell.parentElement.cells.length-cell.cellIndex>String(a*d).length+1)
+          return 'Эту клетку слева оставь пустой.';
+        return 'Умножь '+a+' на '+d+'. Запиши результат слева от нуля.';
+      }
+      return +row===2?'Умножь '+a+' на '+(b%10)+'. Пиши справа налево.':'Сложи обе строки справа налево. Проверь перенос.';
     }
     return 'Умножь каждую цифру числа '+a+' на '+b+'. Начни с единиц.';
   }
@@ -113,7 +118,7 @@ const Steps=(()=>{
         (row===1&&el!==qEl&&qEl.value===String(p.quotient)[0]&&String(p.quotient).length===1?'Частное '+qEl.value+' подходит. Проверь число под '+p.dividend+'. ':'')+step(p,el);
       if(el.dataset.pos.split(',')[0]==='1'&&+el.dataset.pos.split(',')[1]>=String(p.dividend).length)
         hint.append(button('Ещё подсказка',()=>{hint.textContent=step(p,el,true);cue(el);}));
-    }else hint.textContent=multiply(p.answer,el,({table:1,mul1:2,carry:3,zero:4,col3:5})[p.type]);
+    }else hint.textContent=multiply(p.answer,el,({table:1,mul1:2,carry:3,zero:5,col3:4})[p.type]);
     cue(el);return false;
   }
   function finish(n,pass){

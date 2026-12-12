@@ -1,4 +1,7 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Умножение на десятки</title>
+<!doctype html><html lang="ru"><head>
+<link rel="icon" type="image/png" sizes="48x48" href="../icons/matkarta-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/matkarta-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/matkarta-16.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Умножение на двузначное число</title>
 <style>
 :root{
   --bg:#f6f4ef; --card:#ffffff; --fg:#1f2430; --muted:#5f6675;
@@ -32,11 +35,10 @@ h1{font-size:22px;margin:0 0 16px}
 .dot.now{outline:2px solid var(--accent);outline-offset:2px}
 .task{font-size:14px;color:var(--muted);text-align:center;margin:8px 0 4px}
 .sheet{margin:8px auto 0;border-collapse:collapse}
-.sheet td{width:56px;height:56px;text-align:center;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;padding:0;border:1px solid var(--line)}
-.sheet td.sign{width:34px;border:none;font-size:24px;color:var(--muted)}
+.sheet td{width:50px;height:50px;text-align:center;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;padding:0;border:1px solid var(--line)}
+.sheet td.sign{width:30px;border:none;font-size:22px;color:var(--muted)}
 .sheet td.none{border:none}
 .sheet td.top{border-top:2px solid var(--fg)}
-.sheet td.bar{width:12px;border:none;border-left:2px solid var(--fg)}
 .sheet input{width:100%;height:100%;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;color:var(--fg);outline:none;padding:0;caret-color:var(--accent)}
 .sheet input:focus{background:var(--focus)}
 .sheet input:disabled{opacity:1;-webkit-text-fill-color:var(--fg)}
@@ -59,26 +61,26 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .summary .todo ul{margin:8px 0 0;padding-left:20px;font-variant-numeric:tabular-nums}
 .summary .closing{margin-top:16px;font-weight:600;font-size:18px}
 .summary .actions{display:flex;justify-content:center;margin-top:16px}
-</style><script src="../skill-progress.js" defer></script>
+</style><script src="../skill-progress.js?v=mul-1213" defer></script>
 </head><body>
 <div class="wrap">
-  <h1>Умножение на десятки</h1>
+  <h1>Умножение на двузначное число</h1>
   <div class="card" id="app"></div>
 </div>
 <style>.stepNext,.stepHelp{display:inline-block;margin:9px auto;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:#266861;text-decoration:none;font-size:16px;cursor:pointer}.stepHere{outline:3px solid #e5a035!important;outline-offset:-3px}.stepInfo,details{max-width:440px;margin:12px auto;font:16px/1.45 system-ui;color:#39465c}summary{cursor:pointer;color:#166761}.stepHelp{display:block;color:#165351;background:#e2f1e9}#doneText{white-space:normal}</style>
-<script src="steps.js?v=mk-1212"></script>
+<script src="steps.js?v=mul-1213"></script>
 <script>
-// Умножение двузначного числа на 20, 30, ..., 90.
-// Один итоговый ответ в столбик: начинаем с десятков, единицы результата = 0.
-// Нет отдельной нулевой строки, нет сложения промежуточных результатов.
+// Многозначное число умножаем на двузначное без нуля в множителе.
+// Строка 1 — умножение на единицы, строка 2 — на десятки со сдвигом и нулём в конце, затем сумма.
+// Перенос пишется на бумаге. Каждая клетка записанного столбика проверяется.
 const TOTAL = 15;
 const MAX_REPEATS = 2;
 const TODAY = new Date().toLocaleDateString("ru-RU");
 const app = document.getElementById("app");
 let playerName = "", queue = [], qi = 0, total = TOTAL;
-let firstTry = 0, consecutiveFails = 0, wrongChecks = 0, streak = 0;
+let firstTry = 0, wrongChecks = 0, streak = 0;
 let solved = false, missed = [], resolved = new Set();
-const W = 5; // знак + 4 разряда
+const W = 6; // знак + до 5 разрядов
 
 function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function shuffle(arr){
@@ -95,14 +97,11 @@ function who(){
 // Ячейки: null — пусто; {g} — дано; {s} — знак; {e} — клетка ребёнка; t:1 — линия сверху
 function cellHtml(c){
   if (c === null) return `<td class="none"></td>`;
-  if (c.bar) return `<td class="bar"></td>`;
   if (c.s !== undefined) return `<td class="sign">${c.s}</td>`;
-  if (c.x) return `<td class="none top"></td>`;
   if (c.g !== undefined) return `<td class="${c.t ? "top" : ""}">${c.g}</td>`;
   return `<td class="${c.t ? "top" : ""}"><input maxlength="1" inputmode="numeric" autocomplete="off"></td>`;
 }
 
-// Строка из цифр, прижатых вправо; первая ячейка — знак, остальные — разряды
 function digitsRow(s, width, sign, kind){
   const cells = [{ s: sign }];
   for (let i = 0; i < width - 1 - s.length; i++) cells.push(null);
@@ -110,29 +109,91 @@ function digitsRow(s, width, sign, kind){
   return cells;
 }
 function withTop(cells){ return cells.map(c => (c && c.e !== undefined) ? { ...c, t: 1 } : c); }
+// Вторая строка целиком открыта для ввода: никаких заранее расставленных
+// цифр и подсказок о её длине. Пустые ведущие разряды допустимы.
+function openRow(number, width, sign){
+  const chars = String(number).padStart(width - 1, " ");
+  return [{ s: sign }, ...[...chars].map(ch => ({ e: ch === " " ? "" : ch }))];
+}
 
 function build(a, b){
   const u = b % 10, d = Math.floor(b / 10), P = a * b;
+  const p2 = openRow(a * d * 10, W, "+");
   const grid = [
     digitsRow(String(a), W, "", "g"),
     digitsRow(String(b), W, "×", "g"),
+    withTop(digitsRow(String(a * u), W, "", "e")),
+    p2,
     withTop(digitsRow(String(P), W, "", "e"))
   ];
   return {
-    task: "Запиши только итоговый ответ под чертой.",
+    task: `Сначала умножь на ${u}. Во второй строке поставь справа 0 и умножь на ${d}. Сложи строки. Лишние клетки слева оставь пустыми.`,
     grid,
-    hint: `${b} — это ${d} десятков. Умножь ${a} на ${d}: разряды результата запиши начиная с десятков, а в единицах поставь ноль.`,
+    hint: `Первая строка — ${a} × ${u}. Во второй запиши ${a} × ${d} слева от нуля. Лишние клетки оставь пустыми.`,
     answer: `${a} × ${b} = ${P}`
   };
 }
 
-function makeTasks(){
-  const levels = [[], [], []];
-  for (let a = 11; a <= 99; a++) for (let d = 2; d <= 9; d++){
-    const level = a*d >= 100 ? 2 : (a%10*d >= 10 ? 1 : 0);
-    levels[level].push([a, d*10]);
+// Три блока по пять заданий: от безошибочной записи разрядов к переносам
+// и пятизначным ответам. Внутри блока порядок перемешивается.
+function carriesProduct(a, digit){
+  let carried = 0, count = 0;
+  for (const ch of String(a).split("").reverse()){
+    const n = Number(ch) * digit + carried;
+    if (n >= 10) count++;
+    carried = Math.floor(n / 10);
   }
-  return levels.flatMap(pool => shuffle(pool).slice(0, 5).map(([a,b]) => build(a,b)));
+  return count;
+}
+function carriesAddition(x, y){
+  let count = 0, carried = 0;
+  for (let k = 0; k < 5; k++){
+    const n = (x % 10) + (y % 10) + carried;
+    if (n >= 10) count++;
+    carried = Math.floor(n / 10);
+    x = Math.floor(x / 10); y = Math.floor(y / 10);
+  }
+  return count;
+}
+function makeTasks(){
+  const used = new Set(), tasks = [];
+  const levels = [
+    { minA:110, maxA:299, minD:2, maxD:4, minU:2, maxU:4,
+      name:"1 / 3 · Без переносов",
+      test:(a,b,c) => !String(a).includes("0") && c===0 && a*b<10000 },
+    { minA:100, maxA:449, minD:2, maxD:6, minU:2, maxU:6,
+      name:"2 / 3 · С переносом",
+      test:(a,b,c) => c>=1 && c<=5 && a*b<10000 },
+    { minA:250, maxA:999, minD:2, maxD:9, minU:2, maxU:9,
+      name:"3 / 3 · Пятизначный ответ",
+      test:(a,b,c) => c>=2 && a*b>=10000 }
+  ];
+  for (const level of levels){
+    const pool = [];
+    for (let a=level.minA; a<=level.maxA; a++){
+      for (let d=level.minD; d<=level.maxD; d++){
+        for (let u=level.minU; u<=level.maxU; u++){
+          const b=d*10+u;
+          const c=carriesProduct(a,u)+carriesProduct(a,d)
+            +carriesAddition(a*u,a*d*10);
+          if (level.test(a,b,c)) pool.push([a,b]);
+        }
+      }
+    }
+    shuffle(pool);
+    let count = 0;
+    for (const [a,b] of pool){
+      const key=a+"x"+b;
+      if (used.has(key)) continue;
+      used.add(key);
+      const t=build(a,b);
+      if(tasks.length>=5)t.task="Умножь столбиком. Сложи обе строки. Лишние клетки слева оставь пустыми.";
+      tasks.push(t);
+      if (++count===5) break;
+    }
+    if (count!==5) throw Error("Недостаточно заданий для уровня "+level.name);
+  }
+  return tasks;
 }
 
 function startScreen(){
@@ -140,7 +201,7 @@ function startScreen(){
     <div class="start">
       <div class="who">Как тебя зовут?</div>
       <input type="text" id="nm" class="name" maxlength="40" autocomplete="off" aria-label="Как тебя зовут?">
-      <p class="stepInfo">В серии 15 примеров. Для зачёта реши все 15 с первой попытки. Если ошибёшься, получишь подсказку и сможешь попробовать ещё раз.</p>
+      <p class="stepInfo">Реши 15 примеров с первой попытки. Если ошибёшься, появится подсказка.</p>
       <div class="row"><button class="primary" id="go">Начать</button></div>
       <div class="fb" id="fb" aria-live="polite"></div>
     </div>`;
@@ -161,25 +222,14 @@ function restart(){
   const tasks = makeTasks();
   total = tasks.length;
   queue = tasks.map((t, i) => ({ ...t, orig: i, repeat: 0 }));
-  qi = 0; firstTry = 0; consecutiveFails = 0; wrongChecks = 0; streak = 0;
+  qi = 0; firstTry = 0; wrongChecks = 0; streak = 0;
   solved = false; missed = []; resolved = new Set();
   render();
 }
 function render(){ if (qi < queue.length) renderTask(); else renderSummary(); }
 function next(){
   qi++; wrongChecks = 0; solved = false;
-  if (consecutiveFails >= 2 && qi < queue.length) renderBreak(); else render();
-}
-
-function renderBreak(){
-  app.innerHTML = `
-    <div class="summary">${who()}
-      <div class="closing">Небольшой перерыв</div>
-      <div>Два примера подряд дались трудно. Это нормально. Можно отдохнуть и продолжить с этого места.</div>
-      <div class="actions"><button class="primary" id="resume">Продолжить после перерыва</button><button id="again">Начать заново</button></div>
-    </div>`;
-  document.getElementById("resume").onclick = () => { consecutiveFails = 0; render(); };
-  document.getElementById("again").addEventListener("click", restart);
+  render();
 }
 
 function renderSummary(){
@@ -208,7 +258,7 @@ function renderTask(){
   app.innerHTML = `
     <div class="meta"><span>${label}</span><span>Верно сразу: ${firstTry}${streakTxt}</span></div>
     <div class="dots">${dots}</div>
-    <div class="task">${p.task}</div>
+    ${qi===10?'<details><summary>Как умножить 858 на 52?</summary>Сначала 858 × 2 = 1 716. Во второй строке ставим 0 справа. Слева от него пишем 4 290, потому что 858 × 5 = 4 290.<details><summary>Сверить</summary>1716 + 42 900 = 44 616</details></details>':""}<div class="task">${p.task}</div>
     <table class="sheet">${p.grid.map(r => `<tr>${r.map(cellHtml).join("")}</tr>`).join("")}</table>
     <div class="row"><button class="primary" id="check">Проверить</button></div>
     <div class="fb" id="fb" aria-live="polite"></div>`;
@@ -223,6 +273,8 @@ function renderTask(){
 
   const onCheck = () => {
     if (solved){ next(); return; }
+    // Слева во второй строке есть необязательные пустые разряды:
+    // они не должны блокировать проверку правильного ответа.
     const pending = inputs.filter((e,k)=>!e.disabled&&e.value===""&&exps[k]!=="");
     if (pending.length){
       const target=pending.filter(e=>e.closest("tr")===pending[0].closest("tr")).pop();
@@ -233,25 +285,28 @@ function renderTask(){
     const wrong = [];
     inputs.forEach((inp, k) => {
       const td = inp.parentElement;
-      if (inp.value === exps[k]){ inp.disabled = true; td.classList.remove("bad"); td.classList.add("ok"); }
+      if (inp.value === exps[k]){
+        inp.disabled = true; td.classList.remove("bad");
+        // Не красим пустые неиспользуемые разряды как решённые цифры.
+        if (exps[k] !== "") td.classList.add("ok");
+      }
       else { wrong.push(k); td.classList.remove("ok"); td.classList.add("bad"); }
     });
     if (wrong.length === 0){
       solved = true;
       if (p.repeat === 0 && wrongChecks === 0) firstTry++;
-      consecutiveFails = wrongChecks > 0 ? consecutiveFails + 1 : 0;
       streak++; resolved.add(p.orig);
       fb.className = "fb ok"; fb.textContent = "Верно!";
       btn.textContent = "Дальше"; btn.focus(); return;
     }
     wrongChecks++; streak = 0;
     if (wrongChecks < 2){
-      inputs[wrong[wrong.length - 1]].focus();
+      inputs[wrong[0]].focus();
       fb.className = "fb bad";
-      fb.textContent = Steps.multiply(p.answer,inputs[wrong[wrong.length - 1]],4);
+      fb.textContent = Steps.multiply(p.answer,inputs[wrong[0]],4);
       return;
     }
-    solved = true; consecutiveFails++; resolved.add(p.orig);
+    solved = true; resolved.add(p.orig);
     wrong.forEach(k => {
       const inp = inputs[k];
       inp.value = exps[k]; inp.disabled = true;

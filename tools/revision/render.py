@@ -3,11 +3,12 @@ import subprocess,sys,os,wave,io,json,re
 from pathlib import Path
 from PIL import Image,ImageDraw
 from speech import read,path_for
+import columns
 from division import fonts,wrap_pixels,rounded,scene,draw_frame,mix_color,clamp,ease
 ink='#203452';blue='#427DE0';teal='#158F89';orange='#DE834C';muted='#596F89'
 cols=[orange,blue,teal,'#8272C2','#497786']
 fps=24
-titles=['','Таблица умножения','Умножение в столбик','Перенос десятков','Умножаем на десятки','Умножение на двузначное число']
+titles=['','Таблица умножения','Умножение в столбик','Перенос десятков']
 def label(d,xy,s,size,col=ink,w=550,b=True,anchor='mm'):
  f=fonts(size,b)
  while f.getlength(s)>w:f=fonts(f.size-1,b)
@@ -45,12 +46,12 @@ def mult(n,r,old,idx,total,t):
     if j>=split and l==10 and p>.5:
      for e in [1,-1]:d.line((x+10,y+gap/2+(gap/2-10)*e,x+gap-10,y+gap/2-(gap/2-10)*e),'white',5)
  else:
-  top,bot=a[0].split('x');duo=n==5
-  sz=49 if duo else 67;gap=83 if duo else 92
+  top,bot=a[0].split('x')
+  sz=67;gap=92
   rows=a[1].split(',') if len(a)>1 else []
   oldrows=prev[1].split(',') if prev[0]==a[0] and len(prev)>1 else []
   carry=a[2] if len(a)>2 else ''
-  w=5 if duo else (4 if n==4 else len(top))
+  w=len(top)
   x0=396+(w-1)*gap/2
   x=lambda i:x0-gap*i
   for k in range(w):
@@ -62,18 +63,13 @@ def mult(n,r,old,idx,total,t):
     if row>=0 and not (row<len(oldrows) and oldrows[row][::-1][k:k+1]==ch):
      p=ease((t-.05-.12*k-.17*row)/.36)
     if p>0:label(d,(x(k),y+(1-p)*9),ch,sz,mix_color('#FFFFFF',cols[k] if row>=0 or text==top else ink,p))
-  digits(top,320 if duo else 338);digits(bot,382 if duo else 431)
-  label(d,(x(w-1)-74,382 if duo else 431),'×',44,muted)
-  y1=417 if duo else 493;d.line((x(w-1)-99,y1,x0+44,y1),muted,3)
-  if duo:
-   label(d,(x(w-1)-44,526),'+',37,muted)
-   d.line((x(w-1)-99,562,x0+44,562),muted,3)
-   label(d,(124,482),'× '+bot[1],19,orange,65)
-   label(d,(124,537),'× '+bot[0]+'0',19,blue,65)
-  for j,part in enumerate(rows):digits(part,[482,537,604][j] if duo else 558,j)
+  digits(top,338);digits(bot,431)
+  label(d,(x(w-1)-74,431),'×',44,muted)
+  y1=493;d.line((x(w-1)-99,y1,x0+44,y1),muted,3)
+  for j,part in enumerate(rows):digits(part,558,j)
   if carry:
-   k=2 if carry.startswith('+') or n==4 else 1
-   yc=440 if carry.startswith('+') else (268 if duo else 275)
+   k=2 if carry.startswith('+') else 1
+   yc=440 if carry.startswith('+') else 275
    xc=x(k)
    d.ellipse((xc-18,yc-18,xc+18,yc+18),fill='#FFE5AE' if focus.startswith('c') else '#FFF1CC',outline='#E7A949',width=2)
    label(d,(xc,yc),carry[-1],22,'#954F16')
@@ -100,6 +96,7 @@ def division(r):
  sc['accent']=accent
  return sc
 def frame(n,r,old,i,count,t):
+ if n in (4,5):return columns.frame(n,r,i,count,t)
  if n<6:return mult(n,r,old,i,count,t)
  sc=division(r);prev=division(old) if old else None
  if n==9 and i==17:sc['answer']=False
@@ -150,8 +147,13 @@ def run(n,voice,out):
  proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
  for i,r in enumerate(rows):
   num=round(info[i][2]*fps);b=None
+  # Estimate the last moving frame from the cues, including carry marks.
+  if n in (4,5):
+   times=[float(c.split('@')[1]) for c in r[3].split() if '@' in c]
+   until=max(times,default=0)+.4
+  else:until=1.45 if n<6 else 3.25
   for j in range(num):
-   if j<=int((1.45 if n<6 else 3.25)*fps) and j%2==0:
+   if j<=int(until*fps) and j%2==0:
     im=frame(n,r,rows[i-1] if i else None,i,len(rows),j/fps)
     buf=io.BytesIO();im.save(buf,format='JPEG',quality=96,subsampling=0);b=buf.getvalue()
    proc.stdin.write(b)

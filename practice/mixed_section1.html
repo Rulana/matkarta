@@ -155,17 +155,17 @@
 </div>
 
 <style>.stepNext,.stepHelp{display:inline-block;margin:9px auto;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:#266861;text-decoration:none;font-size:16px;cursor:pointer}.stepHere{outline:3px solid #e5a035!important;outline-offset:-3px}.stepInfo,details{max-width:440px;margin:12px auto;font:16px/1.45 system-ui;color:#39465c}summary{cursor:pointer;color:#166761}.stepHelp{display:block;color:#165351;background:#e2f1e9}#doneText{white-space:normal}</style>
-<script src="steps.js?v=mk-1212"></script>
+<script src="steps.js?v=mul-1213"></script>
 <script>
   // Смешанный тренажёр: 15 примеров, типы перемешаны.
-  // Все восемь типов из уроков 1–8 участвуют в каждом заходе (сначала по одному,
+  // Все девять типов из уроков 1–9 участвуют в каждом заходе (сначала по одному,
   // остальные случайно). Пройдено только если все 15 решены с первой попытки.
   // Ошибка: подсказка и выделенные клетки. Вторая ошибка: правильная запись, пример вернётся позже.
   // Два примера подряд с ошибкой: перерыв и новые примеры.
   const TOTAL = 15;
   const MAX_REPEATS = 2;
   const GRID_ROWS = 8;
-  const TYPE_LIST = ["table", "mul1", "carry", "zero", "col3", "div1", "divSteps", "rem1", "div2"];
+  const TYPE_LIST = ["table", "mul1", "carry", "col3", "zero", "div1", "divSteps", "rem1", "div2"];
 
   let items = [];
   let index = 0;
@@ -244,9 +244,7 @@
         pad(digitsRow(pD, W, "+", "e"), W),
         withTop(pad(digitsRow(String(P), W, "", "e"), W))
       ],
-      hint: b % 10 === 0
-        ? "множитель с нулём: первая строка из нулей, вторую пиши со сдвигом влево и с нулём в конце."
-        : "сначала умножь на единицы, потом на десятки со сдвигом влево, потом сложи.",
+      hint: "Умножь на "+u+". Во второй строке поставь справа 0 и умножь на "+d+". Сложи строки.",
       answer: `${a} × ${b} = ${P}`
     };
   }
@@ -334,7 +332,7 @@
       return colMul1(a, m, "перенос держи на бумаге; в клетки пиши десятки и единицы.");
     }
     if (type === "zero") {
-      return colMul1(rnd(11, 99), rnd(2, 9) * 10, "Умножь на число десятков, затем умножь результат на 10.");
+      return colMul1(rnd(11, 99), rnd(2, 9) * 10, "Поставь справа 0. Умножь на первую цифру нижнего числа и пиши слева от нуля.");
     }
     if (type === "col3") {
       return colMul2(rnd(100, 999), rnd(2, 9) * 10 + rnd(2, 9));
