@@ -67,6 +67,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <h1>Умножение в столбик</h1>
   <div class="card" id="app"></div>
 </div>
+<style>.stepNext,.stepHelp{display:inline-block;margin:9px auto;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:#266861;text-decoration:none;font-size:16px;cursor:pointer}.stepHere{outline:3px solid #e5a035!important;outline-offset:-3px}.stepInfo,details{max-width:440px;margin:12px auto;font:16px/1.45 system-ui;color:#39465c}summary{cursor:pointer;color:#166761}.stepHelp{display:block;color:#165351;background:#e2f1e9}#doneText{white-space:normal}</style>
+<script src="practice/steps.js?v=mk-1212"></script>
 <script>
 // Многозначное число умножаем на двузначное без нуля в множителе.
 // Строка 1 — умножение на единицы, строка 2 — на десятки со сдвигом и нулём в конце, затем сумма.
@@ -197,8 +199,9 @@ function makeTasks(){
 function startScreen(){
   app.innerHTML = `
     <div class="start">
-      <div class="who">Введите имя ребёнка</div>
-      <input type="text" id="nm" class="name" maxlength="40" autocomplete="off">
+      <div class="who">Как тебя зовут?</div>
+      <input type="text" id="nm" class="name" maxlength="40" autocomplete="off" aria-label="Как тебя зовут?">
+      <p class="stepInfo">В серии 15 примеров. Для зачёта реши все 15 с первой попытки. Если ошибёшься, получишь подсказку и сможешь попробовать ещё раз.</p>
       <div class="row"><button class="primary" id="go">Начать</button></div>
       <div class="fb" id="fb" aria-live="polite"></div>
     </div>`;
@@ -239,7 +242,7 @@ function renderSummary(){
       ${pass ? `<div class="check" aria-label="Пройдено">✓</div>` : ""}
       <div class="closing">${pass ? `Пройдено: ${total} из ${total} без ошибок` : "Пока не пройдено"}</div>
       <div class="big">${firstTry} из ${total}</div>
-      <div>${pass ? "все примеры решены сразу" : "нужно решить все примеры без ошибок. Начнём заново с новыми примерами."}</div>
+      <div>${pass ? Steps.next(5) : "нужно решить все примеры без ошибок. Начнём заново с новыми примерами."}</div>
       ${missedBlock}
       <div class="actions"><button class="primary" id="again">${pass ? "Новая проверка" : "Начать заново"}</button></div>
     </div>`;
@@ -255,7 +258,7 @@ function renderTask(){
   app.innerHTML = `
     <div class="meta"><span>${label}</span><span>Верно сразу: ${firstTry}${streakTxt}</span></div>
     <div class="dots">${dots}</div>
-    <div class="task">${p.task}</div>
+    ${qi===10?'<details><summary>Как умножить 858 на 52?</summary>858 × 5 = 4290. Это 4290 десятков. Как записать их в единицах?<details><summary>Сверить</summary>1716 + 42 900 = 44 616</details></details>':""}<div class="task">${p.task}</div>
     <table class="sheet">${p.grid.map(r => `<tr>${r.map(cellHtml).join("")}</tr>`).join("")}</table>
     <div class="row"><button class="primary" id="check">Проверить</button></div>
     <div class="fb" id="fb" aria-live="polite"></div>`;
@@ -272,10 +275,12 @@ function renderTask(){
     if (solved){ next(); return; }
     // Слева во второй строке есть необязательные пустые разряды:
     // они не должны блокировать проверку правильного ответа.
-    const empty = inputs.findIndex((i, k) => !i.disabled && i.value === "" && exps[k] !== "");
-    if (empty !== -1){
-      fb.className = "fb bad"; fb.textContent = "В выделенную клетку нужно записать цифру. Ненужные разряды слева оставь пустыми.";
-      inputs[empty].focus(); return;
+    const pending = inputs.filter((e,k)=>!e.disabled&&e.value===""&&exps[k]!=="");
+    if (pending.length){
+      const target=pending.filter(e=>e.closest("tr")===pending[0].closest("tr")).pop();
+      const ok=inputs.some(e=>e.value)&&inputs.every((e,k)=>!e.value||e.value===exps[k]);
+      fb.className="fb"; fb.textContent=(ok?"Начало верное. ":"")+"Заполни выделенную клетку.";
+      Steps.cue(target);return;
     }
     const wrong = [];
     inputs.forEach((inp, k) => {
@@ -298,7 +303,7 @@ function renderTask(){
     if (wrongChecks < 2){
       inputs[wrong[0]].focus();
       fb.className = "fb bad";
-      fb.textContent = "Есть ошибка, она выделена. Исправь выделенные клетки. Подсказка: " + p.hint;
+      fb.textContent = Steps.multiply(p.answer,inputs[wrong[0]],5);
       return;
     }
     solved = true; resolved.add(p.orig);

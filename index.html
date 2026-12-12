@@ -131,7 +131,7 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
   <p class="lesson-description" id="lessonDescription"></p>
   <h2 class="resource-heading">Как освоить навык?</h2>
   <div class="resource-grid" id="resourceGrid"></div>
-  <p class="lesson-footnote">Можно начать с видео, карточек или посмотреть оба объяснения. Тренажёр поможет проверить, освоен ли навык.</p>
+  <p class="lesson-footnote">Помнишь способ? Попробуй 15 примеров. Если пока трудно, начни с карточек.</p>
 </section>
 
 <section id="activityView" class="view" hidden>
@@ -153,36 +153,36 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 <script>
 (()=>{
 'use strict';
-const base='../math/';
+const base='./practice/';
 const byId=id=>document.getElementById(id);
 const lessons=[
 {id:1,title:'Таблица умножения',section:'Умножение',summary:'Учимся умножать числа от 2 до 9 и находить ответ, если забыли его.',extras:['relax','game']},
 {id:2,title:'Умножение столбиком без переноса',section:'Умножение',summary:'Умножаем по разрядам без переноса десятка.'},
 {id:3,title:'Умножение столбиком с переносом',section:'Умножение',summary:'Разбираемся, как переносить десятки.'},
 {id:4,title:'Умножение на десятки',section:'Умножение',summary:'Умножаем на 20, 30, …, 90 и записываем сразу итоговый ответ.'},
-{id:5,title:'Умножение столбиком на двузначное число',section:'Умножение',summary:'Осваиваем общий случай умножения столбиком.'},
+{id:5,title:'Умножение столбиком на двузначное число',section:'Умножение',summary:'Разберём, почему в примере 123 × 24 появляются две строки и как их сложить.'},
 {id:6,title:'Первый шаг деления уголком',section:'Деление',summary:'Выбираем частное, записываем произведение и вычитаем. Пока без сноса следующей цифры.',extras:['delivery']},
 {id:7,title:'Деление уголком в несколько шагов без остатка',section:'Деление',summary:'Учимся сносить следующую цифру и записывать ноль в частном.'},
 {id:8,title:'Деление уголком с остатком',section:'Деление',summary:'Находим и правильно записываем остаток после освоения нескольких шагов.'},
 {id:9,title:'Деление уголком на двузначное число',section:'Деление',summary:'Подбираем цифры частного и проверяем вычитанием.'}
 ];
-const review={id:'review',title:'Микс уроков',section:'Повторение',summary:'15 заданий вперемешку по всему разделу.'};
+const review={id:'review',title:'Микс уроков',section:'Повторение',summary:'Здесь 15 примеров из разных уроков. Если хочешь повторить один способ, вернись к списку уроков.'};
 const all=new Map(lessons.map(l=>[String(l.id),l]));all.set('review',review);
 const names={
 video:{tag:'ОБЪЯСНЕНИЕ',title:'Видеоурок',symbol:'▷',desc:'Видео добавим сюда, когда оно будет готово.',ready:false},
-trainer:{tag:'ПРАКТИКА',title:'Тренажёр',symbol:'✎',desc:'Закрепить навык на заданиях.',ready:true},
+trainer:{tag:'ПРАКТИКА',title:'Тренажёр',symbol:'✎',desc:'15 примеров с подсказками и проверкой.',ready:true},
 guide:{tag:'ЧИТАЙ И РАЗБИРАЙСЯ',title:'Карточки с объяснениями',symbol:'▤',desc:'Математические схемы и короткие пояснения шаг за шагом. Можно листать в своём темпе.',ready:true},
-relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Заполняй кратные и оживляй цифры цветом.',url:'./ozhivlenie_tsifr.html',ready:true},
-game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html',ready:true},
-delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html',ready:true},
-mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Смешанный тренажёр',symbol:'✳',desc:'Смешанные задания по ранее изученным вычислениям.',url:base+'mixed_section1.html',ready:true}
+relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Продолжи ряд чисел в кружках, и цифра оживёт.',url:'./ozhivlenie_tsifr.html?v=mk-1212',ready:true},
+game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html?v=mk-1212',ready:true},
+delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html?v=mk-1212',ready:true},
+mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Начать микс',symbol:'✳',desc:'15 примеров из разных уроков.',url:base+'mixed_section1.html',ready:true}
 };
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
- const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4?v=practice-link'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4?v=units-explained'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение с голосом Светланы.',ready:true,url:'./lesson-3-video.mp4'}:lesson.id===4?{...names.video,desc:'Умножение на десятки. Цифры появляются в нужных разрядах, голос Светланы.',ready:true,url:'./lesson-4-video.mp4'}:lesson.id===5?{...names.video,desc:'Умножение на двузначное число: два промежуточных произведения, переносы, сложение. Голос Светланы.',ready:true,url:'./lesson-5-video.mp4'}:lesson.id===6?{...names.video,desc:'Первый шаг деления уголком: как выбрать частное, умножить и вычесть. Голос Светланы.',ready:true,url:'./lesson-6-video.mp4?v=first-digit-24'}
- :lesson.id===7?{...names.video,desc:'Два шага деления: сносим следующую цифру и записываем ноль в частном. Голос Светланы.',ready:true,url:'./lesson-7-video.mp4?v=word-sync-20261205'}
- :lesson.id===8?{...names.video,desc:'Деление с остатком: подбор частного, вычитание, проверка остатка. Голос Светланы.',ready:true,url:'./lesson-8-video.mp4?v=word-sync-20261205'}
- :lesson.id===9?{...names.video,desc:'Деление на двузначное число: подбор частного и проверка остатка. Голос Светланы.',ready:true,url:'./lesson-9-video.mp4?v=word-sync-20261205'}
+ const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения».',ready:true,url:'./lesson-1-video.mp4?v=mk-1212'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4?v=mk-1212'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение.',ready:true,url:'./lesson-3-video.mp4?v=mk-1212'}:lesson.id===4?{...names.video,desc:'Умножение на десятки. Цифры появляются в нужных разрядах.',ready:true,url:'./lesson-4-video.mp4?v=mk-1212'}:lesson.id===5?{...names.video,desc:'Умножение на двузначное число: два промежуточных произведения, переносы, сложение.',ready:true,url:'./lesson-5-video.mp4?v=mk-1212'}:lesson.id===6?{...names.video,desc:'Первый шаг деления уголком: как выбрать частное, умножить и вычесть.',ready:true,url:'./lesson-6-video.mp4?v=mk-1212'}
+ :lesson.id===7?{...names.video,desc:'Два шага деления: сносим следующую цифру и записываем ноль в частном.',ready:true,url:'./lesson-7-video.mp4?v=mk-1212'}
+ :lesson.id===8?{...names.video,desc:'Деление с остатком: подбор частного, вычитание, проверка остатка.',ready:true,url:'./lesson-8-video.mp4?v=mk-1212'}
+ :lesson.id===9?{...names.video,desc:'Деление на двузначное число: подбор частного и проверка остатка.',ready:true,url:'./lesson-9-video.mp4?v=mk-1212'}
  :names.video;
  const trainerUrl=lesson.id===5?'./lesson-5-trainer.html'
   :lesson.id===6?'./lesson-6-trainer.html'
@@ -209,7 +209,9 @@ function makeLessonCard(lesson){
  button.innerHTML='<span class="lesson-number">'+n+'</span><span class="lesson-info"><strong></strong><small></small></span><span class="chevron" aria-hidden="true">→</span>';
  button.querySelector('strong').textContent=lesson.title;
  const desc=lesson.id===1?'Видео · Карточки · Тренажёр · Разминка · Игра':lesson.id===6?'Видео · Карточки · Тренажёр · Игра':'Видео · Карточки · Тренажёр';
- button.querySelector('small').textContent=desc;
+ const examples=['','6 × 7. Как найти ответ, если он забылся?','23 × 3. В каждом столбце получается одна цифра.','16 × 4. Что делать с двумя десятками из 24?','23 × 20. Сколько получится десятков?','123 × 24. Почему появляются две строки?','24 : 6. Куда записать ответ?','56 : 4. Как снести следующую цифру?','29 : 4. Сколько останется?','235 : 24. Как подобрать цифру?'];
+ const info=button.querySelector('small');info.textContent=examples[lesson.id];
+ const formats=document.createElement('small');formats.textContent=desc;info.after(formats);
  button.addEventListener('click',()=>{location.hash='lesson/'+lesson.id;});
  return button;
 }
@@ -244,6 +246,7 @@ function showLesson(lesson){
  byId('lessonBreadcrumb').textContent=lesson.id==='review'?'ИТОГОВОЕ ПОВТОРЕНИЕ':'УРОК '+lesson.id+' · '+lesson.section.toUpperCase();
  byId('lessonTitle').textContent=lesson.title;
  byId('lessonDescription').textContent=lesson.summary;
+ document.querySelector('.lesson-footnote').hidden=lesson.id==='review';
  const grid=byId('resourceGrid');grid.replaceChildren();
  activities(lesson).forEach(item=>grid.append(makeResource(item,lesson)));
  showPage('lessonView');
@@ -263,7 +266,7 @@ function showActivity(lesson,key){
  byId('activityFrame').hidden=videoMode;
  byId('lessonVideo').hidden=!videoMode;
  if(videoMode){byId('lessonVideo').setAttribute('aria-label','Видеоурок «'+lesson.title+'»');byId('lessonVideo').src=item.url;byId('lessonVideo').load();}
- else{byId('activityFrame').src=item.url;lastFrameUrl=item.url;}
+ else{const path=item.url+(item.url.includes('?')?'&':'?')+'rev=1212';byId('activityFrame').src=path;lastFrameUrl=path;}
  showPage('activityView');
 }
 function route(){

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Смешанный тренажёр: раздел 1</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #7a7a7a;
+    --accent: #4a7fb5;
+    --ok: #5a9e6f;
+    --soft-err: #e8a25c;
+    --soft-err-bg: #fdf1e4;
+    --cell: 30px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .counter {
+    font-size: 15px; color: var(--muted);
+    margin-bottom: 16px; text-align: right;
+  }
+  .timer {
+    text-align: center; font-size: 14px;
+    color: var(--muted); min-height: 18px;
+  }
+  .settings {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    font-size: 14px; color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .settings label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  .grid-wrap { display: flex; justify-content: center; margin: 12px 0 16px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--cell));
+    grid-auto-rows: var(--cell);
+    border: 1px solid #c9d8e8;
+    background-color: #fbfdff;
+    background-image:
+      linear-gradient(to right, #d6e4f2 1px, transparent 1px),
+      linear-gradient(to bottom, #d6e4f2 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+  }
+  .grid input {
+    width: var(--cell); height: var(--cell);
+    border: none; background: transparent;
+    text-align: center; font-size: 18px; padding: 0;
+    color: var(--text);
+    caret-color: var(--accent);
+  }
+  .grid input:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: #fff; }
+  .grid input.err { background: var(--soft-err-bg); outline: 2px solid var(--soft-err); outline-offset: -2px; }
+  .grid input.reveal { color: var(--accent); font-weight: 600; }
+  .grid .fixed {
+    width: var(--cell); height: var(--cell);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 600;
+  }
+  .grid .fixed.sign { color: var(--muted); font-weight: 400; }
+  .grid .blank { width: var(--cell); height: var(--cell); }
+  /* Вертикальная черта между делимым и делителем */
+  .grid .bar { border-right: 2px solid var(--text); }
+  /* Горизонтальная черта под делителем */
+  .grid .hline { border-bottom: 2px solid var(--text); }
+  /* Линия под множителем и над результатом */
+  .grid .top { border-top: 2px solid var(--text); }
+
+  .actions { display: flex; justify-content: center; margin-bottom: 12px; }
+  button {
+    font-size: 17px; padding: 10px 18px;
+    border: none; border-radius: 10px;
+    background: var(--accent); color: #fff;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .feedback { min-height: 26px; text-align: center; font-size: 16px; margin-top: 8px; }
+  .feedback.ok { color: var(--ok); }
+  .feedback.soft { color: var(--soft-err); }
+  .hint { min-height: 22px; text-align: center; font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .start { text-align: center; }
+  .start input.name {
+    width: 100%; font-size: 20px; padding: 10px; text-align: center;
+    border: 2px solid #d5d5d5; border-radius: 10px; margin: 8px 0 16px;
+  }
+  .start input.name:focus { outline: none; border-color: var(--accent); }
+  .who { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+  .done { text-align: center; padding: 30px 10px; }
+  .done .check { font-size: 56px; color: var(--ok); }
+  .done p { font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Смешанный тренажёр: раздел 1</h1>
+
+  <div class="start" id="start">
+    <div class="sub">Как тебя зовут?</div>
+    <input type="text" id="nameInput" class="name" maxlength="40" autocomplete="off" aria-label="Как тебя зовут?">
+      <p class="stepInfo">В серии 15 примеров. Для зачёта реши все 15 с первой попытки. Если ошибёшься, получишь подсказку и сможешь попробовать ещё раз.</p>
+    <div><button id="startBtn">Начать</button></div>
+    <div class="feedback" id="startFb"></div>
+  </div>
+
+  <div id="game" style="display:none">
+    <div class="sub">Примеры из всех уроков раздела 1, вперемешку. Записывайте решение в клетках. Ответ принимается только если всё записано верно.</div>
+
+    <div class="settings">
+      <label><input type="checkbox" id="optTimer"> Режим «на время»</label>
+    </div>
+
+    <div class="counter" id="counter"></div>
+    <div class="timer" id="timer"></div>
+
+    <div class="grid-wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="actions">
+      <button id="checkBtn">Проверить</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div class="done" id="done" style="display:none">
+    <p class="who" id="doneWho"></p>
+    <div class="check" id="doneMark"></div>
+    <p id="doneTitle"></p>
+    <p id="doneText"></p>
+    <button id="resumeBtn" hidden>Продолжить после перерыва</button>
+    <button id="restartBtn">Начать заново</button>
+  </div>
+</div>
+
+<style>.stepNext,.stepHelp{display:inline-block;margin:9px auto;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:#266861;text-decoration:none;font-size:16px;cursor:pointer}.stepHere{outline:3px solid #e5a035!important;outline-offset:-3px}.stepInfo,details{max-width:440px;margin:12px auto;font:16px/1.45 system-ui;color:#39465c}summary{cursor:pointer;color:#166761}.stepHelp{display:block;color:#165351;background:#e2f1e9}#doneText{white-space:normal}</style>
+<script src="steps.js?v=mk-1212"></script>
+<script>
+  // Смешанный тренажёр: 15 примеров, типы перемешаны.
+  // Все восемь типов из уроков 1–8 участвуют в каждом заходе (сначала по одному,
+  // остальные случайно). Пройдено только если все 15 решены с первой попытки.
+  // Ошибка: подсказка и выделенные клетки. Вторая ошибка: правильная запись, пример вернётся позже.
+  // Два примера подряд с ошибкой: перерыв и новые примеры.
+  const TOTAL = 15;
+  const MAX_REPEATS = 2;
+  const GRID_ROWS = 8;
+  const TYPE_LIST = ["table", "mul1", "carry", "zero", "col3", "div1", "divSteps", "rem1", "div2"];
+
+  let items = [];
+  let index = 0;
+  let solved = 0;
+  let firstTry = 0;
+  let consecutiveFails = 0;
+  let wrongInRow = 0;
+  let itemDone = false;
+  let missed = [];
+  let playerName = "";
+  let startTime = 0;
+  let timerId = null;
+  let gridInputs = [];
+  let gridExps = [];
+
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // ---------- Клетки ----------
+  // {g} — дано; {s} — знак; {e} — клетка ребёнка с правильной цифрой (пусто, если клетка должна быть пустой);
+  // {b:1} — пустая клетка (с линиями, если заданы); null — пустая клетка без линий;
+  // флаги: t — линия сверху, r — черта справа, hl — линия снизу.
+  function pad(row, W) {
+    const o = row.slice();
+    while (o.length < W) o.push(null);
+    return o;
+  }
+
+  // Число, прижатое вправо: первая клетка — знак, дальше разряды.
+  function digitsRow(s, W, sign, kind) {
+    const cells = [{ s: sign }];
+    for (let i = 0; i < W - 1 - s.length; i++) cells.push(null);
+    for (const ch of s) cells.push(kind === "e" ? { e: ch } : { g: ch });
+    return cells;
+  }
+
+  function withTop(cells) {
+    return cells.map(c => (c && c.e !== undefined) ? { ...c, t: 1 } : c);
+  }
+
+  // ---------- Умножение ----------
+  // Одна цифра множителя: a × m (уроки 2 и 3).
+  function colMul1(a, m, typeHint) {
+    const P = a * m;
+    const W = Math.max(String(a).length, String(P).length) + 1;
+    return {
+      cols: W,
+      rows: [
+        pad(digitsRow(String(a), W, "", "g"), W),
+        pad(digitsRow(String(m), W, "×", "g"), W),
+        withTop(pad(digitsRow(String(P), W, "", "e"), W))
+      ],
+      hint: typeHint,
+      answer: `${a} × ${m} = ${P}`
+    };
+  }
+
+  // Двузначный или трёхзначный множитель с нулём или без (уроки 4 и 5).
+  function colMul2(a, b) {
+    const u = b % 10, d = Math.floor(b / 10), P = a * b;
+    const pU = String(a * u), pD = String(a * d) + "0";
+    const W = 1 + Math.max(String(P).length, pD.length, pU.length);
+    return {
+      cols: W,
+      rows: [
+        pad(digitsRow(String(a), W, "", "g"), W),
+        pad(digitsRow(String(b), W, "×", "g"), W),
+        withTop(pad(digitsRow(pU, W, "", "e"), W)),
+        pad(digitsRow(pD, W, "+", "e"), W),
+        withTop(pad(digitsRow(String(P), W, "", "e"), W))
+      ],
+      hint: b % 10 === 0
+        ? "множитель с нулём: первая строка из нулей, вторую пиши со сдвигом влево и с нулём в конце."
+        : "сначала умножь на единицы, потом на десятки со сдвигом влево, потом сложи.",
+      answer: `${a} × ${b} = ${P}`
+    };
+  }
+
+  // ---------- Деление ----------
+  // Те же правила записи, что в уроках 6–8: каждая клетка в столбике сверяется.
+  function solveDiv(a, dv) {
+    const d = String(a).split("").map(Number);
+    const n = d.length;
+    const exp = {};
+    const set = (r, c, ch) => { exp[`${r},${c}`] = String(ch); };
+    const writeRight = (r, endCol, str) => {
+      for (let i = 0; i < str.length; i++) set(r, endCol - (str.length - 1 - i), str[i]);
+    };
+    let rem = 0, started = false, step = 0, quotient = "";
+    for (let k = 0; k < n; k++) {
+      const cur = rem * 10 + d[k];
+      if (!started && cur < dv && k < n - 1) { rem = cur; continue; }
+      started = true;
+      const qd = Math.floor(cur / dv);
+      const prod = qd * dv;
+      const rowA = 1 + 2 * step, rowB = 2 + 2 * step;
+      quotient += String(qd);
+      writeRight(rowA, k, String(prod));
+      rem = cur - prod;
+      if (rem > 0 || k + 1 === n) writeRight(rowB, k, String(rem));
+      if (k + 1 < n) set(rowB, k + 1, d[k + 1]);
+      step++;
+    }
+    quotient.split("").forEach((ch, i) => set(1, n + i, ch));
+    return { exp, Q: Number(quotient), R: rem, qlen: quotient.length, n };
+  }
+
+  function divItem(a, dv) {
+    const { exp, Q, R, qlen, n } = solveDiv(a, dv);
+    const ds = String(dv).split("");
+    const m = ds.length;
+    const RW = Math.max(m, qlen);
+    const cols = n + RW;
+    const rows = [];
+    const r0 = [];
+    String(a).split("").forEach(ch => r0.push({ g: ch }));
+    ds.forEach(ch => r0.push({ g: ch, hl: 1 }));
+    while (r0.length < cols) r0.push({ b: 1, hl: 1 });
+    rows.push(r0);
+    for (let r = 1; r < GRID_ROWS; r++) {
+      const row = [];
+      for (let c = 0; c < cols; c++) row.push({ e: exp[`${r},${c}`] || "" });
+      rows.push(row);
+    }
+    rows.forEach(row => { row[n - 1] = { ...row[n - 1], r: 1 }; });
+    return {
+      cols,dividend:a,divisor:dv,quotient:Q,remainder:R,exp,
+      rows,
+      hint: "Выбери наибольшую цифру частного, при которой произведение не больше текущего числа. Вычти произведение. Остаток должен быть меньше делителя.",
+      answer: `${a} : ${dv} = ${Q}` + (R ? `, остаток ${R}` : "")
+    };
+  }
+
+  // ---------- Пример каждого типа ----------
+  function makeItem(type) {
+    if (type === "table") {
+      const a = rnd(2, 9), b = rnd(2, 9), P = a * b;
+      const ps = String(P).split("");
+      const cells = [{ g: String(a) }, { s: "×" }, { g: String(b) }, { s: "=" }];
+      cells.push({e:String(P)});
+      return {
+        cols: cells.length,
+        rows: [cells],
+        hint: `вспомни таблицу умножения: сколько будет ${a} раз по ${b}?`,
+        answer: `${a} × ${b} = ${P}`
+      };
+    }
+    if (type === "mul1") {
+      // без переноса: каждая цифра, умноженная на m, меньше 10
+      const m = rnd(2, 5), lim = Math.floor(9 / m);
+      const a = rnd(1, lim) * 10 + rnd(0, lim);
+      return colMul1(a, m, "переносов нет: каждую цифру умножай отдельно и пиши под чертой.");
+    }
+    if (type === "carry") {
+      let a, m;
+      do {
+        a = rnd(11, 99); m = rnd(2, 9);
+      } while (a * m > 99 || (a % 10) * m < 10);
+      return colMul1(a, m, "перенос держи на бумаге; в клетки пиши десятки и единицы.");
+    }
+    if (type === "zero") {
+      return colMul1(rnd(11, 99), rnd(2, 9) * 10, "Умножь на число десятков, затем умножь результат на 10.");
+    }
+    if (type === "col3") {
+      return colMul2(rnd(100, 999), rnd(2, 9) * 10 + rnd(2, 9));
+    }
+    if (type === "div1") {
+      // делимое двузначное, делитель и частное однозначные, без остатка
+      let d, q;
+      do {
+        d = rnd(2, 9);
+        q = rnd(2, 9);
+      } while (d * q < 10);
+      return divItem(d * q, d);
+    }
+    if (type === "divSteps") {
+      const d = rnd(2, 8), q = rnd(10, Math.floor(99 / d));
+      return divItem(q * d, d);
+    }
+    if (type === "rem1") {
+      let a, dv;
+      do {
+        dv = rnd(2, 9);
+        a = rnd(10, 99);
+      } while (a % dv === 0 || Math.floor(a / dv) > 9);
+      return divItem(a, dv);
+    }
+    // div2: двузначный делитель, трёхзначное делимое с остатком или без него
+    let a, dv;
+    do {
+      dv = rnd(11, 99);
+      a = dv * rnd(10, 99) + (rnd(0,1)?rnd(1,dv-1):0);
+    } while (a < 100 || a > 999);
+    return divItem(a, dv);
+  }
+
+  function buildItems() {
+    const types = TYPE_LIST.slice();
+    while (types.length < TOTAL) types.push(TYPE_LIST[rnd(0, TYPE_LIST.length - 1)]);
+    return shuffle(types).slice(0, TOTAL).map(t => ({ ...makeItem(t), type: t, repeat: 0 }));
+  }
+
+  // ---------- Отрисовка ----------
+  function makeEl(cell, r, c) {
+    let el;
+    const flags = [];
+    if (cell && cell.t) flags.push("top");
+    if (cell && cell.r) flags.push("bar");
+    if (cell && cell.hl) flags.push("hline");
+
+    if (!cell || cell.b) {
+      el = document.createElement("div");
+      el.className = "blank";
+    } else if (cell.g !== undefined || cell.s !== undefined) {
+      el = document.createElement("div");
+      el.className = "fixed" + (cell.s !== undefined ? " sign" : "");
+      el.textContent = cell.g !== undefined ? cell.g : cell.s;
+    } else {
+      el = document.createElement("input");
+      el.type = "text";
+      el.maxLength = 1;
+      el.inputMode = "numeric";
+      el.autocomplete = "off";
+      el.dataset.r = r; el.dataset.pos=r+","+c;
+      gridInputs.push(el);
+      gridExps.push(cell.e);
+    }
+    flags.forEach(f => el.classList.add(f));
+    return el;
+  }
+
+  function renderItem(item) {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    grid.style.setProperty("--cols", item.cols);
+    gridInputs = [];
+    gridExps = [];
+    item.rows.forEach((row, r) => {
+      for (let c = 0; c < item.cols; c++) grid.appendChild(makeEl(row[c] || null, r, c));
+    });
+    if(item.type==="table")gridInputs[0].maxLength=2;
+    const map=Object.fromEntries(gridInputs.map(el=>[el.dataset.pos,el]));
+    const order=item.divisor?Steps.order(map,item.exp,item):gridInputs.slice().sort((a,b)=>a.dataset.r-b.dataset.r||gridInputs.indexOf(b)-gridInputs.indexOf(a));
+    Steps.prepare(item,order,10);
+    gridInputs.forEach((inp, k) => {
+      inp.dataset.k = k;
+      inp.addEventListener("input", () => {
+        inp.value = inp.value.replace(/[^0-9]/g, "");
+        inp.classList.remove("err");
+        const prev = order[order.indexOf(inp)+1];
+        if (inp.value !== "" && prev) prev.focus();
+      });
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); check(); return; }
+        if (e.key === "Backspace" && inp.value === "") {
+          const nx = order[order.indexOf(inp)-1];
+          if (nx) { e.preventDefault(); nx.focus(); }
+        }
+      });
+    });
+    // Начинаем с правой клетки первой строки с вводом (с единиц).
+    const firstRow = gridInputs.length ? gridInputs[0].dataset.r : null;
+    const rowInputs = gridInputs.filter(i => i.dataset.r === firstRow);
+    order[0].focus();item.writeOrder=order;
+  }
+
+  function showItem() {
+    const item = items[index];
+    itemDone = false;
+    wrongInRow = 0;
+    document.getElementById("counter").textContent = item.repeat ? "Повторяем "+Steps.expr(item) : `Пример ${index+1} из ${TOTAL}. Сразу верно — ${firstTry}`;
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("feedback").className = "feedback";
+    document.getElementById("hint").textContent = "";
+    const btn = document.getElementById("checkBtn");
+    btn.textContent = "Проверить";
+    btn.disabled = false;
+    renderItem(item);
+    startTime = Date.now();
+  }
+
+  // ---------- Проверка ----------
+  function revealAll() {
+    gridInputs.forEach((inp, k) => {
+      if (inp.value !== gridExps[k]) {
+        inp.value = gridExps[k];
+        inp.classList.remove("err");
+        inp.classList.add("reveal");
+      }
+      inp.disabled = true;
+    });
+  }
+
+  function check() {
+    if (itemDone) { nextItem(); return; }
+    const fb = document.getElementById("feedback");
+    const hint = document.getElementById("hint");
+    const item = items[index];
+
+    if (!gridInputs.some(i => i.value !== "")) {
+      fb.textContent = "Запишите решение в клетках";
+      fb.className = "feedback soft";
+      return;
+    }
+
+    const wrong = [];
+    gridInputs.forEach((inp, k) => {
+      inp.classList.remove("err");
+      if (inp.value !== gridExps[k]) wrong.push(inp);
+    });
+    if (wrong.length === 0) { onCorrect(); return; }
+
+    if(Steps.inspect(item,item.writeOrder,wrong,10))return;
+    wrongInRow++;
+    if(wrongInRow<2)return;
+    revealAll();
+    onFail(item);
+  }
+
+  function onCorrect() {
+    document.getElementById("stepTools")?.remove();document.getElementById("hint").textContent="";
+    if(wrongInRow>0)items[index].afterHint=true;
+    const item = items[index];
+    itemDone = true;
+    if (item.repeat === 0) {
+      solved++;
+      if (wrongInRow === 0) firstTry++;
+    }
+    consecutiveFails = wrongInRow > 0 ? consecutiveFails + 1 : 0;
+    const fb = document.getElementById("feedback");
+    fb.textContent = "Верно";
+    fb.className = "feedback ok";
+    document.getElementById("hint").textContent = "";
+    gridInputs.forEach(i => { i.classList.remove("err"); i.disabled = true; });
+    document.getElementById("checkBtn").textContent = "Дальше";
+  }
+
+  function onFail(item) {
+    document.getElementById("stepTools")?.remove();document.getElementById("hint").textContent="";
+    item.shown=true;
+    itemDone = true;
+    if (item.repeat === 0) solved++;
+    consecutiveFails++;
+    if (!missed.includes(item.answer)) missed.push(item.answer);
+    let tail = "";
+    if (item.repeat < MAX_REPEATS) {
+      items.push({ ...item, repeat: item.repeat + 1 });
+      tail = " Этот пример вернётся позже.";
+    }
+    const fb = document.getElementById("feedback");
+    fb.textContent = `Правильный ответ: ${item.answer}.${tail}`;
+    fb.className = "feedback soft";
+    document.getElementById("checkBtn").textContent = "Дальше";
+  }
+
+  function nextItem() {
+    index++;
+    if (consecutiveFails >= 2 && index < items.length) {
+      renderBreak();
+      return;
+    }
+    if (index >= items.length) {
+      finish();
+    } else {
+      showItem();
+    }
+  }
+
+  function showDone(mark, title, text, again) {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("doneWho").textContent =
+      `Ребёнок: ${playerName} · ${new Date().toLocaleDateString("ru-RU")}`;
+    document.getElementById("doneMark").textContent = mark;
+    document.getElementById("doneTitle").textContent = title;
+    document.getElementById("doneText").textContent = text;
+    document.getElementById("restartBtn").textContent = again;
+    document.getElementById("done").style.display = "block";
+    document.getElementById("resumeBtn").hidden = true;
+    stopTimer();
+  }
+
+  function renderBreak() {
+    showDone("", "Небольшой перерыв",
+      "Два примера подряд дались трудно. Это нормально. Можно отдохнуть и продолжить с этого места.",
+      "Начать заново");
+    document.getElementById("resumeBtn").hidden = false;
+  }
+
+  function finish() {
+    const pass = firstTry === TOTAL;
+    showDone(pass?"✓":"",pass?"Пройдено":"Результат",`${firstTry} из ${TOTAL} с первой попытки.`,"Новая проверка");
+    Steps.finish(10,pass);
+  }
+
+  function startGame() {
+    const v = document.getElementById("nameInput").value.trim();
+    const fb = document.getElementById("startFb");
+    if (!v) {
+      fb.textContent = "Напиши имя";
+      fb.className = "feedback soft";
+      return;
+    }
+    playerName = v;
+    document.getElementById("start").style.display = "none";
+    restart();
+  }
+
+  function restart() {
+    items = buildItems();
+    index = 0;
+    solved = 0;
+    firstTry = 0;
+    consecutiveFails = 0;
+    missed = [];
+    document.getElementById("done").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    showItem();
+    updateTimerMode();
+  }
+
+  function updateTimerMode() {
+    stopTimer();
+    if (document.getElementById("optTimer").checked) {
+      timerId = setInterval(() => {
+        const sec = Math.floor((Date.now() - startTime) / 1000);
+        document.getElementById("timer").textContent = `Время: ${sec} с`;
+      }, 500);
+    } else {
+      document.getElementById("timer").textContent = "";
+    }
+  }
+
+  function stopTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+  }
+
+  document.getElementById("startBtn").addEventListener("click", startGame);
+  document.getElementById("nameInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") startGame();
+  });
+  document.getElementById("checkBtn").addEventListener("click", check);
+  document.getElementById("optTimer").addEventListener("change", updateTimerMode);
+  document.getElementById("resumeBtn").onclick = () => {
+    consecutiveFails = 0;
+    document.getElementById("done").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    showItem();
+    updateTimerMode();
+  };
+  document.getElementById("restartBtn").addEventListener("click", restart);
+
+  document.getElementById("nameInput").focus();
+</script>
+</body>
+</html>

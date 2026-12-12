@@ -126,8 +126,9 @@
   <h1>Деление уголком в несколько шагов</h1>
 
   <div class="start" id="start">
-    <div class="sub">Введите имя ребёнка</div>
-    <input type="text" id="nameInput" class="name" maxlength="40" autocomplete="off">
+    <div class="sub">Как тебя зовут?</div>
+    <input type="text" id="nameInput" class="name" maxlength="40" autocomplete="off" aria-label="Как тебя зовут?">
+      <p class="stepInfo">В серии 15 примеров. Для зачёта реши все 15 с первой попытки. Если ошибёшься, получишь подсказку и сможешь попробовать ещё раз.</p>
     <div><button id="startBtn">Начать</button></div>
     <div class="feedback" id="startFb"></div>
   </div>
@@ -163,6 +164,8 @@
   </div>
 </div>
 
+<style>.stepNext,.stepHelp{display:inline-block;margin:9px auto;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:#266861;text-decoration:none;font-size:16px;cursor:pointer}.stepHere{outline:3px solid #e5a035!important;outline-offset:-3px}.stepInfo,details{max-width:440px;margin:12px auto;font:16px/1.45 system-ui;color:#39465c}summary{cursor:pointer;color:#166761}.stepHelp{display:block;color:#165351;background:#e2f1e9}#doneText{white-space:normal}</style>
+<script src="practice/steps.js?v=mk-1212"></script>
 <script>
   // Два шага деления уголком без остатка: снос цифры и ноль в частном.
   // Три блока по пять примеров; 15/15 с первой проверки для прохождения.
@@ -351,10 +354,6 @@
         grid.appendChild(el);
       }
     }
-    // Сначала обе цифры частного, затем промежуточные записи слева.
-    gridCells = [cellMap["1,"+n],cellMap["1,"+(n+1)],
-      ...Array.from({length:4},(_,r)=>Array.from({length:n},(_,c)=>cellMap[(r+1)+","+c])).flat()];
-    gridCells.forEach((el,i)=>{el.dataset.idx=i;});
   }
 
   function focusCell(i) {
@@ -365,9 +364,9 @@
     const item = items[index];
     itemDone = false;
     wrongInRow = 0;
-    document.getElementById("counter").textContent = `${item.level} · Пример ${Math.min(index+1,TOTAL)} из ${TOTAL} · Верно сразу: ${firstTry}`;
+    document.getElementById("counter").textContent = item.repeat ? "Повторяем "+Steps.expr(item) : `Пример ${index+1} из ${TOTAL}. Сразу верно — ${firstTry}`;
     document.getElementById("stepGuide").textContent = index < 5
-      ? "После вычитания снеси следующую цифру. С новым числом повтори умножение и вычитание."
+      ? "После вычитания снеси следующую цифру. Раздели полученное число на делитель. Запиши следующую цифру ответа."
       : index < 10
       ? "Начни с первого числа, которое не меньше делителя; затем снеси следующую цифру."
       : "Если после сноса число меньше делителя, запиши в частном 0.";
@@ -378,6 +377,8 @@
     btn.textContent = "Проверить";
     btn.disabled = false;
     renderNotebook(item);
+    gridCells=Steps.order(cellMap,expected,item);
+    Steps.prepare(item,gridCells,7);
     focusCell(0);
     startTime = Date.now();
   }
@@ -439,20 +440,16 @@
     const wrong = checkNotebook();
     if (wrong.length === 0) { onCorrect(); return; }
 
+    if(Steps.inspect(item,gridCells,wrong,7))return;
     wrongInRow++;
-    wrong.forEach(el => el.classList.add("err"));
-    if (wrongInRow < 2) {
-      fb.textContent = "Есть ошибка в записи. Проверьте подсвеченные клетки";
-      fb.className = "feedback soft";
-      hint.textContent = "Подсказка: " + hintText(item, wrong);
-      wrong[0].focus();
-      return;
-    }
+    if(wrongInRow<2)return;
     revealAnswer();
     onFail(item);
   }
 
   function onCorrect() {
+    document.getElementById("stepTools")?.remove();document.getElementById("hint").textContent="";
+    if(wrongInRow>0)items[index].afterHint=true;
     const item = items[index];
     itemDone = true;
     if (item.repeat === 0) {
@@ -471,6 +468,8 @@
   }
 
   function onFail(item) {
+    document.getElementById("stepTools")?.remove();document.getElementById("hint").textContent="";
+    item.shown=true;
     itemDone = true;
     if (item.repeat === 0) solved++;
     const text = expressionText(item);
@@ -508,13 +507,8 @@
   function finish() {
     const pass = firstTry === TOTAL;
     if (pass && firstTry === 15) window.MatKartaProgress?.complete(playerName, 7);
-    let text = `Сразу решено: ${firstTry} из ${TOTAL}. `;
-    text += pass
-      ? "Все примеры решены без ошибок. Отлично!"
-      : "Нужно решить все примеры без ошибок. Начнём заново с новыми примерами.";
-    if (!pass && missed.length) text += " Повторить: " + missed.join("; ") + ".";
-    showDone(pass ? "✓" : "", pass ? `Пройдено: ${TOTAL} из ${TOTAL}` : "Пока не пройдено",
-      text, pass ? "Новая проверка" : "Начать заново");
+    showDone(pass?"✓":"",pass?"Пройдено":"Результат",`${firstTry} из ${TOTAL} с первой попытки.`,"Новая проверка");
+    Steps.finish(7,pass);
   }
 
   function startGame() {

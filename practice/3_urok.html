@@ -1,0 +1,274 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Умножение с переносом</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --fg:#1f2430; --muted:#5f6675;
+  --accent:#2f6fdb; --accent-fg:#ffffff; --ok:#17803f; --bad:#d9822b;
+  --line:#cfcabd; --dot:#d9d5ca; --okbg:#e3f3e8; --badbg:#fdeedb; --focus:#dce8fb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171f; --card:#1d222d; --fg:#eef0f5; --muted:#9aa2b2;
+    --accent:#6ea2ff; --accent-fg:#0d1220; --ok:#4cd17f; --bad:#ffb366;
+    --line:#3a4254; --dot:#3a4254; --okbg:#1f3328; --badbg:#4a3018; --focus:#26324a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171f; --card:#1d222d; --fg:#eef0f5; --muted:#9aa2b2;
+  --accent:#6ea2ff; --accent-fg:#0d1220; --ok:#4cd17f; --bad:#ffb366;
+  --line:#3a4254; --dot:#3a4254; --okbg:#1f3328; --badbg:#4a3018; --focus:#26324a; color-scheme:dark;
+}
+body{
+  background:var(--bg); color:var(--fg); margin:0; padding-block:24px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:420px;margin:0 auto}
+h1{font-size:22px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin-bottom:12px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.dot.done{background:var(--accent)}
+.dot.now{outline:2px solid var(--accent);outline-offset:2px}
+.task{font-size:14px;color:var(--muted);text-align:center;margin:8px 0 4px}
+.sheet{margin:8px auto 0;border-collapse:collapse}
+.sheet td{width:56px;height:56px;text-align:center;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;padding:0;border:1px solid var(--line)}
+.sheet td.sign{width:34px;border:none;font-size:24px;color:var(--muted)}
+.sheet td.none{border:none}
+.sheet td.top{border-top:2px solid var(--fg)}
+.sheet td.bar{width:12px;border:none;border-left:2px solid var(--fg)}
+.sheet input{width:100%;height:100%;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;color:var(--fg);outline:none;padding:0;caret-color:var(--accent)}
+.sheet input:focus{background:var(--focus)}
+.sheet input:disabled{opacity:1;-webkit-text-fill-color:var(--fg)}
+.sheet td.ok{background:var(--okbg)}
+.sheet td.bad{background:var(--badbg)}
+.sheet td.reveal{color:var(--accent)}
+.row{display:flex;gap:10px;margin-top:18px;justify-content:center}
+button.primary{font:inherit;font-weight:600;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--accent);color:var(--accent-fg);border:0}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{min-height:44px;margin-top:14px;text-align:center;font-size:16px}
+.fb.ok{color:var(--ok);font-weight:600}
+.fb.bad{color:var(--bad);font-weight:600}
+.start{text-align:center}
+.name{width:100%;font:inherit;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);text-align:center;margin:8px 0 16px}
+.who{font-size:14px;color:var(--muted);margin-bottom:12px}
+.summary{text-align:center}
+.summary .check{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:var(--ok);color:#fff;font-size:36px;font-weight:700;line-height:64px}
+.summary .big{font-size:48px;font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0}
+.summary .todo{text-align:left;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.summary .todo ul{margin:8px 0 0;padding-left:20px;font-variant-numeric:tabular-nums}
+.summary .closing{margin-top:16px;font-weight:600;font-size:18px}
+.summary .actions{display:flex;justify-content:center;margin-top:16px}
+</style><script src="../skill-progress.js" defer></script>
+</head><body>
+<div class="wrap">
+  <h1>Умножение с переносом</h1>
+  <div class="card" id="app"></div>
+</div>
+<style>.stepNext,.stepHelp{display:inline-block;margin:9px auto;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:#266861;text-decoration:none;font-size:16px;cursor:pointer}.stepHere{outline:3px solid #e5a035!important;outline-offset:-3px}.stepInfo,details{max-width:440px;margin:12px auto;font:16px/1.45 system-ui;color:#39465c}summary{cursor:pointer;color:#166761}.stepHelp{display:block;color:#165351;background:#e2f1e9}#doneText{white-space:normal}</style>
+<script src="steps.js?v=mk-1212"></script>
+<script>
+// Умножение двузначного числа на однозначное с переносом.
+// Перенос пишется на бумаге. В клетках проверяются только десятки и единицы результата.
+const TOTAL = 15;
+const MAX_REPEATS = 2;
+const TODAY = new Date().toLocaleDateString("ru-RU");
+const app = document.getElementById("app");
+let playerName = "", queue = [], qi = 0, total = TOTAL;
+let firstTry = 0, consecutiveFails = 0, wrongChecks = 0, streak = 0;
+let solved = false, missed = [], resolved = new Set();
+
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function shuffle(arr){
+  for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+function who(){
+  const label = document.createElement("div");
+  label.className = "who";
+  label.textContent = `Ребёнок: ${playerName} · ${TODAY}`;
+  return label.outerHTML;
+}
+
+// Ячейки: null — пусто; {g} — дано; {s} — знак; {bar} — черта; {e} — клетка ребёнка; t:1 — линия сверху
+function cellHtml(c){
+  if (c === null) return `<td class="none"></td>`;
+  if (c.bar) return `<td class="bar"></td>`;
+  if (c.s !== undefined) return `<td class="sign">${c.s}</td>`;
+  if (c.x) return `<td class="none top"></td>`;
+  if (c.g !== undefined) return `<td class="${c.t ? "top" : ""}">${c.g}</td>`;
+  return `<td class="${c.t ? "top" : ""}"><input maxlength="1" inputmode="numeric" autocomplete="off"></td>`;
+}
+
+function makeTasks(){
+  const levels = [[], [], []];
+  for (let a = 11; a <= 99; a++) for (let m = 2; m <= 9; m++){
+    const u = a % 10, t = Math.floor(a / 10), P = a * m;
+    if (P > 99 || u * m < 10) continue;          // единицы дают перенос
+    const T = Math.floor(P / 10), U = P % 10, carry = Math.floor(u * m / 10);
+    levels[Math.min(carry, 3) - 1].push({
+      task: "Запиши ответ в клетки. Перенесённые десятки можно пометить на бумаге",
+      grid: [
+        [null, { g: String(t) }, { g: String(u) }],
+        [{ s: "×" }, null, { g: String(m) }],
+        [null, { e: String(T), t: 1 }, { e: String(U), t: 1 }]
+      ],
+      hint: `${u} × ${m} = ${u * m}. В единицы пиши ${U}, перенос ${carry} запиши на бумаге. Потом ${t} × ${m} и прибавь перенос.`,
+      answer: `${a} × ${m} = ${P}`
+    });
+  }
+  return levels.flatMap(pool => shuffle(pool).slice(0, 5));
+}
+
+function startScreen(){
+  app.innerHTML = `
+    <div class="start">
+      <div class="who">Как тебя зовут?</div>
+      <input type="text" id="nm" class="name" maxlength="40" autocomplete="off" aria-label="Как тебя зовут?">
+      <p class="stepInfo">В серии 15 примеров. Для зачёта реши все 15 с первой попытки. Если ошибёшься, получишь подсказку и сможешь попробовать ещё раз.</p>
+      <div class="row"><button class="primary" id="go">Начать</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+    </div>`;
+  const nm = document.getElementById("nm"), fb = document.getElementById("fb");
+  nm.focus();
+  const go = () => {
+    const v = nm.value.trim();
+    if (!v){ fb.className = "fb bad"; fb.textContent = "Напиши имя."; return; }
+    playerName = v;
+    window.MatKartaProgress?.begin(playerName);
+    restart();
+  };
+  document.getElementById("go").addEventListener("click", go);
+  nm.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+}
+
+function restart(){
+  const tasks = makeTasks();
+  total = tasks.length;
+  queue = tasks.map((t, i) => ({ ...t, orig: i, repeat: 0 }));
+  qi = 0; firstTry = 0; consecutiveFails = 0; wrongChecks = 0; streak = 0;
+  solved = false; missed = []; resolved = new Set();
+  render();
+}
+function render(){ if (qi < queue.length) renderTask(); else renderSummary(); }
+function next(){
+  qi++; wrongChecks = 0; solved = false;
+  if (consecutiveFails >= 2 && qi < queue.length) renderBreak(); else render();
+}
+
+function renderBreak(){
+  app.innerHTML = `
+    <div class="summary">${who()}
+      <div class="closing">Небольшой перерыв</div>
+      <div>Два примера подряд дались трудно. Это нормально. Можно отдохнуть и продолжить с этого места.</div>
+      <div class="actions"><button class="primary" id="resume">Продолжить после перерыва</button><button id="again">Начать заново</button></div>
+    </div>`;
+  document.getElementById("resume").onclick = () => { consecutiveFails = 0; render(); };
+  document.getElementById("again").addEventListener("click", restart);
+}
+
+function renderSummary(){
+  const pass = firstTry === total;
+  if (pass && firstTry === 15) window.MatKartaProgress?.complete(playerName, 3);
+  const missedBlock = missed.length
+    ? `<div class="todo">Повторить:<ul>${missed.map(m => `<li>${m}</li>`).join("")}</ul></div>` : "";
+  app.innerHTML = `
+    <div class="summary">${who()}
+      ${pass ? `<div class="check" aria-label="Пройдено">✓</div>` : ""}
+      <div class="closing">${pass ? `Пройдено: ${total} из ${total} без ошибок` : "Пока не пройдено"}</div>
+      <div class="big">${firstTry} из ${total}</div>
+      <div>${pass ? Steps.next(3) : "нужно решить все примеры без ошибок. Начнём заново с новыми примерами."}</div>
+      ${missedBlock}
+      <div class="actions"><button class="primary" id="again">${pass ? "Новая проверка" : "Начать заново"}</button></div>
+    </div>`;
+  document.getElementById("again").addEventListener("click", restart);
+}
+
+function renderTask(){
+  const p = queue[qi];
+  const label = p.repeat === 0 ? `Пример ${p.orig + 1} из ${total}` : `Повторим: пример ${p.orig + 1} из ${total}`;
+  const dots = Array.from({ length: total }, (_, k) =>
+    `<span class="dot ${resolved.has(k) ? "done" : ""} ${k === p.orig ? "now" : ""}"></span>`).join("");
+  const streakTxt = streak >= 2 ? ` · подряд: ${streak}` : "";
+  app.innerHTML = `
+    <div class="meta"><span>${label}</span><span>Верно сразу: ${firstTry}${streakTxt}</span></div>
+    <div class="dots">${dots}</div>
+    ${qi===10?'<details><summary>8 × 5 = 40. Сколько отдельных единиц осталось?</summary>Ни одной. В примере 18 × 5 внизу справа пишем 0, а над десятками — 4.</details>':""}<div class="task">${p.task}</div>
+    <table class="sheet">${p.grid.map(r => `<tr>${r.map(cellHtml).join("")}</tr>`).join("")}</table>
+    <div class="row"><button class="primary" id="check">Проверить</button></div>
+    <div class="fb" id="fb" aria-live="polite"></div>`;
+
+  const inputs = [...app.querySelectorAll("input")];
+  const exps = [];
+  p.grid.forEach(r => r.forEach(c => { if (c && c.e !== undefined) exps.push(String(c.e)); }));
+  const btn = document.getElementById("check"), fb = document.getElementById("fb");
+  const rowOf = el => el.closest("tr");
+  const firstRow = inputs.filter(i => rowOf(i) === rowOf(inputs[0]));
+  firstRow[firstRow.length - 1].focus();
+
+  const onCheck = () => {
+    if (solved){ next(); return; }
+    const pending = inputs.filter((e,k)=>!e.disabled&&e.value===""&&exps[k]!=="");
+    if (pending.length){
+      const target=pending.filter(e=>e.closest("tr")===pending[0].closest("tr")).pop();
+      const ok=inputs.some(e=>e.value)&&inputs.every((e,k)=>!e.value||e.value===exps[k]);
+      fb.className="fb"; fb.textContent=(ok?"Начало верное. ":"")+"Заполни выделенную клетку.";
+      Steps.cue(target);return;
+    }
+    const wrong = [];
+    inputs.forEach((inp, k) => {
+      const td = inp.parentElement;
+      if (inp.value === exps[k]){ inp.disabled = true; td.classList.remove("bad"); td.classList.add("ok"); }
+      else { wrong.push(k); td.classList.remove("ok"); td.classList.add("bad"); }
+    });
+    if (wrong.length === 0){
+      solved = true;
+      if (p.repeat === 0 && wrongChecks === 0) firstTry++;
+      consecutiveFails = wrongChecks > 0 ? consecutiveFails + 1 : 0;
+      streak++; resolved.add(p.orig);
+      fb.className = "fb ok"; fb.textContent = "Верно!";
+      btn.textContent = "Дальше"; btn.focus(); return;
+    }
+    wrongChecks++; streak = 0;
+    if (wrongChecks < 2){
+      inputs[wrong[wrong.length - 1]].focus();
+      fb.className = "fb bad";
+      fb.textContent = Steps.multiply(p.answer,inputs[wrong[wrong.length - 1]],3);
+      return;
+    }
+    solved = true; consecutiveFails++; resolved.add(p.orig);
+    wrong.forEach(k => {
+      const inp = inputs[k];
+      inp.value = exps[k]; inp.disabled = true;
+      inp.parentElement.classList.remove("bad");
+      inp.parentElement.classList.add("reveal");
+    });
+    if (!missed.includes(p.answer)) missed.push(p.answer);
+    let tail = "";
+    if (p.repeat < MAX_REPEATS){ queue.push({ ...p, repeat: p.repeat + 1 }); tail = " Этот пример вернётся позже."; }
+    fb.className = "fb bad";
+    fb.textContent = `Правильный ответ: ${p.answer}.${tail}`;
+    btn.textContent = "Дальше"; btn.focus();
+  };
+
+  btn.addEventListener("click", onCheck);
+  inputs.forEach((inp, k) => {
+    inp.addEventListener("input", () => {
+      inp.value = inp.value.replace(/\D/g, "").slice(-1);
+      inp.parentElement.classList.remove("bad");
+      const prev = inputs[k - 1];
+      if (inp.value && prev && !prev.disabled && rowOf(prev) === rowOf(inp)) prev.focus();
+    });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") { onCheck(); return; }
+      if (e.key === "Backspace" && !inp.value){
+        const nx = inputs[k + 1];
+        if (nx && rowOf(nx) === rowOf(inp)) nx.focus();
+      }
+    });
+  });
+}
+
+startScreen();
+</script>
+</body></html>

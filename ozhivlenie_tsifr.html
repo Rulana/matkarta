@@ -106,7 +106,7 @@ h1,h2,h3,p{margin-top:0}
   </header>
   <section id="homeScreen" aria-label="Выбор цифры">
     <div class="home-hero">
-      <div><div class="eyebrow">Математическая разминка</div><h1>Оживление <span>цифр.</span></h1><p class="lead">Выбери, например, 3 и продолжи ряд: 3, 6, 9… Эти числа называются кратными трём. Впиши пропущенные числа в кружочки. Когда все числа встанут на свои места, цифра оживёт.</p></div>
+      <div><div class="eyebrow">Математическая разминка</div><h1>Оживление <span>цифр.</span></h1><p class="lead">Выбери 3. Начни с 3 и каждый раз прибавляй ещё 3. Какое число идёт после 6?</p><details><summary>Проверить</summary>3, 6, 9… Такие числа называют кратными трём.</details></div>
       <div class="hero-art" aria-hidden="true"><div class="hero-number">8</div><div class="hero-dot one">8</div><div class="hero-dot two">16</div><div class="hero-dot three">40</div></div>
     </div>
     <div class="title-row"><div><h2>Выбери цифру</h2><p class="sub" style="margin-bottom:0">Можно проходить каждую сколько угодно раз</p></div><span class="sub" id="galleryProgress"></span></div>
@@ -118,12 +118,13 @@ h1,h2,h3,p{margin-top:0}
     <div class="board-top"><button class="back" id="backButton" type="button">← К выбору цифр</button><span class="board-meta">Без таймера · Без штрафов</span></div>
     <div class="eyebrow">Таблица умножения</div>
     <h2 class="game-title" id="currentTitle">Цифра 2</h2>
-    <p class="game-intro">Впиши числа в пустые кружочки. Все предыдущие числа остаются перед глазами.</p>
+    <p class="game-intro">Впиши числа в пустые кружочки.</p>
     <div class="game-layout">
-      <div class="board" id="board">
-        <p class="board-caption">Ряд кратных · от ×1 до ×10</p>
+      <div class="board" id="board" style="position:relative">
+        <p class="board-caption" id="stepCaption"></p><button class="btn" type="button" id="nodeHelp" hidden>Подсказка к кружку</button>
+        <div id="coach" hidden role="status" style="position:absolute;z-index:5;pointer-events:none;background:#fffbea;color:#273d5b;padding:9px 13px;border:1px solid #eac679;font-size:15px;line-height:1.35;border-radius:15px;max-width:min(95%,310px);box-shadow:0 4px 15px #17294b24"></div>
         <svg id="digitSvg" class="board-svg" viewBox="0 0 340 430" aria-label="Числа по контуру цифры" role="group"></svg>
-        <div class="under-board"><p id="status" class="status" aria-live="polite">Заполняй кружочки в любом порядке</p><div id="finishActions" class="finish-actions" hidden><button type="button" class="btn primary" id="otherButton">Выбрать другую</button><button type="button" class="btn" id="replayButton">Повторить цифру</button></div></div>
+        <div class="under-board"><p id="status" class="status" aria-live="polite">Заполняй кружочки в любом порядке</p><details id="oral" hidden><summary id="oralAsk"></summary><p id="oralAnswer"></p></details><div id="finishActions" class="finish-actions" hidden><button type="button" class="btn primary" id="otherButton">Выбрать другую</button><button type="button" class="btn" id="replayButton">Повторить цифру</button></div></div>
       </div>
       <aside class="side">
         <section class="side-card"><p class="side-label">Заполнено</p><div class="counter"><strong id="solvedCount">0 из 6</strong><span>пропусков</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><p class="side-note" id="progressText">Каждый верный кружочек — ещё один шаг.</p></section>
@@ -217,6 +218,11 @@ h1,h2,h3,p{margin-top:0}
         inp.setAttribute('class','slot-input');inp.setAttribute('type','text');inp.setAttribute('inputmode','numeric');inp.setAttribute('pattern','[0-9]*');inp.setAttribute('maxlength','2');inp.setAttribute('autocomplete','off');inp.setAttribute('autocorrect','off');inp.setAttribute('spellcheck','false');
         inp.setAttribute('aria-label',`Цифра ${state.digit}, множитель ${k}. Впишите кратное`);inp.setAttribute('placeholder','?');
         inp.dataset.k=String(k);
+        inp.addEventListener('focus',()=>{
+          $('coach').hidden=true;$('nodeHelp').hidden=false;
+          $('nodeHelp').textContent='Подсказка к ×'+k;
+          $('nodeHelp').onclick=()=>coach(k,false);
+        });
         inp.addEventListener('input',()=>onType(k,inp));
         inp.addEventListener('blur',()=>onBlur(k,inp));
         inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();inp.blur();}});
@@ -228,12 +234,25 @@ h1,h2,h3,p{margin-top:0}
     svg.setAttribute('aria-label',`Цифра ${state.digit}. Кратные от ${state.digit} до ${state.digit*10}. Числа читаются по контуру от ×1 до ×10.`);
     return {trace,len};
   }
+  function coach(k,err){
+    if(!state.inputs.has(k))return;
+    let j=k-1;while(j>1&&!PREFILLS.includes(j)&&!state.solved.has(j))j--;
+    const steps=k-j,d=state.digit,tip=$('coach');
+    tip.textContent=steps===1?'Посмотри на ×'+j+'. Там '+j*d+'. Прибавь '+d+' ещё один раз и '+(err?'исправь число':'впиши ответ')+' в ×'+k+'.':
+      'У ×'+j+' уже стоит '+j*d+'. До ×'+k+' '+(steps===2?'два шага. Дважды прибавь ':steps+' шага. Столько же раз прибавь ')+d+'.';
+    tip.hidden=false;
+    const rect=state.groups.get(k).getBoundingClientRect(),board=$('board').getBoundingClientRect();
+    tip.style.left=Math.max(2,Math.min(board.width-tip.offsetWidth-5,rect.left-board.left+rect.width/2-tip.offsetWidth/2))+'px';
+    tip.style.top=(rect.top-board.top>tip.offsetHeight+12?rect.top-board.top-tip.offsetHeight-7:rect.bottom-board.top+7)+'px';
+  }
   function onType(k,inp){
+    $('coach').hidden=true;
     if(state.completed)return;
     inp.value=inp.value.replace(/\D/g,'').slice(0,2);
     const group=state.groups.get(k);group?.classList.remove('wrong');
+    if(inp.value.length>=String(state.digit*k).length&&Number(inp.value)!==state.digit*k)onBlur(k,inp);
     if(inp.value!=='' && Number(inp.value)===state.digit*k){
-      state.solved.add(k);
+      state.solved.add(k);$('nodeHelp').hidden=true;
       group.classList.remove('blank');group.classList.add('solved');
       inp.parentElement.replaceWith(el('text',{class:'value',x:0,y:8},state.digit*k));
       state.inputs.delete(k);update();
@@ -248,7 +267,7 @@ h1,h2,h3,p{margin-top:0}
   function onBlur(k,inp){
     if(state.completed||!state.inputs.has(k))return;
     const v=inp.value.trim();
-    if(v && Number(v)!==state.digit*k)state.groups.get(k)?.classList.add('wrong');
+    if(v && Number(v)!==state.digit*k){state.groups.get(k)?.classList.add('wrong');coach(k,true);}
   }
   function update(){
     const count=state.solved.size,target=TOTAL-PREFILLS.length;
@@ -291,7 +310,7 @@ h1,h2,h3,p{margin-top:0}
         board.classList.remove('is-drawing');
         board.classList.add('is-complete');
         $('status').textContent=`Цифра ${state.digit} ожила! ✦`;
-        $('finishActions').hidden=false;
+        $('finishActions').hidden=false;$('oral').hidden=false;
       }
     };
     state.animationId=requestAnimationFrame(drawFrame);
@@ -308,6 +327,10 @@ h1,h2,h3,p{margin-top:0}
     stopDrawing();
     state.digit=d;state.solved.clear();state.completed=false;
     $('homeScreen').hidden=true;$('gameScreen').hidden=false;
+    $('oral').hidden=true;$('oral').open=false;$('coach').hidden=true;$('nodeHelp').hidden=true;
+    $('stepCaption').textContent='Каждый шаг прибавляй '+d;
+    $('oralAsk').textContent='А теперь без рисунка. Сколько будет 7 × '+d+'? Как ты это нашёл?';
+    $('oralAnswer').textContent='5 × '+d+' + 2 × '+d+' = '+5*d+' + '+2*d+' = '+7*d;
     $('currentTitle').textContent=`Цифра ${d}`;
     $('hintFormula').textContent=`+ ${d} каждый раз`;
     $('board').classList.remove('is-complete','is-drawing');$('status').classList.remove('success');$('status').textContent='Заполняй кружочки в любом порядке';$('finishActions').hidden=true;

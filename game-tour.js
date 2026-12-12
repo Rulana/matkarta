@@ -96,7 +96,16 @@
     const player=S.players[0], {lane,type,order}=plan;
     const idx=S.orders.indexOf(order);
     if(idx<0) {
-      if(player.coins>plan.coins) note(document.querySelector(delivery?'#pcoins':'#pCoins'),'Заказ выполнен! Здесь твои заработанные монеты.');
+      if(player.coins>plan.coins) {
+        const unit=goodsOf(type).n;
+        if(delivery){
+          const extra=type==='books'&&order.total===6?' А если нужно доставить 9 книг по 3, сколько коробок понадобится?':'';
+          note(document.querySelector('#pcoins'),order.total+' : '+unit+' = '+order.boxes+'. Получено '+qtyWord(order.coins,'coin')+'.'+extra);
+        } else {
+          const explain=type==='bread'&&order.n===8&&plan.simple?'2 карты по 4 булочки — это 8. ':'';
+          note(document.querySelector('#pCoins'),explain+'Получено '+coins(order.coins)+'. Есть ещё заказ? Можешь собрать его сейчас. Когда закончишь, открой две новые карты.');
+        }
+      }
       else close();
       return;
     }
@@ -105,26 +114,30 @@
     const goods=goodsOf(type), count=laneTotal(player.lanes[lane]), goal=qty(order);
     const books=delivery && type==='books', bread=!delivery && type==='bread';
     if(mode==='order'){
-      const text=books && goal===6?'Нужно доставить 6 книг.':('Это заказ на '+goal+' '+(delivery?'шт. товара «'+goods.name+'».':'изделий одного вида.'));
-      show(market,text+' Выполни его и получи монеты.','Показать карту',()=>{mode='play';update();});
+      const text=delivery?'Вот заказ на '+qtyWord(goal,type)+'. За него получишь '+qtyWord(order.coins,'coin')+'. В коробке '+qtyWord(goods.n,type)+'. Сколько коробок понадобится?':'Это заказ на '+goal+'. За него получишь '+coins(order.coins)+'.';
+      show(market,text,'Показать карту',()=>{mode='play';update();});
+    } else if(mode==='think' && !selection){
+      show(table,'В заказе 8 булочек. В мастерской уже 4. Сколько ещё нужно?','Покажи',()=>{mode='hint';update();});
     } else if(count===goal && !selection){
+      plan.simple=player.lanes[lane].every(c=>c.kind==='goods');
       if(selectedLane!==lane) show(table,'Здесь ровно столько, сколько нужно. Выбери это место.','Выбрать',()=>table.click());
       else show(market,'Всё собрано! Нажми на заказ и забери монеты.','Выполнить заказ',()=>market.click());
     } else if(selectionCard()?.kind==='goods' && selectionCard().type===type && canPlant(selectionCard(),player.lanes[lane])){
-      show(table,delivery?'Поставь коробку сюда. Нажми на стол.':(count?'Положи ещё одну карту в эту мастерскую.':'Здесь будет мастерская. Нажми на участок, чтобы положить карту.'),delivery?'На стол':'На участок',()=>table.click());
+      show(table,delivery?(count?'Поставь её на тот же стол.':'Нажми на выделенный стол, чтобы поставить коробку.'):(count?'Положи ещё одну карту в эту мастерскую.':'Здесь будет мастерская. Нажми на участок, чтобы положить карту.'),delivery?'На стол':'На участок',()=>table.click());
     } else {
       const i=player.hand.findIndex(c=>c.kind==='goods' && c.type===type);
       if(i<0 || count>=goal || !canPlant(player.hand[i],player.lanes[lane])){
         note(table,'Здесь собрано '+count+'. Для заказа нужно '+goal+'. Продолжай собирать подходящие карты.'); return;
       }
       const el=document.querySelector('[data-source="hand"][data-idx="'+i+'"]');
+      if(mode==='play' && bread && count===4 && goal===8){mode='think';update();return;}
       const portion=books?'В коробке 3 книги.':bread?'На карте 4 булочки.':goods.name+' — '+goods.n+' шт. на карте.';
       show(el,(count?'Уже собрано '+count+'. ':'')+portion+' Нажми на карту.','Выбрать карту',()=>el.click());
     }
   }
   // Existing game handlers own every move and save. Follow their completed redraws.
   new MutationObserver(()=>{
-    if(mode==='order'||mode==='play') update();
+    if(['order','play','think','hint'].includes(mode)) update();
     else if(anchor && !anchor.isConnected) close();
   }).observe(document.querySelector('#board'),{childList:true});
   launch.onclick=start;
