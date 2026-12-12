@@ -180,7 +180,7 @@ mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Начать микс',s
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
  const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения».',ready:true,url:'./lesson-1-video.mp4?v=mk-1212'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4?v=mk-1212'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение.',ready:true,url:'./lesson-3-video.mp4?v=mk-1212'}:lesson.id===4?{...names.video,desc:'Умножение на десятки. Цифры появляются в нужных разрядах.',ready:true,url:'./lesson-4-video.mp4?v=mk-1212'}:lesson.id===5?{...names.video,desc:'Умножение на двузначное число: два промежуточных произведения, переносы, сложение.',ready:true,url:'./lesson-5-video.mp4?v=mk-1212'}:lesson.id===6?{...names.video,desc:'Первый шаг деления уголком: как выбрать частное, умножить и вычесть.',ready:true,url:'./lesson-6-video.mp4?v=mk-1212'}
- :lesson.id===7?{...names.video,desc:'Два шага деления: сносим следующую цифру и записываем ноль в частном.',ready:true,url:'./lesson-7-video.mp4?v=mk-1212'}
+ :lesson.id===7?{...names.video,desc:'Два шага деления: сносим следующую цифру и записываем ноль в частном.',ready:true,url:'./lesson-7-video.mp4?v=e2bc3e86'}
  :lesson.id===8?{...names.video,desc:'Деление с остатком: подбор частного, вычитание, проверка остатка.',ready:true,url:'./lesson-8-video.mp4?v=mk-1212'}
  :lesson.id===9?{...names.video,desc:'Деление на двузначное число: подбор частного и проверка остатка.',ready:true,url:'./lesson-9-video.mp4?v=mk-1212'}
  :names.video;
@@ -192,7 +192,7 @@ function activities(lesson){
   :lesson.id===9?base+'8_urok.html'
   :base+lesson.id+'_urok.html';
  const guideUrl=(lesson.id===6||lesson.id===7)
-   ? './lesson-'+lesson.id+'-guide.html'
+   ? './lesson-'+lesson.id+'-guide.html'+(lesson.id===7?'?v=e2bc3e86':'')
    : './lesson-cards.html?lesson='+lesson.id;
  const arr=[
    {key:'video',...video},

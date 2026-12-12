@@ -102,7 +102,6 @@ def division(r):
 def frame(n,r,old,i,count,t):
  if n<6:return mult(n,r,old,i,count,t)
  sc=division(r);prev=division(old) if old else None
- if n==7 and i==0 and t>2.65:sc['highlight']='6'
  if n==9 and i==17:sc['answer']=False
  if prev and prev['a']!=sc['a']:prev=None
  ev=[]
@@ -115,6 +114,24 @@ def frame(n,r,old,i,count,t):
   if j==2 and k==len(str(sc['a']))-1 and len(str(sc['a']//sc['d']))==2 and sc['highlight']:
    event('bring2',.22)
   else:event('r'+str(j),.25+len(ev)*.54)
+ # Time changes on the lesson 7 board to the short spoken instructions.
+ if n==7:
+  starts={
+    ('56/4:1','q0'):1.48,
+    ('56/4:1:4','r1'):2.55,
+    ('56/4:1:4,1','r2'):1.16,
+    ('56/4:14:4,16,16','r3'):2.12,
+    ('56/4:14:4,16,16,0!','r4'):1.28,
+    ('80/4:2:8','r1'):.94,
+    ('80/4:2:8,0','bring2'):2.34,
+    ('80/4:20:8,0','q1'):.43,
+    ('80/4:20:8,0,0','r3'):.87,
+    ('80/4:20:8,0,0,0!','r4'):1.23,
+    ('84/3:2:6','r1'):.99,
+    ('84/3:2:6,2','r2'):1.20,
+    ('84/3:28:6,24','q1'):.7
+  }
+  for e in ev:e['start']=starts.get((r[0],e['tag']),e['start'])
  return draw_frame(n,sc,i,count,None,prev,ev,t)
 def run(n,voice,out):
  rows=read(n)
