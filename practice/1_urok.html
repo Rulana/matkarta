@@ -73,7 +73,7 @@ const BLOCK_SIZE = 5;
 const blocks = [
   (a, b) => a <= 5 && b <= 5,
   (a, b) => (a <= 5) !== (b <= 5),
-  (a, b) => a >= 5 && b >= 5
+  (a, b) => a > 5 && b > 5
 ];
 const TOTAL = BLOCK_SIZE * blocks.length;
 
@@ -105,7 +105,7 @@ function makeTasks(){
   }
   const selected = [];
   for (const fits of blocks){
-    // Пары с пятёркой могут подходить двум блокам. Исключаем уже выбранные.
+    // Исключаем уже выбранные пары.
     const available = pairs.filter(p => fits(p.a, p.b) && !selected.includes(p));
     selected.push(...shuffle(available).slice(0, BLOCK_SIZE));
   }
