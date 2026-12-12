@@ -69,9 +69,13 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 // 15 примеров, 100% без ошибок. Один пример — одна попытка, без повторов в ходе проверки.
 // Первая ошибка: подсказка. Вторая: правильный ответ показывается. Два примера подряд
 // с ошибкой: перерыв, и проверка начинается заново с новыми примерами.
-const TOTAL = 15;
-
-function rnd(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
+const BLOCK_SIZE = 5;
+const blocks = [
+  (a, b) => a <= 5 && b <= 5,
+  (a, b) => (a <= 5) !== (b <= 5),
+  (a, b) => a >= 5 && b >= 5
+];
+const TOTAL = BLOCK_SIZE * blocks.length;
 
 function shuffle(arr){
   for (let i = arr.length - 1; i > 0; i--){
@@ -94,22 +98,18 @@ function hint(a, b){
 }
 
 function makeTasks(){
-  const used = new Set();
-  const out = [];
-  function add(gen){
-    for (let t = 0; t < 200; t++){
-      const [a, b] = gen();
-      const key = Math.min(a, b) + "x" + Math.max(a, b);
-      if (!used.has(key)){ used.add(key); out.push({ a, b }); return; }
-    }
+  // Каждая пара встречается один раз, даже если поменять множители местами.
+  const pairs = [];
+  for (let a = 2; a <= 9; a++){
+    for (let b = a; b <= 9; b++) pairs.push({a, b});
   }
-  for (let i = 0; i < 5; i++) add(() => [rnd(2,5), rnd(2,5)]);
-  for (let i = 0; i < 5; i++) add(() => {
-    const s = rnd(2,5), b = rnd(6,9);
-    return Math.random() < 0.5 ? [s, b] : [b, s];
-  });
-  for (let i = 0; i < 5; i++) add(() => [rnd(6,9), rnd(6,9)]);
-  return shuffle(out);
+  const selected = [];
+  for (const fits of blocks){
+    // Пары с пятёркой могут подходить двум блокам. Исключаем уже выбранные.
+    const available = pairs.filter(p => fits(p.a, p.b) && !selected.includes(p));
+    selected.push(...shuffle(available).slice(0, BLOCK_SIZE));
+  }
+  return selected.map(({a, b}) => Math.random() < 0.5 ? {a, b} : {a:b, b:a});
 }
 
 const app = document.getElementById("app");
@@ -228,8 +228,10 @@ function renderTask(){
     fb.className = "fb bad";
     fb.textContent = Steps.table(item.a,item.b,true);
     const b=document.createElement("button");b.type="button";b.className="stepHelp";b.textContent="Попробовать похожий пример";
-    const k=item.a===7?8:7;
-    b.onclick=()=>{fb.textContent=`А если ${k} × ${item.b}? Сначала возьми пять раз по ${item.b}. Сколько раз осталось?`;b.textContent="Сверить";b.onclick=()=>{fb.textContent=Steps.table(k,item.b,true)};fb.append(b)};
+    const fits = blocks[Math.floor(qi / BLOCK_SIZE)];
+    const k = [2,3,4,5,6,7,8,9].filter(n => n !== item.a && fits(n, item.b))
+      .sort((x,y) => Math.abs(x-item.a) - Math.abs(y-item.a))[0];
+    b.onclick=()=>{fb.textContent=`А если ${k} × ${item.b}? ${hint(k,item.b)}`;b.textContent="Сверить";b.onclick=()=>{fb.textContent=Steps.table(k,item.b,true)};fb.append(b)};
     fb.append(b);
     input.disabled = true;
     btn.textContent = "Дальше";
