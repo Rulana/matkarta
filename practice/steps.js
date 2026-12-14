@@ -118,7 +118,7 @@ const Steps=(()=>{
         (row===1&&el!==qEl&&qEl.value===String(p.quotient)[0]&&String(p.quotient).length===1?'Частное '+qEl.value+' подходит. Проверь число под '+p.dividend+'. ':'')+step(p,el);
       if(el.dataset.pos.split(',')[0]==='1'&&+el.dataset.pos.split(',')[1]>=String(p.dividend).length)
         hint.append(button('Ещё подсказка',()=>{hint.textContent=step(p,el,true);cue(el);}));
-    }else hint.textContent=multiply(p.answer,el,({table:1,mul1:2,carry:3,zero:5,col3:4})[p.type]);
+    }else hint.textContent=multiply(p.answer,el,({table:1,mul1:2,carry:3,col2:4,col3:5})[p.type]);
     cue(el);return false;
   }
   function finish(n,pass){

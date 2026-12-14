@@ -277,8 +277,8 @@ const lessons=[
 {id:1,title:'Таблица умножения',section:'Умножение',summary:'Учимся умножать числа от 2 до 9 и находить ответ, если забыли его.',extras:['relax','game']},
 {id:2,title:'Умножение столбиком без переноса',section:'Умножение',summary:'Умножаем по разрядам без переноса десятка.'},
 {id:3,title:'Умножение столбиком с переносом',section:'Умножение',summary:'Разбираемся, как переносить десятки.'},
-{id:4,title:'Умножение столбиком на двузначное число',section:'Умножение',summary:'Умножим 123 на 24. Сначала запишем две строки, потом сложим их.'},
-{id:5,title:'Умножение на десятки',section:'Умножение',summary:'Как в уроке 4, только теперь умножаем на 20. Первую строку пропускаем. Пишем ответ в одну строку.'},
+{id:4,title:'Умножение столбиком двух двузначных чисел',section:'Умножение',summary:'Умножим 23 на 24. Разберём, почему во второй строке справа пишем ноль.'},
+{id:5,title:'Умножение столбиком на двузначное число',section:'Умножение',summary:'Умножим 123 на 24. Сначала запишем две строки, потом сложим их.'},
 {id:6,title:'Первый шаг деления уголком',section:'Деление',summary:'Выбираем частное, записываем произведение и вычитаем. Пока без сноса следующей цифры.',extras:['delivery']},
 {id:7,title:'Деление уголком в несколько шагов без остатка',section:'Деление',summary:'Учимся сносить следующую цифру и записывать ноль в частном.'},
 {id:8,title:'Деление уголком с остатком',section:'Деление',summary:'Находим и правильно записываем остаток после освоения нескольких шагов.'},
@@ -293,18 +293,18 @@ guide:{tag:'ЧИТАЙ И РАЗБИРАЙСЯ',title:'Карточки с об�
 relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Продолжи ряд чисел в кружках, и цифра оживёт.',url:'./ozhivlenie_tsifr.html?v=mk-1212',ready:true},
 game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html?v=mk-1212',ready:true},
 delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html?v=mk-1212',ready:true},
-mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Начать микс',symbol:'✳',desc:'15 примеров из разных уроков.',url:base+'mixed_section1.html?v=sections-1215',ready:true}
+mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Начать микс',symbol:'✳',desc:'15 примеров из разных уроков.',url:base+'mixed_section1.html?v=two-1215',ready:true}
 };
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
- const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4?v=galina-d317d560'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4?v=mk-1212'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение.',ready:true,url:'./lesson-3-video.mp4?v=mk-1212'}:lesson.id===4?{...names.video,desc:'123 × 24. Куда записать цифры в каждой строке.',ready:true,url:'./lesson-4-video.mp4?v=mul-1213'}:lesson.id===5?{...names.video,desc:'123 × 20. Ставим ноль и пишем слева от него.',ready:true,url:'./lesson-5-video.mp4?v=mul-1213'}:lesson.id===6?{...names.video,desc:'Первый шаг деления уголком: как выбрать частное, умножить и вычесть.',ready:true,url:'./lesson-6-video.mp4?v=mk-1212'}
+ const video=lesson.id===1?{...names.video,desc:'Видеоурок «Таблица умножения» с озвучкой Галины.',ready:true,url:'./lesson-1-video.mp4?v=galina-d317d560'}:lesson.id===2?{...names.video,desc:'Видеоурок «Умножение столбиком без переноса».',ready:true,url:'./lesson-2-video.mp4?v=mk-1212'}:lesson.id===3?{...names.video,desc:'Умножение с переносом: пошаговое объяснение.',ready:true,url:'./lesson-3-video.mp4?v=mk-1212'}:lesson.id===4?{...names.video,desc:'23 × 24. Почему получаются две строки?',ready:true,url:'./lesson-4-video.mp4?v=two-1215'}:lesson.id===5?{...names.video,desc:'123 × 24. Куда записать цифры в каждой строке.',ready:true,url:'./lesson-5-video.mp4?v=two-1215'}:lesson.id===6?{...names.video,desc:'Первый шаг деления уголком: как выбрать частное, умножить и вычесть.',ready:true,url:'./lesson-6-video.mp4?v=mk-1212'}
  :lesson.id===7?{...names.video,desc:'Два шага деления: сносим следующую цифру и записываем ноль в частном.',ready:true,url:'./lesson-7-video.mp4?v=e2bc3e86'}
  :lesson.id===8?{...names.video,desc:'Деление с остатком: подбор частного, вычитание, проверка остатка.',ready:true,url:'./lesson-8-video.mp4?v=mk-1212'}
  :lesson.id===9?{...names.video,desc:'Деление на двузначное число: подбор частного и проверка остатка.',ready:true,url:'./lesson-9-video.mp4?v=mk-1212'}
  :names.video;
  const trainerUrl=lesson.id===1?base+'1_urok.html?v=blocks-1'
-  :lesson.id===4?base+'4_urok.html?v=mul-1213'
-  :lesson.id===5?'./lesson-5-trainer.html?v=mul-1213'
+  :lesson.id===4?base+'4_urok.html?v=two-1215'
+  :lesson.id===5?'./lesson-5-trainer.html?v=two-1215'
   :lesson.id===6?'./lesson-6-trainer.html'
   :lesson.id===7?'./lesson-7-trainer.html'
   :lesson.id===8?base+'7_urok.html'
@@ -312,7 +312,7 @@ function activities(lesson){
   :base+lesson.id+'_urok.html';
  const guideUrl=(lesson.id===6||lesson.id===7)
    ? './lesson-'+lesson.id+'-guide.html'+(lesson.id===7?'?v=e2bc3e86':'')
-   : './lesson-cards.html?lesson='+lesson.id+([4,5].includes(lesson.id)?'&v=mul-1213':'');
+   : './lesson-cards.html?lesson='+lesson.id+([4,5].includes(lesson.id)?'&v=two-1215':'');
  const arr=[
    {key:'video',...video},
    {key:'guide',...names.guide,url:guideUrl},
@@ -329,7 +329,7 @@ function makeLessonCard(lesson){
  button.innerHTML='<span class="lesson-number">'+n+'</span><span class="lesson-info"><strong></strong><small></small></span><span class="chevron" aria-hidden="true">→</span>';
  button.querySelector('strong').textContent=lesson.title;
  const desc=lesson.id===1?'Видео · Карточки · Тренажёр · Разминка · Игра':lesson.id===6?'Видео · Карточки · Тренажёр · Игра':'Видео · Карточки · Тренажёр';
- const examples=['','6 × 7. Как найти ответ, если он забылся?','23 × 3. В каждом столбце получается одна цифра.','16 × 4. Что делать с двумя десятками из 24?','123 × 24. Пишем две строки и складываем.','123 × 20. Как в уроке 4, только в одну строку.','24 : 6. Куда записать ответ?','56 : 4. Как снести следующую цифру?','29 : 4. Сколько останется?','235 : 24. Как подобрать цифру?'];
+ const examples=['','6 × 7. Как найти ответ, если он забылся?','23 × 3. В каждом столбце получается одна цифра.','16 × 4. Что делать с двумя десятками из 24?','23 × 24. Откуда ноль во второй строке?','123 × 24. Пишем две строки и складываем.','24 : 6. Куда записать ответ?','56 : 4. Как снести следующую цифру?','29 : 4. Сколько останется?','235 : 24. Как подобрать цифру?'];
  const info=button.querySelector('small');info.textContent=examples[lesson.id];
  const formats=document.createElement('small');formats.textContent=desc;info.after(formats);
  button.addEventListener('click',()=>{location.hash='lesson/'+lesson.id;});

@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head>
 <link rel="icon" type="image/png" sizes="48x48" href="../icons/matkarta-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/matkarta-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../icons/matkarta-16.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Умножение на двузначное число</title>
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/matkarta-16.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Умножение столбиком двух двузначных чисел</title>
 <style>
 :root{
   --bg:#f6f4ef; --card:#ffffff; --fg:#1f2430; --muted:#5f6675;
@@ -61,16 +61,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .summary .todo ul{margin:8px 0 0;padding-left:20px;font-variant-numeric:tabular-nums}
 .summary .closing{margin-top:16px;font-weight:600;font-size:18px}
 .summary .actions{display:flex;justify-content:center;margin-top:16px}
-</style><script src="../skill-progress.js?v=mul-1213" defer></script>
+</style><script src="../skill-progress.js?v=two-1215" defer></script>
 </head><body>
 <div class="wrap">
-  <h1>Умножение на двузначное число</h1>
+  <h1>Умножение столбиком двух двузначных чисел</h1>
   <div class="card" id="app"></div>
 </div>
 <style>.stepNext,.stepHelp{display:inline-block;margin:9px auto;padding:10px 16px;border:0;border-radius:14px;color:#fff;background:#266861;text-decoration:none;font-size:16px;cursor:pointer}.stepHere{outline:3px solid #e5a035!important;outline-offset:-3px}.stepInfo,details{max-width:440px;margin:12px auto;font:16px/1.45 system-ui;color:#39465c}summary{cursor:pointer;color:#166761}.stepHelp{display:block;color:#165351;background:#e2f1e9}#doneText{white-space:normal}</style>
-<script src="steps.js?v=mul-1213"></script>
+<script src="steps.js?v=two-1215"></script>
 <script>
-// Многозначное число умножаем на двузначное без нуля в множителе.
+// Двузначное число умножаем на двузначное без нуля в множителе.
 // Строка 1 — умножение на единицы, строка 2 — на десятки со сдвигом и нулём в конце, затем сумма.
 // Перенос пишется на бумаге. Каждая клетка записанного столбика проверяется.
 const TOTAL = 15;
@@ -80,7 +80,7 @@ const app = document.getElementById("app");
 let playerName = "", queue = [], qi = 0, total = TOTAL;
 let firstTry = 0, wrongChecks = 0, streak = 0;
 let solved = false, missed = [], resolved = new Set();
-const W = 6; // знак + до 5 разрядов
+const W = 5; // знак + до 4 разрядов
 
 function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function shuffle(arr){
@@ -135,7 +135,7 @@ function build(a, b){
 }
 
 // Три блока по пять заданий: от безошибочной записи разрядов к переносам
-// и пятизначным ответам. Внутри блока порядок перемешивается.
+// и четырёхзначным ответам. Внутри блока порядок перемешивается.
 function carriesProduct(a, digit){
   let carried = 0, count = 0;
   for (const ch of String(a).split("").reverse()){
@@ -158,15 +158,15 @@ function carriesAddition(x, y){
 function makeTasks(){
   const used = new Set(), tasks = [];
   const levels = [
-    { minA:110, maxA:299, minD:2, maxD:4, minU:2, maxU:4,
+    { minA:11, maxA:44, minD:1, maxD:4, minU:1, maxU:4,
       name:"1 / 3 · Без переносов",
       test:(a,b,c) => !String(a).includes("0") && c===0 && a*b<10000 },
-    { minA:100, maxA:449, minD:2, maxD:6, minU:2, maxU:6,
+    { minA:12, maxA:59, minD:2, maxD:6, minU:2, maxU:6,
       name:"2 / 3 · С переносом",
-      test:(a,b,c) => c>=1 && c<=5 && a*b<10000 },
-    { minA:250, maxA:999, minD:2, maxD:9, minU:2, maxU:9,
-      name:"3 / 3 · Пятизначный ответ",
-      test:(a,b,c) => c>=2 && a*b>=10000 }
+      test:(a,b,c) => c>=1 && c<=3 && a*b<1000 },
+    { minA:25, maxA:99, minD:2, maxD:9, minU:2, maxU:9,
+      name:"3 / 3 · Четырёхзначный ответ",
+      test:(a,b,c) => c>=2 && a*b>=1000 }
   ];
   for (const level of levels){
     const pool = [];
@@ -258,7 +258,7 @@ function renderTask(){
   app.innerHTML = `
     <div class="meta"><span>${label}</span><span>Верно сразу: ${firstTry}${streakTxt}</span></div>
     <div class="dots">${dots}</div>
-    ${qi===10?'<details><summary>Как умножить 858 на 52?</summary>Сначала 858 × 2 = 1 716. Во второй строке ставим 0 справа. Слева от него пишем 4 290, потому что 858 × 5 = 4 290.<details><summary>Сверить</summary>1716 + 42 900 = 44 616</details></details>':""}<div class="task">${p.task}</div>
+    ${qi===10?'<details><summary>Как умножить 36 на 42?</summary>Сначала 36 × 2 = 72. Затем 36 × 4 = 144. Это 144 десятка, поэтому пишем 1 440.<details><summary>Сверить</summary>72 + 1 440 = 1 512</details></details>':""}<div class="task">${p.task}</div>
     <table class="sheet">${p.grid.map(r => `<tr>${r.map(cellHtml).join("")}</tr>`).join("")}</table>
     <div class="row"><button class="primary" id="check">Проверить</button></div>
     <div class="fb" id="fb" aria-live="polite"></div>`;

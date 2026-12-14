@@ -18,7 +18,7 @@
 
   function skillKey(learner, lesson) {
     // Храним результат по прежнему ключу навыка, даже после обмена уроков 4 и 5.
-    const skill = lesson === 4 ? 5 : lesson === 5 ? 4 : lesson;
+    const skill = lesson === 4 ? 'mul2x2' : lesson;
     return prefix + JSON.stringify([learner, skill]);
   }
 

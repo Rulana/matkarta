@@ -10,7 +10,7 @@ BG='#F8F7F3'
 
 def frame(n,r,index,count,t):
     board,title,text,focus,_,_=r
-    duo=n==4
+    duo=True
     expr,rows,carry=(board+'::').split(':')[:3]
     top,bot=expr.split('x')
     a,b=int(top),int(bot)
@@ -26,7 +26,7 @@ def frame(n,r,index,count,t):
         return ease((t-keys[key])/.23) if key in keys and keys[key] else 1
     rounded(d,(54,38,76,60),YELLOW,r=7)
     label(90,49,'МатКарта',23,PURPLE,250,'lm')
-    label(53,111,'Умножение на двузначное число' if duo else 'Умножение на десятки',45,INK,967,'lm')
+    label(53,111,'Умножение на двузначное число' if n==5 else 'Двузначное на двузначное',45,INK,967,'lm')
     rounded(d,(1044,66,1225,123),PURPLE,r=28)
     label(1134,94,'Урок '+str(n),26,'#FFFFFF')
     rounded(d,(50,162,665,651),'#FFFFFF','#E6E1EE',r=30,width=2)
