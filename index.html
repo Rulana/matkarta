@@ -249,7 +249,7 @@ body:has(#homeView:not([hidden]),#fractionsView:not([hidden])) .btn{border-color
   <p class="lesson-description" id="lessonDescription"></p>
   <h2 class="resource-heading">Как освоить навык?</h2>
   <div class="resource-grid" id="resourceGrid"></div>
-  <p class="lesson-footnote">Помнишь способ? Попробуй 15 примеров. Если пока трудно, начни с карточек.</p>
+  <p class="lesson-footnote">Помнишь способ? Попробуй 15 примеров. Забыл порядок действий? Загляни в шпаргалку.</p>
 </section>
 
 <section id="activityView" class="view" hidden>
@@ -289,7 +289,7 @@ const all=new Map(lessons.map(l=>[String(l.id),l]));all.set('review',review);
 const names={
 video:{tag:'ОБЪЯСНЕНИЕ',title:'Видеоурок',symbol:'▷',desc:'Видео добавим сюда, когда оно будет готово.',ready:false},
 trainer:{tag:'ПРАКТИКА',title:'Тренажёр',symbol:'✎',desc:'15 примеров с подсказками и проверкой.',ready:true},
-guide:{tag:'ЧИТАЙ И РАЗБИРАЙСЯ',title:'Карточки с объяснениями',symbol:'▤',desc:'Математические схемы и короткие пояснения шаг за шагом. Можно листать в своём темпе.',ready:true},
+guide:{tag:'БЫСТРО ПОВТОРИТЬ',title:'Шпаргалка',symbol:'▤',desc:'Короткое правило и пример на одной карточке.',ready:true},
 relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Продолжи ряд чисел в кружках, и цифра оживёт.',url:'./ozhivlenie_tsifr.html?v=mk-1212',ready:true},
 game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html?v=mk-1212',ready:true},
 delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html?v=mk-1212',ready:true},
@@ -310,9 +310,7 @@ function activities(lesson){
   :lesson.id===8?base+'7_urok.html'
   :lesson.id===9?base+'8_urok.html'
   :base+lesson.id+'_urok.html';
- const guideUrl=(lesson.id===6||lesson.id===7)
-   ? './lesson-'+lesson.id+'-guide.html'+(lesson.id===7?'?v=e2bc3e86':'')
-   : './lesson-cards.html?lesson='+lesson.id+([4,5].includes(lesson.id)?'&v=two-1215':'');
+ const guideUrl='./lesson-cards.html?lesson='+lesson.id+'&v=quick1';
  const arr=[
    {key:'video',...video},
    {key:'guide',...names.guide,url:guideUrl},
@@ -328,7 +326,7 @@ function makeLessonCard(lesson){
  const n=String(lesson.id).padStart(2,'0');
  button.innerHTML='<span class="lesson-number">'+n+'</span><span class="lesson-info"><strong></strong><small></small></span><span class="chevron" aria-hidden="true">→</span>';
  button.querySelector('strong').textContent=lesson.title;
- const desc=lesson.id===1?'Видео · Карточки · Тренажёр · Разминка · Игра':lesson.id===6?'Видео · Карточки · Тренажёр · Игра':'Видео · Карточки · Тренажёр';
+ const desc=lesson.id===1?'Видео · Шпаргалка · Тренажёр · Разминка · Игра':lesson.id===6?'Видео · Шпаргалка · Тренажёр · Игра':'Видео · Шпаргалка · Тренажёр';
  const examples=['','6 × 7. Как найти ответ, если он забылся?','23 × 3. В каждом столбце получается одна цифра.','16 × 4. Что делать с двумя десятками из 24?','23 × 24. Откуда ноль во второй строке?','123 × 24. Пишем две строки и складываем.','24 : 6. Куда записать ответ?','56 : 4. Как снести следующую цифру?','29 : 4. Сколько останется?','235 : 24. Как подобрать цифру?'];
  const info=button.querySelector('small');info.textContent=examples[lesson.id];
  const formats=document.createElement('small');formats.textContent=desc;info.after(formats);
