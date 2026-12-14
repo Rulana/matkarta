@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/matkarta-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./icons/matkarta-16.png">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#225d6f"><meta name="description" content="МатКарта: математические тренажёры, микс уроков и игры. Собери свою математику.">
+<meta name="theme-color" content="#225d6f"><meta name="description" content="МатКарта. Курс «Дроби» для 5 класса и дополнительный раздел для повторения умножения и деления.">
 <title>МатКарта — собери свою математику</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/matkarta-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -94,19 +94,78 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
 
 .lesson-video{display:block;width:100%;aspect-ratio:16/9;max-height:80dvh;object-fit:contain;background:#142b31;border:1px solid #dee8e5;border-radius:20px;box-shadow:var(--shadow)}
 @media(max-width:490px){.lesson-video{border-radius:13px}}
+
+/* Главная курса. Дополнительные занятия доступны по отдельной ссылке. */
+body:has(#homeView:not([hidden])){background:#f8f7f3;color:#292143;min-height:100vh}
+body:has(#homeView:not([hidden])) .btn{border-color:#d6cee7;color:#49318c}
+.course-intro,.review-entry{border-radius:26px;display:grid;align-items:center;gap:32px}
+.course-intro{background:#49318c;color:white;padding:clamp(28px,5vw,56px);grid-template-columns:1fr 31%;margin-bottom:22px}
+.course-kicker{display:block;font-size:12px;line-height:1.45;font-weight:800;letter-spacing:.105em;text-transform:uppercase;margin:0;color:#694ca5}
+.course-intro .course-kicker{color:#ffdc68}
+.course-intro h1{font-size:clamp(46px,6.6vw,76px);letter-spacing:-.05em;line-height:1.15;margin:12px 0 17px}
+.course-note{color:#f3eefc;font-size:clamp(16px,1.8vw,19px);line-height:1.55;margin:0;max-width:49ch}
+.quarters{width:100%;height:auto}
+.review-entry{background:white;border:1px solid #e1ddec;padding:32px 38px;grid-template-columns:auto 1fr auto;box-shadow:0 6px 22px #29145208}
+.review-entry:hover{border-color:#8066b5;box-shadow:0 8px 26px #49318c16}
+.entry-text strong{display:block;font-size:clamp(22px,3vw,32px);line-height:1.15;letter-spacing:-.035em;margin:7px 0 9px}
+.entry-text>span:last-child{color:#5d566f}
+.calc-signs,.entry-arrow{display:grid;place-items:center;color:#49318c;font-weight:750}
+.calc-signs{width:92px;height:92px;font-size:33px;background:#f0ebfb;border-radius:22px}
+.entry-arrow{font-size:26px;width:50px;height:50px;border-radius:50%;background:#f5ca45;color:#352069}
+@media(max-width:680px){
+ .course-intro,.review-entry{padding:24px;gap:14px;border-radius:22px}
+ .course-intro{display:block;position:relative;margin-bottom:16px}
+ .course-intro .course-kicker{max-width:60%;font-size:10px}
+ .quarters{width:29%;position:absolute;right:17px;top:24px;max-width:133px}
+ .course-intro h1{margin-top:9px;margin-bottom:20px}
+ .review-entry{grid-template-columns:1fr auto;gap:8px}
+ .calc-signs{display:none}.entry-arrow{width:38px;height:38px;font-size:22px}
+ .entry-text .course-kicker{font-size:10px;letter-spacing:.06em}
+ .entry-text>span:last-child{font-size:14px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="#home" aria-label="МатКарта — к списку уроков"><img src="./icons/matkarta-192.png" width="53" height="53" alt=""><span><strong>МатКарта</strong><small>Собери свою математику</small></span></a>
+  <a class="brand" href="#home" aria-label="МатКарта — на главную"><img src="./icons/matkarta-192.png" width="53" height="53" alt=""><span><strong>МатКарта</strong><small>Собери свою математику</small></span></a>
   <button id="installBtn" class="btn" type="button">Установить МатКарту</button>
 </header>
 
 <main>
 <section id="homeView" class="view">
+  <div class="course-intro">
+    <div>
+      <p class="course-kicker">Основной курс · 5 класс</p>
+      <h1>Дроби</h1>
+      <p class="course-note">Здесь появятся уроки о дробях и делимости чисел. Разберём простые и составные числа, разложение на простые множители, НОД и НОК.</p>
+    </div>
+    <svg class="quarters" viewBox="0 0 300 200" role="img" aria-label="Три четверти. Закрашены три из четырёх равных частей круга.">
+      <g fill="#F5CA45" stroke="#49318C" stroke-width="5" stroke-linejoin="round">
+        <path d="M101 100 V16 A84 84 0 0 0 17 100Z"/>
+        <path d="M101 100 H17 A84 84 0 0 0 101 184Z"/>
+        <path d="M101 100 V184 A84 84 0 0 0 185 100Z"/>
+        <path d="M101 100 H185 A84 84 0 0 0 101 16Z" fill="#ffffff" fill-opacity=".16"/>
+      </g>
+      <g fill="white" text-anchor="middle" font-size="56" font-weight="750">
+        <text x="250" y="84">3</text><text x="250" y="157">4</text>
+      </g>
+      <path d="M218 100 H282" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <a class="review-entry" href="#calculations">
+    <span class="calc-signs" aria-hidden="true">× ÷</span>
+    <span class="entry-text"><span class="course-kicker">Дополнительный раздел</span>
+      <strong>Повторение вычислений</strong>
+      <span>Забыл, как умножать или делить? Выбери нужный урок.</span>
+    </span>
+    <span class="entry-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+<section id="calculationsView" class="view" hidden>
+  <a class="detail-back" href="#home">← На главную</a>
   <div class="welcome">
-    <div><p class="overline">МАТКАРТА</p><h1>Дроби · Раздел 1. Вычисления</h1><p>Здесь ты повторишь умножение и деление, которые понадобятся в работе с дробями.</p></div>
+    <div><p class="overline">ДОПОЛНИТЕЛЬНЫЙ РАЗДЕЛ</p><h1>Повторение вычислений</h1><p>Начни с того, что хочешь вспомнить. Проходить все уроки по порядку необязательно.</p></div>
     <div class="welcome-mark" aria-hidden="true">×</div>
   </div>
   <section class="lesson-section" aria-labelledby="multiplicationTitle">
@@ -118,14 +177,14 @@ dialog{border:0;padding:0;width:min(920px,99vw);max-height:100dvh;border-radius:
     <div class="lesson-grid" id="divisionLessons"></div>
   </section>
   <section class="lesson-section" aria-labelledby="reviewTitle">
-    <div class="section-heading"><h2 id="reviewTitle">После уроков</h2><small>Повторение раздела</small></div>
+    <div class="section-heading"><h2 id="reviewTitle">Смешанная практика</h2><small>Умножение и деление</small></div>
     <button class="review-card" id="reviewCard" type="button"><span class="review-logo">✳</span><span><strong>Микс уроков</strong><small>Смешанные задания по вычислениям</small></span><span class="chevron" aria-hidden="true">→</span></button>
   </section>
   <p class="site-foot">Игры и разминки — для удовольствия и практики, без давления и оценок.</p>
 </section>
 
 <section id="lessonView" class="view" hidden>
-  <a class="detail-back" href="#home">← Все уроки</a>
+  <a class="detail-back" href="#calculations">← К повторению вычислений</a>
   <p class="breadcrumb" id="lessonBreadcrumb"></p>
   <h1 class="lesson-title" id="lessonTitle"></h1>
   <p class="lesson-description" id="lessonDescription"></p>
@@ -175,7 +234,7 @@ guide:{tag:'ЧИТАЙ И РАЗБИРАЙСЯ',title:'Карточки с об�
 relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Продолжи ряд чисел в кружках, и цифра оживёт.',url:'./ozhivlenie_tsifr.html?v=mk-1212',ready:true},
 game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html?v=mk-1212',ready:true},
 delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html?v=mk-1212',ready:true},
-mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Начать микс',symbol:'✳',desc:'15 примеров из разных уроков.',url:base+'mixed_section1.html?v=mul-1213',ready:true}
+mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Начать микс',symbol:'✳',desc:'15 примеров из разных уроков.',url:base+'mixed_section1.html?v=sections-1215',ready:true}
 };
 function activities(lesson){
  if(lesson.id==='review')return [{key:'mix',...names.mix}];
@@ -239,8 +298,8 @@ function resetFrame(){
  if(lastFrameUrl){byId('activityFrame').removeAttribute('src');lastFrameUrl='';}
 }
 function showPage(name){
- ['homeView','lessonView','activityView'].forEach(id=>byId(id).hidden=(id!==name));
- document.title=(name==='homeView'?'МатКарта — собери свою математику':name==='lessonView'?byId('lessonTitle').textContent+' — МатКарта':byId('activityTitle').textContent+' — МатКарта');
+ ['homeView','calculationsView','lessonView','activityView'].forEach(id=>byId(id).hidden=(id!==name));
+ document.title=(name==='homeView'?'МатКарта — Дроби':name==='calculationsView'?'Повторение вычислений — МатКарта':name==='lessonView'?byId('lessonTitle').textContent+' — МатКарта':byId('activityTitle').textContent+' — МатКарта');
  window.scrollTo(0,0);
 }
 function showLesson(lesson){
@@ -273,6 +332,7 @@ function showActivity(lesson,key){
 }
 function route(){
  const parts=decodeURIComponent((location.hash||'#home').slice(1)).split('/').filter(Boolean);
+ if(parts[0]==='calculations'){resetFrame();showPage('calculationsView');return;}
  const isReview=parts[0]==='review';
  const lesson=isReview?review:(parts[0]==='lesson'?all.get(parts[1]):null);
  if(!lesson){resetFrame();showPage('homeView');return;}
