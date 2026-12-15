@@ -12,7 +12,7 @@ self.addEventListener('fetch',event=>{
  if(!pathname.startsWith(ownRoot))return;
  // Stream MP4 media directly: do not cache partial HTTP Range responses.
  if(req.headers.has('range')||pathname.endsWith('.mp4'))return;
- // Always fetch the current lesson trainers and reading cards before trying the offline copy.
- if(pathname.startsWith(ownRoot+'practice/')||pathname===ownRoot||pathname===ownRoot+'index.html'||(pathname===ownRoot+'lesson-5-trainer.html'||pathname===ownRoot+'lesson-6-trainer.html'||pathname===ownRoot+'lesson-7-trainer.html'||pathname===ownRoot+'lesson-6-guide.html'||pathname===ownRoot+'lesson-7-guide.html'||pathname===ownRoot+'lesson-cards.html')){event.respondWith(fetch(req).then(response=>{if(response.ok){const clone=response.clone();caches.open(CACHE).then(cache=>cache.put(req,clone));}return response;}).catch(()=>caches.match(req)));return;}
+ // Get the latest lesson materials and the fraction game before trying the offline copy.
+ if(pathname===ownRoot+'sladkaya-dolya.html'||pathname.startsWith(ownRoot+'practice/')||pathname===ownRoot||pathname===ownRoot+'index.html'||(pathname===ownRoot+'lesson-5-trainer.html'||pathname===ownRoot+'lesson-6-trainer.html'||pathname===ownRoot+'lesson-7-trainer.html'||pathname===ownRoot+'lesson-6-guide.html'||pathname===ownRoot+'lesson-7-guide.html'||pathname===ownRoot+'lesson-cards.html')){event.respondWith(fetch(req).then(response=>{if(response.ok){const clone=response.clone();caches.open(CACHE).then(cache=>cache.put(req,clone));}return response;}).catch(()=>caches.match(req)));return;}
  event.respondWith(caches.match(req).then(existing=>existing||fetch(req).then(response=>{if(response.ok){const clone=response.clone();caches.open(CACHE).then(cache=>cache.put(req,clone));}return response;})));
 });
