@@ -592,7 +592,7 @@ function startTrainers(mount,styles,logoSrc){
     section?.classList.toggle('practice-active',!!id);
     document.body.classList.toggle('preparation-training',!!id);
     if(dialog.open)dialog.close();
-    if(!solo&&(!onPage||parts[1]==='vstrecha-na-ostanovke'))return;
+    if(!solo&&(!onPage||parts[1]==='vstrecha-na-ostanovke'||parts[1]==='sad-svetlyachkov'))return;
     if(id){
       document.title=`${E.byId[id].title} · МатКарта`;
       r=P.openRun(id)||P.begin(id);
