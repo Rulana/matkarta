@@ -69,11 +69,6 @@ dialog::backdrop{background:#1407289c;backdrop-filter:blur(4px)}
 h2{font-size:clamp(28px,6.5vw,39px);margin:0 auto 14px}
 dialog p{text-align:left;color:#fff4ed;font-size:16px;font-weight:700;line-height:1.4}
 dialog b{color:#ffdd77}
-#entry{width:min(375px,95vw)}
-.equation{font-size:29px;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 0}
-input{width:2.1em;height:2.1em;padding:0;background:#251139;color:#ffeba5;border:1.5px solid #b593ae;border-radius:13px;font-size:inherit;caret-color:#ffdc83}
-input:focus{outline:none;border-color:#ffe299;box-shadow:0 0 0 2px #ffc16680}
-#check{min-height:44px;margin:5px auto 10px;font-size:16px;display:grid;align-content:center}
 #garden{width:min(620px,95vw);padding:24px 18px}
 #count{margin:-5px 0 12px;color:#f2dfff}
 #grove{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -99,7 +94,7 @@ input:focus{outline:none;border-color:#ffe299;box-shadow:0 0 0 2px #ffc16680}
  #grove{grid-template-columns:repeat(3,1fr)}
  dialog{padding:26px 15px 20px}
 }
-@media(max-width:365px){#choice button{padding:0 11px;font-size:14px}#message.note{font-size:14px}.equation{gap:6px;font-size:26px}#formula{font-size:19px}}
+@media(max-width:365px){#choice button{padding:0 11px;font-size:14px}#message.note{font-size:14px}#formula{font-size:19px}}
 @media(max-height:630px){header{top:5px}h1{min-height:44px}#formula{margin-top:0}footer{bottom:0}#message{margin-bottom:5px;font-size:15px}.flat{margin-top:1px}#message.note{padding:4px 10px;font-size:14px}.major,.minor{min-height:45px}}
 @media(max-height:495px) and (min-width:565px){
  #app{min-height:352px}
@@ -124,8 +119,39 @@ input:focus{outline:none;border-color:#ffe299;box-shadow:0 0 0 2px #ffc16680}
 
 @media (max-width:740px) and (min-height:496px){#message{font-size:clamp(15px,4vw,18px)}}
 @media (max-height:495px) and (min-width:565px){#message{max-width:100%;line-height:1.15}#formula{min-height:30px;font-size:16px;gap:.18em}#formula .start{font-size:14px}}
-@media (max-height:660px){#entry{margin-block:12px auto}}
-@media (pointer:coarse){#entry{margin-block:min(12vh,80px) auto}}
+/* Ввод прямо на двух новых ветках */
+#pair{margin:0}
+input.bud{appearance:none;-webkit-appearance:none;padding:0;line-height:normal;caret-color:#ffe9ad;cursor:text;outline:none;border:2px solid #ffe4a8;background:radial-gradient(ellipse at 40% 15%,#855d99,#37174d 85%);box-shadow:0 2px 6px #1c052788,inset 0 0 9px #efb6ff66}
+input.bud::placeholder{color:#fff3d4;opacity:.76}
+input.bud.active{color:#fffaea;border-color:#fff7c0;box-shadow:0 0 0 2px #996020,0 0 0 4px #ffda7c,0 0 20px 5px #ffb638b3,inset 0 0 14px #ffa13e88}
+input.bud.active:focus::placeholder{opacity:.42}
+input.bud::selection{background:#a262a7;color:white}
+.writing #message{margin:0 0 7px;font-size:clamp(15px,2.1vh,18px);line-height:1.2}
+.writing #message.note{padding:3px 12px}
+.writing #buds button:not(.source){filter:brightness(.77)}
+.writing .bud.source{color:#ffe28c;border-color:#ffe28c}
+#digits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:0 auto 10px;width:min(614px,100%)}
+#digits button{border:1px solid #dcb0fa9c;background:linear-gradient(#55306f,#321e50);box-shadow:0 2px 5px #21082766;color:#fff4db;font-size:22px;border-radius:15px;min-height:44px}
+#digits button[data-action]{color:#ffde88;font-size:20px}
+#digits button[data-action="erase"]{grid-column:12;grid-row:1}
+#editing{width:100%;max-width:640px}
+#editing .row button{min-width:125px;min-height:46px;font-size:17px}
+.writing footer{bottom:max(9px,env(safe-area-inset-bottom))}
+@media(max-width:740px),(max-height:495px){
+ #editing{max-width:354px}
+ #digits{gap:5px;margin-bottom:8px;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #digits button[data-action="erase"]{grid-column:6}
+ #digits button{font-size:20px}
+ #editing .row button{min-width:0;flex:1;min-height:44px;font-size:16px;padding:0 8px}
+ .writing #message{font-size:15px}
+}
+@media(max-height:495px) and (min-width:565px){
+ .writing footer{padding:0 6px}
+ #digits{gap:3px}
+ #digits button{border-radius:11px}
+ #editing .row button{font-size:15px;padding:0 3px}
+ .writing #message{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -136,6 +162,8 @@ input:focus{outline:none;border-color:#ffe299;box-shadow:0 0 0 2px #ffc16680}
 <symbol id="star" viewBox="0 0 24 24"><path d="M10 3c1 7 2 9 8 10-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-10Zm9-2v7m-3.5-3.5h7M19 18v4m-2-2h4"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11c9 0 9 11 0 11H9"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="erase" viewBox="0 0 24 24"><path d="M22 5H9L2 12l7 7h13zM12 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></symbol>
 <symbol id="tick" viewBox="0 0 24 24"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></symbol>
 <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 1 7M4 4v6h6"/></symbol>
 <symbol id="twig" viewBox="0 0 80 36"><path d="M78 20Q45 13 5 24M57 18Q44 16 42 5Q54 5 57 18M43 18Q35 30 25 28Q29 19 43 18M32 19Q20 11 10 14Q20 21 32 19" fill="none" stroke="currentColor"/><circle fill="currentColor" cx="4" cy="24" r="2"/><path d="M67 11q0-6-6-6 6 0 6-5 0 5 6 5-6 0-6 6" fill="currentColor"/></symbol>
@@ -143,7 +171,7 @@ input:focus{outline:none;border-color:#ffe299;box-shadow:0 0 0 2px #ffc16680}
 <main id="app">
 <div id="scene">
   <canvas id="wood" aria-hidden="true"></canvas><canvas id="light" aria-hidden="true"></canvas>
-  <div id="buds" role="group" aria-label="Дерево множителей"></div>
+  <form id="pair" autocomplete="off"><div id="buds" role="group" aria-label="Дерево множителей"></div></form>
 </div>
 <header>
   <button id="collection" class="glass" aria-label="Мой сад"><svg><use href="#sprout"/></svg><span>Мой сад</span></button>
@@ -161,6 +189,13 @@ input:focus{outline:none;border-color:#ffe299;box-shadow:0 0 0 2px #ffc16680}
     <button id="undo" class="flat"><svg><use href="#back"/></svg>Отменить</button>
     <button id="hint" class="flat"><svg><use href="#guide"/></svg>Подсказка</button>
   </div>
+  <div id="editing" hidden>
+    <div id="digits" role="group" aria-label="Цифры для ввода множителей"></div>
+    <div class="row">
+      <button type="button" class="minor" id="cancel"><svg><use href="#back"/></svg>Назад</button>
+      <button class="major" form="pair" id="confirm" type="submit"><svg><use href="#tick"/></svg>Готово</button>
+    </div>
+  </div>
   <div id="win" hidden>
     <div class="row"><button id="again" class="minor" aria-label="Повторить сияние" title="Повторить сияние"><svg><use href="#repeat"/></svg></button>
     <button id="next" class="major"><svg><use href="#sprout"/></svg><span>Следующее дерево</span></button></div>
@@ -168,24 +203,11 @@ input:focus{outline:none;border-color:#ffe299;box-shadow:0 0 0 2px #ffc16680}
   </div>
 </footer>
 </main>
-<dialog id="entry" aria-labelledby="entryTitle">
-<form id="pair" autocomplete="off">
-  <button type="button" class="x" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
-  <h2 id="entryTitle">Два множителя</h2>
-  <div class="equation"><span id="parentNum"></span> =
-    <input id="a" aria-label="Первый множитель" inputmode="numeric" enterkeyhint="next" maxlength="2" autofocus>
-    <span>×</span>
-    <input id="b" aria-label="Второй множитель" inputmode="numeric" enterkeyhint="done" maxlength="2">
-  </div>
-  <div id="check" role="status"></div>
-  <div class="row"><button class="major" type="submit"><svg><use href="#tick"/></svg>Готово</button></div>
-</form>
-</dialog>
 <dialog id="rules" aria-labelledby="helpTitle">
   <button class="x" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   <h2 id="helpTitle">Как играть</h2>
   <p>Выбери число на дереве. Золотой ободок покажет, какое число сейчас выбрано.</p>
-  <p><b>Разложить</b> — введи два числа больше 1, которые при умножении дают выбранное число. Например, 12 = 3 × 4 или 12 = 2 × 6.</p>
+  <p><b>Разложить</b> — впиши в два кружочка на ветках числа больше 1. Их произведение должно равняться выбранному числу. Нажми «Готово». Например, 12 = 3 × 4 или 12 = 2 × 6.</p>
   <p><b>Простое число</b> — отметь число, которое делится без остатка только на 1 и на себя. Если оно встречается дважды, отметь оба огонька.</p>
   <p>Когда зажгутся все кончики веток, дерево расцветёт и выпустит светлячков.</p>
   <button class="major" id="got">Понятно</button>
@@ -225,10 +247,24 @@ function readTree(number,steps=[]){
   const open=ends.filter(t=>!t.mark);
   return {number,root,nodes,ends,open,done:open.length===0,depth:Math.max(...nodes.map(t=>t.depth))};
 }
+// Две пустые ветки существуют только во время ввода. Ход сохраняется
+// после проверки произведения, поэтому отмена не меняет дерево и сад.
+function previewSplit(tree,steps,id){
+  const copy=readTree(tree.number,steps);
+  const target=copy.open.find(item=>item.id===id);
+  if(!target)return null;
+  const depth=target.depth+1;
+  target.children=[0,1].map(i=>({id:id+i,depth,slot:i}));
+  copy.nodes.push(...target.children);
+  copy.ends=copy.ends.flatMap(n=>n===target?target.children:[n]);
+  copy.depth=Math.max(copy.depth,depth);
+  copy.editing=id;
+  return copy;
+}
 function pairError(n,a,b){
-  if(a===''||b==='')return 'Заполни оба окошка.';
-  if(!/^[1-9][0-9]?$/.test(a)||!/^[1-9][0-9]?$/.test(b)||+a<2||+b<2)return 'Нужны два целых числа больше 1.';
-  return a*b===n?'':a+' × '+b+' = '+(a*b)+'. Попробуй получить '+n+'.';
+  if(a===''||b==='')return 'Заполни оба кружочка.';
+  if(!/^[1-9][0-9]?$/.test(a)||!/^[1-9][0-9]?$/.test(b)||+a<2||+b<2)return 'Оба числа должны быть больше 1.';
+  return a*b===n?'':a+' × '+b+' = '+(a*b)+'. Нужно '+n+'.';
 }
 function tip(n){
   const k=divisor(n);
@@ -278,7 +314,9 @@ function positions(tree,w,h,thumb=false){
   const n=tree.ends.length,d=tree.depth,cx=w/2;
   const ground=h*(thumb?.95:land?.75:w/h<.9?.737:.756);
   const top=thumb?h*.20:land?Math.max(63,h*.16):Math.max(h*.215,h<631?115:h<750?135:152);
-  const bottom=thumb?h*.75:land?h*.69:Math.min(ground-h*.107,h-174);
+  const writing=!!tree.editing;
+  const reserve=writing&&w<=740?218:174;
+  const bottom=thumb?h*.75:land?h*.69:Math.min(ground-h*.107,h-reserve);
   const y0=d?bottom:mix(top,ground,.46);
   const gap=d?Math.min((bottom-top)/d,h*(thumb?.26:d===2?.176:.205)):0;
   const span=thumb?w*.7:Math.min(w-62,Math.max(52*(n-1),Math.min(w*(n===2?.49:n===3?.61:.75),h*(n===2?.37:n===3?.61:.75),760)));
@@ -286,14 +324,22 @@ function positions(tree,w,h,thumb=false){
   const large=thumb?0:Math.min(84,w*.174,h*.092);
   const dia=d?Math.max(44,Math.min(large,step-10,gap*1.1)):Math.max(70,Math.min(w*.24,h*.135,124));
   const map={};
+  // При вводе сохраняем крупные поля даже у длинных цепочек.
+  // Между кружками оставляем зазор под ободок фокуса.
+  const dense=writing&&(gap<44||step<52);
+  const widths=tree.ends.map(n=>dense&&n.slot===undefined?.76:1);
+  const centers=[];
+  widths.forEach((v,i)=>centers.push(i?centers[i-1]+(v+widths[i-1])/2:0));
+  const run=centers[n-1]||1;
   function scan(node,first){
     let last=first;
     if(node.children){
       const middle=scan(node.children[0],first);
       last=scan(node.children[1],middle+1);
     }
-    const x=cx+((first+last)/2-(n-1)/2)*step;
-    map[node.id]={x,y:y0-node.depth*gap,size:thumb?10:node.children?Math.max(30,dia*.72):dia};
+    const x=dense?cx+((centers[first]+centers[last])/(2*run)-.5)*span:cx+((first+last)/2-(n-1)/2)*step;
+    const compact=node.children?24:Math.min(36,Math.max(28,gap-2));
+    map[node.id]={x,y:y0-node.depth*gap,size:thumb?10:dense?(node.slot===undefined?compact:44):node.children?Math.max(30,dia*.72):dia};
     return last;
   }
   scan(tree.root,0);
@@ -597,7 +643,7 @@ function thumbnail(canvas,t){
 }
 
 const book=getStore();
-let tree, steps, selected;
+let tree, steps, selected, draft=null, fields=[], active=0;
 function message(s,note=false){
   $('message').textContent=s;
   $('message').classList.toggle('note',note);
@@ -639,11 +685,15 @@ function remaining(){
   return NUMBERS.filter(n=>!book.load(n).past);
 }
 function show(id,move=true){
+  draft=null;fields=[];
+  $('app').classList.toggle('writing',false);
+  $('editing').hidden=true;
   const area=$('buds');
   area.classList.toggle('bloom',tree.done);
   area.replaceChildren();
   tree.nodes.forEach(node=>{
     const button=document.createElement('button');
+    button.type='button';
     button.className='bud'+(node.children?' parent':node.mark?' marked':'');
     button.textContent=node.n;
     button.dataset.key=node.id;
@@ -687,31 +737,108 @@ $('undo').onclick=()=>{
   show(id);
 };
 $('hint').onclick=()=>{if(selected)message(tip(selected.n),true)};
-$('fork').onclick=()=>{
-  if(!selected)return;
-  $('parentNum').textContent=selected.n;
-  $('pair').reset();
-  $('check').textContent='Впиши два числа больше 1.';
-  $('entry').showModal();$('a').focus();
-};
-$('a').onkeydown=e=>{
-  if(e.key==='Enter'){e.preventDefault();$('b').focus()}
-};
-for(const input of [$('a'),$('b')]){
-  input.onfocus=()=>input.select();
-  input.oninput=()=>{$('check').textContent='Впиши два числа больше 1.'};
+function promptPair(){
+  message('Впиши множители числа '+selected.n+' в кружочки.');
 }
-$('pair').onsubmit=e=>{
-  e.preventDefault();
-  const a=$('a').value.trim(),b=$('b').value.trim();
-  const msg=pairError(selected.n,a,b);
-  if(msg){
-    $('check').textContent=divisor(selected.n)||!a||!b?msg:'У числа '+selected.n+' только два делителя, 1 и '+selected.n+'. Закрой окошко и отметь его как простое.';
-    if(!a||!b)$(a?'b':'a').focus();
+function activate(i,select=false){
+  active=i;
+  fields.forEach((input,j)=>input.classList.toggle('active',i===j));
+  if(document.activeElement!==fields[i])fields[i].focus({preventScroll:true});
+  if(select)fields[i].select();
+}
+function cancelEntry(){
+  if(!draft)return;
+  show(selected.id);
+  $('fork').focus({preventScroll:true});
+}
+function submitPair(){
+  if(!draft)return;
+  const [a,b]=fields.map(field=>field.value.trim());
+  const error=pairError(selected.n,a,b);
+  if(error){
+    if(a&&b&&!divisor(selected.n)){
+      const n=selected.n;
+      cancelEntry();message(n+' делится только на 1 и на себя. Отметь его как простое.',true);
+      return;
+    }
+    message(error,true);
+    if(!a||!b)activate(a?1:0);
+    else activate(+a<2||!Number.isInteger(+a)||selected.n%Number(a)!==0?0:1,true);
     return;
   }
-  $('entry').close();play([selected.id,Number(a),Number(b)]);
+  play([selected.id,Number(a),Number(b)]);
+  $('buds').children[tree.nodes.indexOf(selected)]?.focus({preventScroll:true});
+}
+function makeField(node){
+  const input=document.createElement('input'),i=node.slot;
+  input.type='text';input.inputMode='none';input.maxLength=2;
+  input.autocomplete='off';input.spellcheck=false;input.placeholder='?';
+  input.className='bud';input.dataset.key=node.id;
+  input.setAttribute('aria-label',i?'Второй множитель':'Первый множитель');
+  input.setAttribute('aria-describedby','message');
+  input.onfocus=()=>{active=i;fields.forEach((el,k)=>el.classList.toggle('active',i===k))};
+  input.onclick=()=>activate(i,true);
+  input.oninput=()=>{input.value=input.value.replace(/\D/g,'').slice(0,2);promptPair()};
+  input.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();cancelEntry()}
+    else if(e.key==='Enter'){
+      e.preventDefault();
+      if(i===0&&!fields[1].value)activate(1);
+      else submitPair();
+    }else if(e.key==='Backspace'&&i===1&&!input.value){
+      e.preventDefault();activate(0);
+    }
+  };
+  return input;
+}
+$('fork').onclick=()=>{
+  if(!selected||draft)return;
+  draft=previewSplit(tree,steps,selected.id);
+  const area=$('buds');
+  for(const node of area.children){
+    node.disabled=true;
+    if(node.dataset.key===selected.id)node.className='bud parent source';
+  }
+  fields=draft.nodes.slice(-2).map(makeField);
+  area.append(...fields);
+  $('choice').hidden=$('extras').hidden=true;
+  $('editing').hidden=false;
+  $('app').classList.toggle('writing',true);
+  promptPair();
+  drawScene(draft);
+  activate(0);
 };
+$('cancel').onclick=cancelEntry;
+$('pair').onsubmit=e=>{e.preventDefault();submitPair()};
+function keyPress(key){
+  if(!draft)return;
+  if(key==='swap'){activate(1-active,true);return}
+  if(key==='erase'&&active===1&&!fields[1].value){activate(0);return}
+  const input=fields[active];
+  const replace=input.selectionStart!==input.selectionEnd;
+  const old=replace?'':input.value;
+  if(key==='erase')input.value=old.slice(0,-1);
+  else if(old.length<2)input.value=old+key;
+  else input.value=key;
+  promptPair();
+  // Для 30 после 1 можно дописать 0 или 5, после 3 сразу вводим второй множитель.
+  const advance=key!=='erase'&&!active&&!fields[1].value&&
+    (input.value.length===2||Number(input.value)*10>selected.n/2);
+  activate(advance?1:active);
+}
+for(const key of ['1','2','3','4','5','erase','6','7','8','9','0','swap']){
+  const b=document.createElement('button');
+  b.type='button';
+  if(key==='swap'||key==='erase'){
+    b.dataset.action=key;
+    b.setAttribute('aria-label',key==='erase'?'Стереть цифру':'Перейти в другой кружок');
+    b.innerHTML='<svg aria-hidden="true"><use href="#'+key+'"/></svg>';
+  }else b.textContent=key;
+  b.onmousedown=e=>e.preventDefault();
+  b.onclick=()=>keyPress(key);
+  $('digits').append(b);
+}
+
 $('help').onclick=()=>$('rules').showModal();
 $('got').onclick=()=>$('rules').close();
 for(const modal of document.querySelectorAll('dialog')){
@@ -722,7 +849,7 @@ for(const modal of document.querySelectorAll('dialog')){
     if(e.clientX<d.left||e.clientX>d.right||e.clientY<d.top||e.clientY>d.bottom)modal.close();
   };
 }
-$('again').onclick=()=>drawScene(tree,false);
+$('again').onclick=()=>drawScene(draft||tree,false);
 $('retry').onclick=()=>start(tree.number,true);
 $('next').onclick=()=>{
   const idx=NUMBERS.indexOf(tree.number);
@@ -753,8 +880,8 @@ function garden(){
 }
 $('collection').onclick=garden;
 start(book.first());
-new ResizeObserver(()=>drawScene(tree,false)).observe($('scene'));
-reduced.addEventListener('change',()=>drawScene(tree,false));
+new ResizeObserver(()=>drawScene(draft||tree,false)).observe($('scene'));
+reduced.addEventListener('change',()=>drawScene(draft||tree,false));
 
 
 })();
