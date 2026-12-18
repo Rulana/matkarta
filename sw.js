@@ -1,7 +1,7 @@
 /* МатКарта: offline cache only for app shell and packaged games.
    Lesson screens and practice use a network-first strategy. */
-const CACHE='matkarta-shell-v28';
-const FILES=['./','./index.html','./manifest.webmanifest','./icons/matkarta-16.png','./icons/matkarta-32.png','./icons/matkarta-48.png','./skill-progress.js','./practice/podgotovka.js?v=work-12','./icons/matkarta-192.png','./icons/matkarta-512.png','./icons/matkarta-maskable-512.png','./icons/matkarta-180.png','./game-tour.css','./game-tour.js','./gorod-masterov.html','./sluzhba-dostavki.html','./ozhivlenie_tsifr.html'];
+const CACHE='matkarta-shell-v29';
+const FILES=['./','./index.html','./manifest.webmanifest','./icons/matkarta-16.png','./icons/matkarta-32.png','./icons/matkarta-48.png','./skill-progress.js','./practice/podgotovka.js?v=lessons-1','./practice/rules-2510.png','./practice/rules-2510.pdf','./icons/matkarta-192.png','./icons/matkarta-512.png','./icons/matkarta-maskable-512.png','./icons/matkarta-180.png','./game-tour.css','./game-tour.js','./gorod-masterov.html','./sluzhba-dostavki.html','./ozhivlenie_tsifr.html'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('matkarta-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

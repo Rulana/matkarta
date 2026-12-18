@@ -590,12 +590,19 @@ function startTrainers(mount,styles,logoSrc){
   const {pictures,icon}=createDrawings();
   const solo=mount.hasAttribute('data-standalone');
   const root=mount.attachShadow({mode:'open'});
-  root.innerHTML=`<style>${styles}</style><div class="page ${solo?'solo':'inside'}"></div><dialog aria-labelledby="modalHeading"></dialog>`;
+  root.innerHTML=`<style>${styles}
+.material h1{text-align:center;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;text-wrap:balance}
+.material .summary-actions{margin-top:22px}
+.sheet{display:block;width:min(100%,440px);margin:auto;border-radius:16px}
+.rule{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.rule h2{color:var(--violet);font-size:1.25rem}
+.rule strong{display:block;margin-top:8px;background:#fff6da;padding:9px 14px;border-radius:12px}
+</style><div class="page ${solo?'solo':'inside'}"></div><dialog aria-labelledby="modalHeading"></dialog>`;
   const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
   const page=$('.page'), dialog=$('dialog');
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const name=()=>esc(P.name||'Гость');
-  const back=`<a href="#preparation" class="back">${icon('grid',17)}Все тренажёры</a>`;
+  const back=`<a href="#preparation" class="back">${icon('grid',17)}Все уроки</a>`;
   const user=()=>`<button class="profile" data-do="profile" aria-label="Сменить имя. Сейчас ${name()}">${icon('user',19)}<span>${name()}</span>${icon('edit',14)}</button>`;
   const brand=()=>`<div class="brand"><img width="44" height="44" src="${logoSrc}" alt="">МатКарта</div>`;
   const note=()=>P.temporary?'<p class="storage">Браузер не сохраняет результаты. Они доступны, пока открыта эта страница.</p>':'';
@@ -608,12 +615,47 @@ function startTrainers(mount,styles,logoSrc){
     const status=pending?(tr.review?'Повторение':`Продолжить · ${tr.i+1}/15`):solved?'Пройдено':data.last?`Сразу ${data.last.first}/15`:'';
     return {pending,solved,status};
   }
+  const sheets={
+    'rules-39':[
+      ['3','Сложи цифры числа. Если сумма делится на 3, то и число делится на 3.','123 → 1 + 2 + 3 = 6'],
+      ['9','Если сумма цифр делится на 9, то и число делится на 9.','234 → 2 + 3 + 4 = 9']],
+    primes:[
+      ['Простое число','У него ровно два натуральных делителя — 1 и само число.','У 7 делители 1 и 7.'],
+      ['Составное число','У него больше двух натуральных делителей.','У 6 делители 1, 2, 3 и 6.'],
+      ['Единица','1 не относится ни к простым, ни к составным числам.']],
+    factors:[
+      ['Раздели','Выбери простой делитель числа и запиши его.','60 : 2 = 30'],
+      ['Продолжай до 1','Каждый раз дели полученное число на простой делитель.','30 : 2 = 15 → 15 : 3 = 5 → 5 : 5 = 1'],
+      ['Запиши произведение','Используй все записанные делители, включая повторы.','60 = 2 · 2 · 3 · 5']],
+    gcd:[
+      ['Разложи оба числа','Запиши каждое число в виде произведения простых множителей.','12 = 2 · 2 · 3<br>18 = 2 · 3 · 3'],
+      ['Найди пары','Соедини одинаковые множители из разных строк. Каждый используй один раз.','Пары есть у одной двойки и одной тройки.'],
+      ['Перемножь','Возьми по одному множителю из каждой пары. Если пар нет, НОД равен 1.','НОД(12, 18) = 2 · 3 = 6']],
+    lcm:[
+      ['Разложи оба числа','Запиши каждое число в виде произведения простых множителей.','12 = 2 · 2 · 3<br>18 = 2 · 3 · 3'],
+      ['Найди пары','Соедини одинаковые множители из разных строк. Каждый используй один раз.','Во второй строке без пары осталась одна тройка.'],
+      ['Перемножь','Возьми всю первую строку и добавь к произведению множители без пары из второй строки.','НОК(12, 18) = 2 · 2 · 3 · 3 = 36']]
+  };
+  function lesson(s,card){
+    const n=String(E.skills.indexOf(s)+1).padStart(2,'0');
+    const title=s.subtitle?s.title+' — '+s.subtitle:s.title;
+    const url=address(id)+'/lesson';
+    const {pending,solved}=info(s);
+    document.title=(card?'Карточка · ':'')+title+' · МатКарта';
+    const practice=`<a class="primary" href="${address(id)}">${icon('play',17)}${pending?'Продолжить тренажёр':solved?'Пройти тренажёр ещё раз':'Тренажёр'}</a>`;
+    const content=card?(id==='rules-2510'?`<img class="sheet" src="./practice/rules-2510.png" alt="Число делится на 2, если последняя цифра чётная, на 5 — если в конце 0 или 5, на 10 — если в конце 0."><a class="text-btn" download href="./practice/rules-2510.pdf">Скачать PDF</a>`:
+      `<h1>${title}</h1>`+sheets[id].map(([key,rule,example])=>`<section class="rule"><h2>${key}</h2><p>${rule}</p>${example?'<strong>'+example+'</strong>':''}</section>`).join('')):
+      `<h1>${title}</h1><p class="foot">Для зачёта реши все 15 заданий с первой попытки без подсказок.</p>`;
+    page.innerHTML=`<div class="lesson"><header class="task-head">${card?'<a class="back" href="'+url+'">← К уроку</a>':back}${user()}</header>
+    <article class="surface material"><div class="caption">Урок ${n} · ${card?'Карточка':'Подготовка к дробям'}</div>
+    ${content}<div class="summary-actions">${practice}${card?'':'<a class="secondary" href="'+url+'/card">Карточка</a>'}</div></article></div>`;
+  }
   function menu(){
     const count=E.skills.filter(s=>P.record(s.id).mastered).length;
     const selected=E.skills.find(s=>!P.record(s.id).mastered)?.id;
     const map=E.skills.map((s,i)=>{
       const {pending,solved,status}=info(s);
-      return `<a class="topic ${s.id===selected?'featured':''} ${solved?'mastered':''}" href="${address(s.id)}">
+      return `<a class="topic ${s.id===selected?'featured':''} ${solved?'mastered':''}" href="${address(s.id)}/lesson">
         <div class="step">${solved?`<span class="tick">${icon('done',16)}</span>`:`<span>${String(i+1).padStart(2,'0')}</span>`}${status?`<small>${status}</small>`:''}</div>
         <div class="topic-name"><h2>${s.mode==='rules'?'Признаки делимости <span class="by-what">на '+s.checks.join(', ')+'</span>':s.title}</h2>${s.subtitle?`<p>${s.subtitle}</p>`:''}</div>
         ${pictures[i]}
@@ -624,11 +666,11 @@ function startTrainers(mount,styles,logoSrc){
     page.innerHTML=`
       ${solo?`<header>${brand()}${user()}</header>`:''}
       <div class="menu-head">
-        <div>${solo?'<h1>Подготовка к дробям</h1>':'<h2 class="inner-title">Тренажёры</h2>'}
-        <p>В каждой серии 15 заданий. Для зачёта реши все с первой попытки без подсказок.</p></div>
+        <div>${solo?'<h1>Подготовка к дробям</h1>':'<h2 class="inner-title">Уроки</h2>'}
+        <p>В каждом уроке есть карточка с правилами и тренажёр.</p></div>
         <div class="head-controls">${solo?'':user()}${meter}</div>
       </div>
-      <nav class="topics" aria-label="Выбери тренажёр">${map}</nav>
+      <nav class="topics" aria-label="Выбери урок">${map}</nav>
       <a class="mix" href="${address('mix')}">
         <span class="mix-icon">${icon('mix',26)}</span>
         <div><h2>Микс заданий</h2><p>Все шесть тем в одной серии</p></div>
@@ -650,7 +692,9 @@ function startTrainers(mount,styles,logoSrc){
     document.body.classList.toggle('preparation-training',!!id);
     if(dialog.open)dialog.close();
     if(!solo&&(!onPage||parts[1]==='vstrecha-na-ostanovke'||parts[1]==='sad-svetlyachkov'))return;
-    if(id){
+    if(id && id!=='mix' && parts[2]==='lesson'){
+      r=null;lesson(skill,parts[3]==='card');
+    }else if(id){
       document.title=`${E.byId[id].title} · МатКарта`;
       r=P.openRun(id)||P.begin(id);
       task();
@@ -689,7 +733,7 @@ function startTrainers(mount,styles,logoSrc){
     });
   }
   function trainerHead(){
-    return `<header class="task-head">${back}<div class="meta"><span>${name()}</span> <time>${esc(r.day)}</time></div></header>`;
+    return `<header class="task-head">${id==='mix'?back:'<a class="back" href="'+address(id)+'/lesson">← К уроку</a>'}<div class="meta"><span>${name()}</span> <time>${esc(r.day)}</time></div></header>`;
   }
   function summary(){
     const data=P.record(id), clean=P.first(r), success=clean===r.tasks.length;
@@ -712,10 +756,10 @@ function startTrainers(mount,styles,logoSrc){
       ${after||showed?`<div class="breakdown">${after?`<span>С подсказкой <b>${after}</b></span>`:''}${showed?`<span>С разбором <b>${showed}</b></span>`:''}</div>`:''}
       ${!r.review&&difficult.length?`<details><summary>Что повторить</summary><ul>${difficult.map(t=>`<li><span>${E.byId[t.id].label}</span> <b>${t.a}${t.b?' и '+t.b:''}</b></li>`).join('')}</ul></details>`:''}
       <div class="summary-actions">
-      ${fullClean&&next?`<a class="primary" href="${address(next.id)}">${next.id==='mix'?'Перейти к миксу':'Дальше · '+next.label}</a>`:''}
+      ${fullClean&&next?`<a class="primary" href="${address(next.id)}${next.id==='mix'?'':'/lesson'}">${next.id==='mix'?'Перейти к миксу':'Дальше · '+next.label}</a>`:''}
       ${reviewSet.length&&(!r.review||!success)?`<button class="${r.review?'secondary':'primary'}" data-do="review">Повторить трудные (${reviewSet.length})</button>`:''}
       <button class="${r.review||(success&&!next)?'primary':'secondary'}" data-do="new">Новая серия</button>
-      <a class="text-btn" href="#preparation">Все тренажёры</a></div>
+      <a class="text-btn" href="#preparation">Все уроки</a></div>
     </section>${note()}</div>`;
     setFocus($('.summary h1'));
   }
