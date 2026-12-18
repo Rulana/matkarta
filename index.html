@@ -168,20 +168,59 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 .preparation-entry:hover .entry-arrow{background:#ffda65}
 .preparation-entry .calc-signs{background:white}
 .preparation-entry svg{width:100%;height:auto}
-#preparationView h1{font-size:clamp(30px,5.2vw,56px);text-wrap:balance}
+#preparationView > .fractions-title h1{font-size:clamp(30px,5.2vw,56px);text-wrap:balance}
 @media(max-width:680px){
  .preparation-entry{margin-bottom:16px;padding:20px}
  .preparation-entry .entry-text strong{text-wrap:balance}
- #preparationView h1{font-size:clamp(30px,7vw,44px)}
+ #preparationView > .fractions-title h1{font-size:clamp(30px,7vw,44px)}
 }
 </style>
 <style>
+/* Внутри урока используем оформление меню версии 1.4.1.
+   Меню с шестью плитками и сами задания сохраняют свои стили. */
+body:has(#preparationView:not([hidden]).lesson-open){
+ --soft:#6b637d;
+ background:radial-gradient(circle at 0% 5%,#ece5fa,transparent 35%),
+            radial-gradient(circle at 100% 20%,#fff2cf,transparent 32%),#f8f7f3
+}
+#preparationView.lesson-open{
+ --ink:#271e41;--soft:#6b637d;--line:#e4dfec;--violet:#49318c;--gold:#ffd354;
+ --shadow:0 12px 35px #49318c16
+}
+#mk-prep > .lesson-panel{
+ font:400 16px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif;
+ --soft:#6b637d;--shadow:0 12px 35px #49318c16;
+ color:var(--ink);display:flow-root
+}
+#mk-prep .lesson-panel .welcome{background:linear-gradient(112deg,#fffdfa,#f0ebfb);border-color:#e1ddec}
+#mk-prep .lesson-panel .overline{color:#694ca5}
+#mk-prep .lesson-panel .welcome-mark{color:var(--violet);background:#e3daf8;box-shadow:16px 16px 0 #ffe28a}
+#mk-prep .lesson-panel .welcome h1{text-wrap:balance;overflow-wrap:anywhere}
+#mk-prep .lesson-panel .welcome p:last-child,#mk-prep .lesson-info small{text-wrap:pretty}
+#mk-prep .lesson-panel .section-heading small{white-space:nowrap}
+#mk-prep .lesson-card{box-shadow:0 6px 21px #40266a0b}
+#mk-prep .lesson-card:hover{box-shadow:var(--shadow)}
+#mk-prep .lesson-number{background:#eee8fb;color:var(--violet)}
+#mk-prep .primary .lesson-number{background:#fff0bf}
+#mk-prep .chevron{color:#8066b6}
+#mk-prep .lesson-info .required{color:var(--violet);font-weight:700}
+#mk-prep .lesson-info small+small{margin-top:3px}
+#mk-prep .lesson-game img{object-fit:cover}
+#mk-prep .lesson-panel a:focus-visible{outline-color:#a36900}
+@media(min-width:731px) and (max-width:900px){
+ #mk-prep .lesson-panel .lesson-card{min-height:134px}
+}
+@media(max-width:365px){
+ #mk-prep .lesson-panel .section-heading{gap:8px}
+ #mk-prep .lesson-panel .section-heading h2{font-size:18px}
+ #mk-prep .lesson-panel .welcome h1{font-size:28px}
+}
 .preparation-training .top,#preparationView.practice-active > :not(#mk-prep){display:none!important}
 .preparation-training .wrap{padding-top:max(22px,env(safe-area-inset-top))}
 @media(max-width:600px){.preparation-training .wrap{padding:max(14px,env(safe-area-inset-top)) 12px 26px}}
 </style>
 <script defer src="./skill-progress.js"></script>
-<script defer src="./practice/podgotovka.js?v=lessons-6"></script>
+<script defer src="./practice/podgotovka.js?v=lessons-7"></script>
 </head>
 <body>
 <div class="wrap">
@@ -445,6 +484,8 @@ const gameSections=new Map([
 ]);
 function showPage(name,selectedGame){
  const playing=name==='cakeView';
+ document.querySelector('meta[name="theme-color"]').content=
+  name==='preparationView' && location.hash.endsWith('/lesson')?'#49318c':'#225d6f';
  document.body.classList.toggle('cake-mode',playing);
  const view=byId('cakeView');
  const frame=view.querySelector('iframe');

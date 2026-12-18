@@ -593,12 +593,14 @@ function startTrainers(mount,styles,logoSrc){
   root.innerHTML=`<style>${styles}
 .material h1{text-align:center;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;text-wrap:balance}
 .material .summary-actions{margin-top:22px}
-.lesson-game{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;color:var(--violet);font-weight:700;line-height:1.25}
-.lesson-game img{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover}
-.lesson-game small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:3px}
-.lesson-game svg{margin-left:auto;flex:none}
-.lesson-game:hover,.lesson-game:focus-visible{background:var(--soft);border-color:#c3b4df}
-@media(max-width:380px){.lesson-game{gap:9px;padding:9px;font-size:.94rem}.lesson-game img{width:40px;height:40px}}
+.prep-tools{display:flex;align-items:center;gap:20px;margin:0 0 30px}
+.prep-tools .meter{flex:1;margin:0}
+.prep-tools .profile{border-radius:13px;font-size:14px;min-height:42px}
+@media(max-width:600px){
+  .prep-tools{gap:12px}
+  .prep-tools .profile{max-width:48%;padding-inline:9px}
+  .prep-tools .profile span{min-width:0}
+}
 .sheet{display:block;width:min(100%,440px);margin:auto;border-radius:16px}
 .rule{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .rule h2{color:var(--violet);font-size:1.25rem}
@@ -642,20 +644,94 @@ function startTrainers(mount,styles,logoSrc){
       ['Найди пары','Соедини одинаковые множители из разных строк. Каждый используй один раз.','Во второй строке без пары осталась одна тройка.'],
       ['Перемножь','Возьми всю первую строку и добавь к произведению множители без пары из второй строки.','НОК(12, 18) = 2 · 2 · 3 · 3 = 36']]
   };
-  function addLessonGame(skillId){
-    const game=mount.lessonGames?.get(skillId);
-    if(!game)return;
-    const link=document.createElement('a');
-    link.className='lesson-game';
-    link.href=game.href;
-    link.innerHTML=`<span><small>Игра по желанию</small>${esc(game.title)}</span>${icon('play',16)}`;
-    const art=document.createElement('img');
-    art.src=game.thumbnail;
-    art.alt='';
-    link.prepend(art);
-    $('.summary-actions').append(link);
+  // The host document supplies the same welcome panel and button grid as version 1.4.1.
+  const examples={
+    'rules-2510':'На какие из чисел 2, 5 и 10 делится 240?',
+    'rules-39':'Делится ли 135 на 9? Проверь по сумме цифр.',
+    primes:'Число 17 простое или составное?',
+    factors:'Запиши 60 в виде произведения простых чисел.',
+    gcd:'Какое самое большое число делит и 12, и 18?',
+    lcm:'Какое наименьшее общее кратное у 6 и 8?'
+  };
+  const cardDescriptions={
+    'rules-2510':'Как проверить делимость по последней цифре.',
+    'rules-39':'Как проверить делимость по сумме цифр.',
+    primes:'Как отличить простое число от составного и что делать с единицей.',
+    factors:'Как разложить число на простые множители по шагам.',
+    gcd:'Как найти общие множители и вычислить НОД.',
+    lcm:'Как выбрать множители для вычисления НОК.'
+  };
+  function lessonPage(s){
+    const number=E.skills.indexOf(s)+1;
+    const title=s.subtitle?s.title+' — '+s.subtitle.toLowerCase():s.title;
+    document.title=title+' · МатКарта';
+    const run=P.openRun(id);
+    const total=run?.tasks.length||15, count=run?.marks.length||0;
+    const pending=run&&run.i<total;
+    const action=pending?'Продолжить тренажёр':'Тренажёр';
+    const label=P.record(id).mastered?'Тренажёр пройден':'Обязательно для зачёта';
+    const game=mount.lessonGames?.get(id);
+    const panel=document.createElement('div');
+    panel.slot='materials';
+    panel.className='lesson-panel material';
+    panel.innerHTML=`
+      <a class="detail-back back" href="#preparation">← Все уроки</a>
+      <div class="welcome">
+        <div>
+          <p class="overline">ПОДГОТОВКА К ДРОБЯМ · 5 КЛАСС</p>
+          <h1>${esc(title)}</h1>
+          <p>${esc(examples[id])}</p>
+        </div>
+        <div class="welcome-mark" aria-hidden="true">÷</div>
+      </div>
+      <section class="lesson-section" aria-labelledby="materialsTitle">
+        <div class="section-heading"><h2 id="materialsTitle">Материалы урока</h2><small>Урок ${number} из ${E.skills.length}</small></div>
+        <div class="lesson-grid">
+          <a class="lesson-card primary" href="${address(id)}">
+            <span class="lesson-number" aria-hidden="true">01</span>
+            <span class="lesson-info"><strong>${action}</strong>
+              <small>Реши 15 заданий с первой попытки без подсказок.</small>
+              <small class="required">${label}</small>
+            </span>
+            <span class="chevron" aria-hidden="true">→</span>
+          </a>
+          <a class="lesson-card secondary" href="${address(id)}/lesson/card">
+            <span class="lesson-number" aria-hidden="true">02</span>
+            <span class="lesson-info"><strong>Карточка</strong>
+              <small>${esc(cardDescriptions[id])}</small>
+              <small>По желанию</small>
+            </span>
+            <span class="chevron" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>`;
+    mount.append(panel);
+    if(game){
+      const extra=document.createElement('section');
+      extra.slot='game';
+      extra.className='lesson-panel lesson-section';
+      extra.setAttribute('aria-labelledby','lessonGameTitle');
+      const detail=id==='factors'?'Разложи число на простые множители, чтобы выпустить светлячков.':
+        'Составь расписание и узнай, когда автобусы снова приедут вместе.';
+      extra.innerHTML=`<div class="section-heading"><h2 id="lessonGameTitle">Игра</h2><small>По желанию</small></div>
+        <a class="lesson-card lesson-game" href="${esc(game.href)}">
+          <img class="lesson-number" alt="">
+          <span class="lesson-info"><strong>${esc(game.title)}</strong><small>${detail}</small></span>
+          <span class="chevron" aria-hidden="true">→</span>
+        </a>`;
+      extra.querySelector('img').src=game.thumbnail;
+      mount.append(extra);
+    }
+    const progress=`<div class="meter">
+      <div>${run?.review?'Повторение':'Выполнено'} <strong>${count} из ${total}</strong></div>
+      <div class="meter-track" aria-hidden="true">${Array.from({length:total},(_,i)=>`<span class="${i<count?'filled':''}"></span>`).join('')}</div>
+    </div>`;
+    page.innerHTML=`<slot name="materials"></slot>
+      <div class="prep-tools">${user()}${progress}</div>
+      ${game?'<slot name="game"></slot>':''}${note()}`;
   }
   function lesson(s,card){
+    if(!card&&!solo)return lessonPage(s);
     const n=String(E.skills.indexOf(s)+1).padStart(2,'0');
     const title=s.subtitle?s.title+' — '+s.subtitle:s.title;
     const url=address(id)+'/lesson';
@@ -668,7 +744,6 @@ function startTrainers(mount,styles,logoSrc){
     page.innerHTML=`<div class="lesson"><header class="task-head">${card?'<a class="back" href="'+url+'">← К уроку</a>':back}${user()}</header>
     <article class="surface material"><div class="caption">Урок ${n} · ${card?'Карточка':'Подготовка к дробям'}</div>
     ${content}<div class="summary-actions">${practice}${card?'':'<a class="secondary" href="'+url+'/card">Карточка</a>'}</div></article></div>`;
-    if(!card)addLessonGame(id);
   }
   function menu(){
     const count=E.skills.filter(s=>P.record(s.id).mastered).length;
@@ -708,8 +783,11 @@ function startTrainers(mount,styles,logoSrc){
     const skill=onPage?E.byId[parts[1]]:null;
     id=skill&&Object.hasOwn(E.byId,parts[1])?skill.id:'';
     const section=mount.closest('#preparationView');
+    const overview=!!id&&id!=='mix'&&parts[2]==='lesson'&&parts[3]!=='card'&&!solo;
+    mount.querySelectorAll(':scope > .lesson-panel').forEach(el=>el.remove());
     section?.classList.toggle('practice-active',!!id);
-    document.body.classList.toggle('preparation-training',!!id);
+    section?.classList.toggle('lesson-open',overview);
+    document.body.classList.toggle('preparation-training',!!id&&!overview);
     if(dialog.open)dialog.close();
     if(!solo&&(!onPage||parts[1]==='vstrecha-na-ostanovke'||parts[1]==='sad-svetlyachkov'))return;
     if(id && id!=='mix' && parts[2]==='lesson'){
