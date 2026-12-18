@@ -591,24 +591,6 @@ function startTrainers(mount,styles,logoSrc){
   const solo=mount.hasAttribute('data-standalone');
   const root=mount.attachShadow({mode:'open'});
   root.innerHTML=`<style>${styles}
-.prep-tools{display:flex;align-items:center;gap:18px}
-.prep-tools .meter{margin:0 0 0 auto}
-.prep-tools .profile{border-radius:13px;font-size:14px;min-height:42px}
-@media(max-width:600px){
-  .prep-tools{gap:10px}
-  .prep-tools .meter{margin:0 auto;flex:0 1 152px;min-width:0}
-  .prep-tools .profile{max-width:31%;padding-inline:9px}
-  .prep-tools .profile span{min-width:0}
-  .prep-tools .profile svg:last-child{display:none}
-}
-@media(max-width:445px){
-  .prep-tools .meter>div:first-child{font-size:0;justify-content:center;gap:0}
-}
-@media(max-width:365px){
-  .prep-tools{gap:7px}
-  .prep-tools .meter-track{gap:2px}
-  .prep-tools .profile{max-width:29%;font-size:13px;padding-inline:6px;gap:4px}
-}
 .material h1{text-align:center;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;text-wrap:balance}
 .material .summary-actions{margin-top:22px}
 .lesson-game{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;color:var(--violet);font-weight:700;line-height:1.25}
@@ -661,14 +643,16 @@ function startTrainers(mount,styles,logoSrc){
       ['Перемножь','Возьми всю первую строку и добавь к произведению множители без пары из второй строки.','НОК(12, 18) = 2 · 2 · 3 · 3 = 36']]
   };
   function addLessonGame(skillId){
-    const tile=mount.closest('#preparationView')?.querySelector(`a[data-lesson="${skillId}"]`);
-    if(!tile)return;
+    const game=mount.lessonGames?.get(skillId);
+    if(!game)return;
     const link=document.createElement('a');
     link.className='lesson-game';
-    link.href=tile.hash+'/lesson';
-    link.innerHTML=`<span><small>Игра по желанию</small>${esc(tile.getAttribute('aria-label'))}</span>${icon('play',16)}`;
-    const art=tile.querySelector('img');
-    if(art)link.prepend(art.cloneNode());
+    link.href=game.href;
+    link.innerHTML=`<span><small>Игра по желанию</small>${esc(game.title)}</span>${icon('play',16)}`;
+    const art=document.createElement('img');
+    art.src=game.thumbnail;
+    art.alt='';
+    link.prepend(art);
     $('.summary-actions').append(link);
   }
   function lesson(s,card){
@@ -686,47 +670,9 @@ function startTrainers(mount,styles,logoSrc){
     ${content}<div class="summary-actions">${practice}${card?'':'<a class="secondary" href="'+url+'/card">Карточка</a>'}</div></article></div>`;
     if(!card)addLessonGame(id);
   }
-  // The host page supplies the same lesson grid as the calculations section.
-  // Keep the standalone menu for the independent trainer without that page.
-  const course=mount.querySelector('[slot="course"]');
-  const examples={
-    'rules-2510':'Делится ли 240 на 10?',
-    'rules-39':'Делится ли 135 на 9?',
-    primes:'Число 17 простое или составное?',
-    factors:'Какие простые множители есть у 60?',
-    gcd:'Найди НОД чисел 12 и 18.',
-    lcm:'Найди НОК чисел 6 и 8.'
-  };
-  function courseMenu(selected,meter){
-    const cards=E.skills.map((s,i)=>{
-      const {solved,status}=info(s);
-      const game=mount.closest('#preparationView')?.querySelector(`a[data-lesson="${s.id}"]`);
-      const number=String(i+1).padStart(2,'0');
-      const title=s.mode==='rules'?'Признаки делимости <span class="divisors">на '+s.checks.join(', ')+'</span>':
-        s.subtitle?s.title+' — '+s.subtitle.toLowerCase():s.title;
-      return `<a class="lesson-card topic ${s.id===selected?'featured':''} ${solved?'mastered':''}" href="${address(s.id)}/lesson">
-        <span class="lesson-number">${number}</span>
-        <span class="lesson-info">
-          <strong>${title}</strong>
-          <small>${examples[s.id]}</small>
-          <small>Карточка · Тренажёр${game?' · Игра':''}</small>
-          ${status?`<small class="progress-note">${solved?'✓ ':''}${esc(status)}</small>`:''}
-        </span>
-        <span class="chevron" aria-hidden="true">→</span>
-      </a>`;
-    });
-    course.querySelector('#prepNumberLessons').innerHTML=cards.slice(0,4).join('');
-    course.querySelector('#prepCommonLessons').innerHTML=cards.slice(4).join('');
-    course.querySelector('.review-logo').innerHTML=icon('mix',28);
-    course.querySelector('.mix .progress-note').textContent=info(E.mix).status;
-    page.innerHTML=`<div class="prep-tools"><slot name="home"></slot>${meter}${user()}</div>
-      <slot name="course"></slot>${note()}`;
-  }
   function menu(){
     const count=E.skills.filter(s=>P.record(s.id).mastered).length;
     const selected=E.skills.find(s=>!P.record(s.id).mastered)?.id;
-    const meter=`<div class="meter"><div>Пройдено <strong>${count} из ${E.skills.length}</strong></div><div class="meter-track" aria-hidden="true">${E.skills.map((s,i)=>`<span class="${i<count?'filled':''}"></span>`).join('')}</div></div>`;
-    if(course&&!solo)return courseMenu(selected,meter);
     const map=E.skills.map((s,i)=>{
       const {pending,solved,status}=info(s);
       return `<a class="topic ${s.id===selected?'featured':''} ${solved?'mastered':''}" href="${address(s.id)}/lesson">
@@ -736,6 +682,7 @@ function startTrainers(mount,styles,logoSrc){
       </a>`;
     }).join('');
     const ms=info(E.mix);
+    const meter=`<div class="meter"><div>Пройдено <strong>${count} из ${E.skills.length}</strong></div><div class="meter-track" aria-hidden="true">${E.skills.map((s,i)=>`<span class="${i<count?'filled':''}"></span>`).join('')}</div></div>`;
     page.innerHTML=`
       ${solo?`<header>${brand()}${user()}</header>`:''}
       <div class="menu-head">
