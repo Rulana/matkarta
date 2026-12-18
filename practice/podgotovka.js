@@ -151,6 +151,35 @@ function createPracticeEngine(){
     const s=solution(t);
     return Array.isArray(ans)&&s.length===ans.length&&sort(ans).every((n,i)=>n===s[i]);
   }
+  // Even positions are divisors, odd positions are the quotients written below.
+  // Validate against the last left-hand number, without imposing a factor order.
+  function columnStep(a,steps,n){
+    const right=steps.length%2===0;
+    const dividend=steps[steps.length-(right?1:2)]??a;
+    const divisor=right?n:steps[steps.length-1];
+    let reason='';
+    if(dividend===1)reason='finished';
+    else if(!Number.isInteger(n)||n<0||n>999)reason='format';
+    else if(!right){if(n*divisor!==dividend)reason='quotient'}
+    else if(n===0)reason='zero';
+    else if(n===1)reason='unit';
+    else if(kind(n)!==1)reason='composite';
+    else if(dividend%n!==0)reason='remainder';
+    return {right,dividend,divisor,reason,ok:!reason};
+  }
+  function validColumn(a,steps){
+    return Array.isArray(steps)&&steps.length<=12&&
+      steps.every((n,i)=>columnStep(a,steps.slice(0,i),n).ok);
+  }
+  // For a worked example only. Keep the child's own choices and their order.
+  function completeColumn(a,steps){
+    const out=steps.slice();
+    while(out.at(-1)!==1){
+      const {right,dividend,divisor}=columnStep(a,out);
+      out.push(right?factors(dividend)[0]:dividend/divisor);
+    }
+    return out;
+  }
   function readProduct(raw){
     // Parse products only. Keep the two rows independent and never evaluate arbitrary text.
     if(typeof raw!=='string'||!raw.trim())return {status:'empty'};
@@ -293,7 +322,7 @@ function createPracticeEngine(){
     if(!t.options.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=9999)||new Set(t.options).size!==t.options.length)return false;
     return JSON.stringify(choices(t))===JSON.stringify(t.options);
   }
-  return {readProduct,inspectProduct,checkWork,skills,mix,byId,primes,kindLabels,seq,sort,prod,factors,gcd,lcm,kind,key,sum,solution,correct,series,valid};
+  return {columnStep,validColumn,completeColumn,readProduct,inspectProduct,checkWork,skills,mix,byId,primes,kindLabels,seq,sort,prod,factors,gcd,lcm,kind,key,sum,solution,correct,series,valid};
 }
 
 function createCoach(E){
@@ -349,16 +378,6 @@ function createCoach(E){
       }
       const ds=[2,3,5,7].filter(n=>n*n<=a);
       return ds.length?`Проверь деление на ${join(ds)}. Для числа ${a} этого достаточно. У простого числа ровно два делителя.`:`Посчитай делители числа ${a}. У простого числа их ровно два.`;
-    }
-    if(id==='factors'){
-      const left=s.slice();
-      for(const x of ans){
-        const pos=left.indexOf(x);
-        if(pos<0)return `Проверь множитель ${x}. Раздели ${a} на выбранные множители по очереди. Остатка быть не должно.`;
-        left.splice(pos,1);
-      }
-      if(some&&left.length)return `Произведение пока равно ${E.prod(ans)}. Вычисли ${a} : ${E.prod(ans)} и продолжи разложение.`;
-      return `Найди самое маленькое простое число, на которое ${a} делится без остатка. Раздели и повторяй, пока не получишь 1.`;
     }
     const n=ans[0],isD=id==='gcd';
     if(n===0)return isD?'На ноль делить нельзя. Ищи общий делитель, начиная с 1.':'Ищи самое маленькое общее кратное, которое больше нуля.';
@@ -448,6 +467,26 @@ function createProgress(E,host){
   function key(id){return JSON.stringify([ident(name),storedId(id)])}
   const record=id=>read(key(id))||{};
   const save=(id,data)=>write(key(id),data);
+  function openColumn(t,r){
+    const c=r.column;
+    const done=r.marks[r.i];
+    if(c&&E.validColumn(t.a,c.steps)&&
+       (done==='shown'||(c.steps.at(-1)===1)===!!done)){
+      if(typeof c.draft!=='string'||!/^\d{0,3}$/.test(c.draft))c.draft='';
+      if(!Number.isInteger(c.missed)||c.missed<0||c.missed>999)delete c.missed;
+      return;
+    }
+    // A previous version saved only the factors. Restore a finished example in its
+    // original order. In unfinished work the pupil still supplies each quotient.
+    r.column={steps:[],draft:''};
+    if(done&&E.correct(t,r.ans)){
+      let left=t.a;
+      for(const d of r.ans)r.column.steps.push(d,left/=d);
+    }else if(!done&&r.ans.length){
+      r.column.draft=String(r.ans[0]).slice(0,3);
+      r.ans=[];
+    }
+  }
   function openRun(id){
     const r=record(id).run;
     if(!r||!Array.isArray(r.tasks)||r.tasks.length<1||r.tasks.length>15||(!r.review&&r.tasks.length!==15))return null;
@@ -459,6 +498,7 @@ function createProgress(E,host){
     // Earlier runs had just the final numerical answer.
     if(!Array.isArray(r.rows)||r.rows.length!==2||!r.rows.every(x=>typeof x==='string'&&x.length<=48))r.rows=['',''];
     if(!Array.isArray(r.sentRows)||r.sentRows.length!==2||!r.sentRows.every(x=>typeof x==='string'&&x.length<=48))r.sentRows=null;
+    if(r.tasks[r.i]?.id==='factors')openColumn(r.tasks[r.i],r);
     return r;
   }
   const first=r=>r.marks.filter(m=>m==='first').length;
@@ -473,6 +513,7 @@ function createProgress(E,host){
     const tasks=repeat?previous.filter((_,i)=>data.run.marks[i]!=='first'):E.series(id,difficult(),previous.map(E.key));
     if(!tasks||tasks.length===0||!tasks.every(E.valid))return null;
     const run={tasks,review:repeat,marks:[],i:0,ans:[],rows:['',''],sentRows:null,errors:0,help:false,tried:[],day:new Date().toLocaleDateString('ru-RU')};
+    if(tasks[0].id==='factors')openColumn(tasks[0],run);
     data.run=run;save(id,data);
     if(name)host.MatKartaProgress?.begin(name);
     return run;
@@ -481,10 +522,28 @@ function createProgress(E,host){
     const data=record(id);data.run=r;save(id,data);
   }
   function check(id,r){
-    if(!r.ans.length||r.i>=r.tasks.length||r.marks.length>r.i)return;
+    if(r.i>=r.tasks.length||r.marks.length>r.i)return;
     const t=r.tasks[r.i];
-    const verdict=E.checkWork(t,r.rows,r.ans);
-    if(!verdict.complete)return;
+    let verdict;
+    if(t.id==='factors'){
+      const c=r.column;
+      if(!c||!/^\d{1,3}$/.test(c.draft))return;
+      const n=Number(c.draft);
+      verdict=E.columnStep(t.a,c.steps,n);
+      if(verdict.ok){
+        c.steps.push(n);
+        c.draft='';delete c.missed;delete c.hint;
+        if(verdict.right||n!==1){keep(id,r);return}
+        r.ans=c.steps.filter((_,i)=>i%2===0);
+      }else{
+        c.missed=n;delete c.hint;
+        c.draft='';
+      }
+    }else{
+      if(!r.ans.length)return;
+      verdict=E.checkWork(t,r.rows,r.ans);
+      if(!verdict.complete)return;
+    }
     if(verdict.ok)r.marks.push(r.help?'help':'first');
     else{
       r.errors++;r.help=true;r.tried=[...r.ans];
@@ -507,7 +566,10 @@ function createProgress(E,host){
   }
   function advance(id,r){
     if(r.marks.length!==r.i+1)return;
-    r.i++;r.ans=[];r.rows=['',''];r.sentRows=null;r.tried=[];r.errors=0;r.help=false;keep(id,r);
+    r.i++;r.ans=[];r.rows=['',''];r.sentRows=null;r.tried=[];r.errors=0;r.help=false;
+    delete r.column;
+    if(r.tasks[r.i]?.id==='factors')openColumn(r.tasks[r.i],r);
+    keep(id,r);
   }
   return {choose,first,openRun,record,begin,keep,check,advance,get name(){return name},get temporary(){return temporary}};
 }
@@ -591,6 +653,50 @@ function startTrainers(mount,styles,logoSrc){
   const solo=mount.hasAttribute('data-standalone');
   const root=mount.attachShadow({mode:'open'});
   root.innerHTML=`<style>${styles}
+.column-task .board{margin-top:24px}
+.squared-paper{
+  --square:27px;
+  max-width:540px;margin:20px auto 0;padding:var(--square) 0;
+  background-color:#fdfcff;
+  background-image:linear-gradient(to right,#7655bc19 1px,transparent 1px),
+                   linear-gradient(to bottom,#7655bc19 1px,transparent 1px);
+  background-size:var(--square) var(--square);
+  background-position:calc(50% + var(--square) / 2) 0;
+  border:1px solid #e8e2f5;border-radius:18px
+}
+.division-column{
+  display:grid;grid-template-columns:repeat(2,calc(4 * var(--square)));justify-content:center;
+  grid-auto-rows:calc(2 * var(--square));position:relative;
+  font:700 calc(1.13 * var(--square))/1 'MK Manrope',system-ui,sans-serif;
+  font-variant-numeric:tabular-nums
+}
+.division-column:before{content:'';position:absolute;inset:0 auto 0 calc(50% - 1.5px);width:3px;border-radius:2px;background:#28213d}
+.division-column > *{
+  align-self:center;justify-self:center;min-width:0;width:calc(3 * var(--square) - 2px);
+  height:calc(2 * var(--square) - 6px);display:grid;place-items:center;
+  padding:0;text-align:center;letter-spacing:.015em
+}
+.division-column .divisor{color:var(--violet)}
+.division-column .explained{background:#fff2c6;border-radius:10px}
+.division-column input{
+  font:inherit;border:2px solid #6b50af;color:var(--violet);border-radius:11px;
+  outline:none;background:#fff7d9;caret-color:#49318c;box-shadow:0 2px 4px #3019450b
+}
+.division-column input:focus{border-color:var(--violet);box-shadow:0 0 0 3px #ffd3548a}
+.division-column input[aria-invalid=true]{border-color:#a86008}
+.column-guide{margin:14px auto 0;font-size:1.04rem;line-height:1.42;text-wrap:balance;color:#534869}
+.column-guide b{color:var(--violet);white-space:nowrap}
+.column-task .actions{margin-top:20px}
+.column-task .hint-btn:disabled{opacity:.55;background:var(--soft)}
+.column-task .response:not(:empty){margin-top:14px}
+.column-task .column-product{color:inherit;font-size:1.34rem;letter-spacing:.01em}
+@media(max-width:600px),(max-height:740px){
+ .column-task .board{margin-top:17px}
+ .squared-paper{--square:23px;margin-top:15px;border-radius:14px}
+ .column-guide{font-size:.98rem;margin-top:12px}
+ .column-task .actions{margin-top:15px}
+ .column-task .restart{flex:none}
+}
 .material h1{text-align:center;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;text-wrap:balance}
 .material .summary-actions{margin-top:22px}
 .prep-tools{display:flex;align-items:center;gap:20px;margin:0 0 30px}
@@ -903,20 +1009,113 @@ function startTrainers(mount,styles,logoSrc){
     input.setRangeText('·',pos,end,'end');
     input.dispatchEvent(new Event('input',{bubbles:true}));
   }
-  function formula(t){
-    if(t.id==='factors'){
-      return `<div class="expression" aria-live="polite"><b>${t.a}</b><span class="op">=</span><div class="formula-answer"></div></div>`;
+  function columnHint(t){
+    const c=r.column, n=c.missed;
+    const {right,dividend:a,divisor:d,reason}=E.columnStep(t.a,c.steps,n);
+    if(n!==undefined&&!c.hint){
+      if(reason==='zero')return 'На ноль делить нельзя. Выбери простой делитель.';
+      if(reason==='unit')return 'У единицы всего один делитель. Справа нужно простое число.';
+      if(reason==='composite'){
+        const f=E.factors(n)[0];
+        return `${n} = ${f} · ${n/f}. Это составное число. Справа нужен простой делитель числа ${a}.`;
+      }
+      if(reason==='remainder')return `${a} на ${n} без остатка не делится. Выбери другой простой делитель.`;
+      return `Проверим умножением. ${n} · ${d} = ${n*d}, а должно получиться ${a}. Попробуй ещё раз.`;
     }
+    if(!right)return `Какое число нужно умножить на ${d}, чтобы получилось ${a}?`;
+    if(E.kind(a)===1)return `${a} — простое число. Оно делится на 1 и на себя. Какой из этих делителей простой?`;
+    if(a%2===0)return `Число ${a} чётное. На какое простое число делятся все чётные числа?`;
+    if(a%3===0)return `Сумма цифр числа ${a} равна ${E.sum(a)}. Проверь делимость на 3.`;
+    if(a%5===0)return `Число ${a} оканчивается на 5. Вспомни признак делимости на 5.`;
+    return `Попробуй разделить ${a} на ${E.factors(a)[0]}. Если остатка нет, этот делитель подходит.`;
+  }
+  function columnFeedback(t){
+    const mark=r.marks[r.i], c=r.column;
+    if(mark){
+      const shown=mark==='shown', values=shown?E.completeColumn(t.a,c.steps):c.steps;
+      const product=values.filter((_,i)=>i%2===0).join(' · ');
+      const heading=shown?'Разберём решение':mark==='first'?'Верно!':'Теперь верно!';
+      let detail='';
+      if(shown){
+        const {right,dividend:a,divisor:d}=E.columnStep(t.a,c.steps);
+        const next=values[c.steps.length];
+        detail=right?`Число ${a} делится на ${next} без остатка. Запишем ${next} справа.`:
+          `${a} : ${d} = ${next}. Запишем ${next} слева под числом ${a}.`;
+      }
+      return `<div class="feedback ${shown?'shown':'correct'}"><b>${shown?'':icon('done',18)}${heading}</b>
+        ${detail?`<span>${detail}</span>`:''}<strong class="column-product">${t.a} = ${product}</strong></div>`;
+    }
+    if(!c.hint&&c.missed===undefined)return '';
+    return `<div class="feedback hint"><b>${icon('hint',18)}${c.missed!==undefined&&!c.hint?'Проверь этот шаг':'Подсказка'}</b>
+      <span>${columnHint(t)}</span></div>`;
+  }
+  function columnBoard(){
+    return `<div class="squared-paper">
+      <div class="division-column" role="group" aria-label="Разложение в столбик">
+        <input id="column-entry" inputmode="numeric" enterkeyhint="done" type="text"
+          autocomplete="off" spellcheck="false" aria-describedby="column-guide">
+      </div>
+    </div><p class="column-guide" id="column-guide" aria-live="polite"></p>`;
+  }
+  function drawColumn(t){
+    const c=r.column, mark=r.marks[r.i];
+    const grid=$('.division-column'), field=$('#column-entry'), guide=$('#column-guide');
+    const values=mark==='shown'?E.completeColumn(t.a,c.steps):c.steps;
+    grid.querySelectorAll('span').forEach(cell=>cell.remove());
+    [t.a,...values].forEach((value,i)=>{
+      const cell=document.createElement('span');
+      cell.textContent=String(value);
+      cell.className=i%2?'divisor':'dividend';
+      if(mark==='shown'&&i>c.steps.length)cell.classList.add('explained');
+      grid.insertBefore(cell,field);
+    });
+    if(mark){field.remove();guide.remove();return}
+    const {right,dividend:a,divisor:d}=E.columnStep(t.a,c.steps);
+    const label=right?`Простой делитель числа ${a}`:`Частное ${a} и ${d}`;
+    field.className=right?'divisor':'dividend';
+    field.setAttribute('aria-label',label);
+    field.value=c.draft;
+    $('.column-task .hint-btn').disabled=!!c.hint;
+    field.setAttribute('aria-invalid',String(c.missed!==undefined&&!c.draft));
+    guide.innerHTML=right?`Справа впиши ${c.steps.length?"":"любой "}простой делитель числа <b>${a}</b>.`:
+      `Слева под числом <b>${a}</b> впиши результат деления <b>${a} : ${d}</b>.`;
+  }
+  function showColumnStep(t){
+    // Retain the same input so the on-screen keyboard stays open between steps.
+    clearWarn();
+    drawColumn(t);
+    $('.response').innerHTML=columnFeedback(t);
+    if(!r.review&&r.help)$('.column-task .foot').textContent='Задание с подсказкой можно повторить в конце серии.';
+    const field=$('#column-entry');
+    setFocus(field);
+    if(field.value)field.select();
+    const viewport=window.visualViewport;
+    const bottom=viewport?viewport.offsetTop+viewport.height:window.innerHeight;
+    const dy=$('.actions').getBoundingClientRect().bottom+12-bottom;
+    if(dy>0)window.scrollBy({top:Math.max(0,Math.min(dy,field.getBoundingClientRect().top-64)),behavior:'instant'});
+  }
+  function confirmColumn(t){
+    if(!r.column.draft){
+      setFocus($('#column-entry'));
+      warn(E.columnStep(t.a,r.column.steps).right?'Впиши простой делитель справа.':'Впиши частное слева.');
+      return;
+    }
+    P.check(id,r);
+    if(r.marks[r.i]){task();scrollFeedback()}
+    else showColumnStep(t);
+  }
+  function formula(t){
+    if(t.id==='factors')return columnBoard();
     if(t.id==='gcd'||t.id==='lcm')return pairWork(t);
     return `<div class="target">${t.a}${t.b?` <span>и</span> ${t.b}`:''}</div>`;
   }
   function describe(t){
     const mode=E.byId[t.id].mode;
     if(mode==='rules')return 'Отметь все подходящие варианты.';
-    if(mode==='product')return 'Нажимай на множители. Одно число можно взять несколько раз.';
     return '';
   }
   function choices(t,solved){
+    if(t.id==='factors')return '';
     const mode=E.byId[t.id].mode,disabled=solved?'disabled':'';
     if(mode==='number'){
       return `<label class="number-entry"><span>${E.byId[t.id].label} (${t.a}, ${t.b}) =</span>
@@ -926,28 +1125,21 @@ function startTrainers(mount,styles,logoSrc){
     const buttons=t.options.map(x=>{
       const label=mode==='rules'&&x===0?'Ни на одно':mode==='kind'?E.kindLabels[x]:String(x);
       const selected=r.ans.includes(x);
-      const state=mode==='product'?'':solved?(s.includes(x)?'right':selected?'wrong':''):selected?'selected':'';
-      const attr=mode==='product'?`aria-label="Добавить множитель ${x}"`:`aria-pressed="${selected}"`;
+      const state=solved?(s.includes(x)?'right':selected?'wrong':''):selected?'selected':'';
+      const attr=`aria-pressed="${selected}"`;
       return `<button type="button" class="option ${state} ${x===0?'special':''}" data-value="${x}" ${attr} ${disabled}>${label}</button>`;
     }).join('');
     return `<div class="choices ${mode} ${t.id}">${buttons}</div>`;
   }
-  function updateFormula(){
-    const el=$('.formula-answer');if(!el)return;
-    const fixed=!!r.marks[r.i];
-    const numbers=r.marks[r.i]==='shown'?E.solution(r.tasks[r.i]):r.ans;
-    $('.op').textContent=!fixed&&r.errors&&r.tried.join()===r.ans.join()?'≠':'=';
-    el.innerHTML=(numbers.length?numbers.map((x,i)=>fixed?`<span class="final-factor">${x}</span>`:`<button data-remove="${i}" aria-label="Убрать множитель ${x}, позиция ${i+1}">${x}</button>`).join('<span>·</span>'):'<span class="empty-answer">?</span>')+
-      (fixed?'':`<button class="undo" aria-label="Стереть последний множитель" data-do="undo" ${r.ans.length?'':'disabled'}>${icon('del',21)}</button>`);
-  }
   function feedback(t){
+    if(t.id==='factors')return columnFeedback(t);
     const mark=r.marks[r.i];
     if(mark==='first'||mark==='help'){
       const detail=mark==='help'||E.byId[t.id].mode==='rules'||['primes','gcd','lcm'].includes(t.id);
       return `<div class="feedback correct"><b>${icon('done',18)}${mark==='first'?'Верно!':'Теперь верно!'}</b>${detail?`<span>${C.explain(t)}</span>`:''}</div>`;
     }
     if(mark==='shown'){
-      let prior=t.id==='factors'?`Твой ответ — ${r.ans.join(' · ')}.`:'';
+      let prior='';
       if(t.id==='gcd'||t.id==='lcm'){
         const v=E.checkWork(t,r.sentRows,r.ans);
         prior=v.index<2&&r.sentRows
@@ -970,9 +1162,10 @@ function startTrainers(mount,styles,logoSrc){
     const t=r.tasks[r.i],s=E.byId[t.id], solved=!!r.marks[r.i];
     const label=id==='mix'?'Микс · '+s.label:s.title;
     const hintText=solved?'':describe(t);
-    const prompt=s.question;
+    const column=t.id==='factors';
+    const prompt=column?`Разложи ${t.a} на простые множители`:s.question;
     const action=solved?(r.i===r.tasks.length-1?'Итоги':'Дальше'):'Проверить';
-    page.innerHTML=`<div class="lesson">${trainerHead()}
+    page.innerHTML=`<div class="lesson${column?' column-task':''}">${trainerHead()}
       <div class="surface">
         <div class="lesson-bar"><span>${label}</span><button class="restart" title="Начать заново" aria-label="Начать заново" data-do="reset">${icon('again',18)}</button></div>
         ${timeline()}
@@ -985,13 +1178,14 @@ function startTrainers(mount,styles,logoSrc){
         <div role="status" aria-live="polite" class="response">${feedback(t)}</div>
         <p class="warn" role="alert" hidden></p>
         <div class="actions">
-          ${!solved&&!r.help?`<button class="hint-btn" data-do="hint">${icon('hint',20)}Подсказка</button>`:'<span></span>'}
+          ${!solved&&(column||!r.help)?`<button class="hint-btn" data-do="hint">${icon('hint',20)}Подсказка</button>`:'<span></span>'}
           <button class="primary" data-do="confirm">${action}</button>
         </div>
       </div>
       <p class="foot">${r.review?'Повторение не меняет результат основной серии.':r.help?'Задание с подсказкой можно повторить в конце серии.':'Для зачёта реши все 15 заданий с первой попытки без подсказок.'}</p>${note()}</div>`;
-    updateFormula();
+    if(column)drawColumn(t);
     if(solved)setFocus($('[data-do="confirm"]'));
+    else if(column&&matchMedia('(pointer:fine)').matches)setFocus($('#column-entry'));
     else if(s.mode==='number'){
       const v=previousCheck(t);
       const position=v?.index??(r.rows[0]?r.rows[1]?2:1:0);
@@ -1014,7 +1208,6 @@ function startTrainers(mount,styles,logoSrc){
   function warn(text){const w=$('.warn');if(w){w.hidden=false;w.textContent=text;scrollFeedback()}}
   function modify(next){
     clearWarn();r.ans=next;P.keep(id,r);
-    if(r.tasks[r.i].id==='factors'){updateFormula();return}
     for(const b of $$('[data-value]')){
       const on=next.includes(Number(b.dataset.value));b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));
     }
@@ -1023,11 +1216,7 @@ function startTrainers(mount,styles,logoSrc){
     if(!r||r.marks[r.i])return;
     const t=r.tasks[r.i],a=r.ans,mode=E.byId[t.id].mode;
     if(!t.options.includes(n))return;
-    if(mode==='product'){
-      if(a.length>=6){warn('Здесь достаточно шести множителей. Проверь выбранные числа.');return}
-      modify([...a,n]);
-    }
-    else if(mode==='kind')modify([n]);
+    if(mode==='kind')modify([n]);
     else if(a.includes(n))modify(a.filter(x=>x!==n));
     else if(mode==='rules')modify(n===0?[0]:[...a.filter(x=>x!==0),n]);
     else modify([...a,n]);
@@ -1036,19 +1225,30 @@ function startTrainers(mount,styles,logoSrc){
     if(r.i>=r.tasks.length)return;
     if(r.marks[r.i]){P.advance(id,r);task();top();return}
     const current=r.tasks[r.i];
+    if(current.id==='factors'){confirmColumn(current);return}
     if(E.byId[current.id].mode==='number'){
       const v=E.checkWork(current,r.rows,r.ans);
       if(!v.complete){focusEntry(v.index);warn(C.workHint(current,v));return}
     }
     if(!r.ans.length){
       const input=$('.number-entry input');if(input)setFocus(input);
-      warn(input?'Впиши ответ.':r.tasks[r.i].id==='factors'?'Выбери множители.':'Сначала выбери ответ.');return;
+      warn(input?'Впиши ответ.':'Сначала выбери ответ.');return;
     }
     P.check(id,r);task();scrollFeedback();
   }
   root.addEventListener('input',e=>{
     if(!r||r.marks[r.i])return;
     const el=e.target;
+    if(el.matches('#column-entry')){
+      clearWarn();
+      if(!/^\d{0,3}$/.test(el.value)){
+        el.value=r.column.draft;
+        warn('Введи одно число, не больше трёх цифр.');return;
+      }
+      el.removeAttribute('aria-invalid');
+      r.column.draft=el.value;
+      P.keep(id,r);return;
+    }
     if(el.matches('[data-row]')){
       const index=Number(el.dataset.row),raw=el.value;
       const clean=raw.replace(/[×⋅✕*xхXХ.]/gu,'·');
@@ -1070,10 +1270,12 @@ function startTrainers(mount,styles,logoSrc){
       if(!e.repeat&&!e.target.readOnly)focusEntry(Number(e.target.dataset.row)+1);
       return;
     }
-    if(e.key==='Enter'&&e.target.matches('.number-entry input')){e.preventDefault();if(!e.repeat)confirm()}
+    if(e.key==='Enter'&&e.target.matches('.number-entry input, #column-entry')){e.preventDefault();if(!e.repeat)confirm()}
     else if(e.key==='Enter'&&e.repeat)e.preventDefault();
   });
-  page.addEventListener('mousedown',e=>{if(e.target.closest('[data-insert]'))e.preventDefault()});
+  page.addEventListener('mousedown',e=>{
+    if(e.target.closest('[data-insert]')||($('#column-entry')&&e.target.closest('.actions button')))e.preventDefault();
+  });
   page.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if(!button||button.disabled||dialog.open)return;
@@ -1086,9 +1288,14 @@ function startTrainers(mount,styles,logoSrc){
     if(cmd==='confirm'){confirm();return}
     if(r.marks[r.i]||r.i>=r.tasks.length)return;
     if(button.dataset.insert!==undefined){addSymbol(Number(button.dataset.insert));return}
-    if(cmd==='hint'){r.help=true;P.keep(id,r);task();scrollFeedback();return}
-    if(cmd==='undo')modify(r.ans.slice(0,-1));
-    if(button.dataset.remove!==undefined)modify(r.ans.filter((_,i)=>i!==Number(button.dataset.remove)));
+    if(cmd==='hint'){
+      r.help=true;
+      const t=r.tasks[r.i];
+      if(t.id==='factors'){
+        r.column.hint=true;P.keep(id,r);showColumnStep(t);
+      }else{P.keep(id,r);task();scrollFeedback()}
+      return;
+    }
     if(button.dataset.value!==undefined)select(Number(button.dataset.value));
   });
   window.addEventListener('hashchange',route);
