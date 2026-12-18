@@ -593,6 +593,12 @@ function startTrainers(mount,styles,logoSrc){
   root.innerHTML=`<style>${styles}
 .material h1{text-align:center;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;text-wrap:balance}
 .material .summary-actions{margin-top:22px}
+.lesson-game{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;color:var(--violet);font-weight:700;line-height:1.25}
+.lesson-game img{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover}
+.lesson-game small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:3px}
+.lesson-game svg{margin-left:auto;flex:none}
+.lesson-game:hover,.lesson-game:focus-visible{background:var(--soft);border-color:#c3b4df}
+@media(max-width:380px){.lesson-game{gap:9px;padding:9px;font-size:.94rem}.lesson-game img{width:40px;height:40px}}
 .sheet{display:block;width:min(100%,440px);margin:auto;border-radius:16px}
 .rule{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .rule h2{color:var(--violet);font-size:1.25rem}
@@ -636,6 +642,17 @@ function startTrainers(mount,styles,logoSrc){
       ['Найди пары','Соедини одинаковые множители из разных строк. Каждый используй один раз.','Во второй строке без пары осталась одна тройка.'],
       ['Перемножь','Возьми всю первую строку и добавь к произведению множители без пары из второй строки.','НОК(12, 18) = 2 · 2 · 3 · 3 = 36']]
   };
+  function addLessonGame(skillId){
+    const tile=mount.closest('#preparationView')?.querySelector(`a[data-lesson="${skillId}"]`);
+    if(!tile)return;
+    const link=document.createElement('a');
+    link.className='lesson-game';
+    link.href=tile.hash+'/lesson';
+    link.innerHTML=`<span><small>Игра по желанию</small>${esc(tile.getAttribute('aria-label'))}</span>${icon('play',16)}`;
+    const art=tile.querySelector('img');
+    if(art)link.prepend(art.cloneNode());
+    $('.summary-actions').append(link);
+  }
   function lesson(s,card){
     const n=String(E.skills.indexOf(s)+1).padStart(2,'0');
     const title=s.subtitle?s.title+' — '+s.subtitle:s.title;
@@ -649,6 +666,7 @@ function startTrainers(mount,styles,logoSrc){
     page.innerHTML=`<div class="lesson"><header class="task-head">${card?'<a class="back" href="'+url+'">← К уроку</a>':back}${user()}</header>
     <article class="surface material"><div class="caption">Урок ${n} · ${card?'Карточка':'Подготовка к дробям'}</div>
     ${content}<div class="summary-actions">${practice}${card?'':'<a class="secondary" href="'+url+'/card">Карточка</a>'}</div></article></div>`;
+    if(!card)addLessonGame(id);
   }
   function menu(){
     const count=E.skills.filter(s=>P.record(s.id).mastered).length;
