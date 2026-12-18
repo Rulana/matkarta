@@ -169,37 +169,43 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 .preparation-entry .calc-signs{background:white}
 .preparation-entry svg{width:100%;height:auto}
 /* Сетка, размеры и отступы общие с разделом «Повторение вычислений». */
+body:has(#preparationView:not([hidden]):not(.practice-active)){
+ --soft:#6b637d;
+ background:radial-gradient(circle at 0% 5%,#ece5fa,transparent 35%),
+            radial-gradient(circle at 100% 20%,#fff2cf,transparent 32%),#f8f7f3
+}
 #preparationView{
  --ink:#271e41;--soft:#6b637d;--line:#e4dfec;--violet:#49318c;--gold:#ffd354;
  --shadow:0 12px 35px #49318c16
 }
 #preparationView :is([slot="course"],[slot="home"]){font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.48}
-#preparationView [slot="home"]{white-space:nowrap;flex:none}
+#preparationView [slot="home"]{white-space:nowrap}
 #preparationView [slot="course"]{display:flow-root;--soft:#6b637d;color:var(--ink)}
-#preparationView .welcome h1,#preparationView .welcome p:last-child{text-wrap:balance}
+#preparationView .welcome p:last-child,#preparationView .lesson-info small{text-wrap:pretty}
 #preparationView .divisors{white-space:nowrap}
 #preparationView .progress-note:empty{display:none}
 #preparationView .welcome{background:linear-gradient(112deg,#fffdfa,#f0ebfb);border-color:#e1ddec}
 #preparationView .overline{color:#694ca5}
-#preparationView .welcome-mark{color:var(--violet);background:#e2d6fc;box-shadow:16px 16px 0 var(--gold)}
+#preparationView .welcome-mark{color:var(--violet);background:#e3daf8;box-shadow:16px 16px 0 #ffe28a}
 #preparationView .section-heading small{white-space:nowrap}
-#preparationView .lesson-number{background:#f1edfc;color:var(--violet)}
-#preparationView .chevron{color:#785cae}
-#preparationView .featured{color:white;--soft:#f3eefc;background:var(--violet);border-color:var(--violet)}
-#preparationView .featured .lesson-number{color:#352069;background:var(--gold)}
-#preparationView .featured .chevron{color:var(--gold)}
-#preparationView .mastered .lesson-number{background:#e5f6ef;color:#14664e}
+#preparationView .lesson-number{background:#eee8fb;color:var(--violet)}
+#prepCommonLessons .lesson-number{background:#fff0bf;color:var(--violet)}
+#preparationView .chevron{color:#8066b6}
 #preparationView .progress-note{font-weight:700;color:var(--violet)}
-#preparationView .mastered .progress-note{color:#14664e}
-#preparationView .featured .progress-note{color:var(--gold)}
+#preparationView .mastered .lesson-number{background:#ffdf77}
+#preparationView .lesson-card{box-shadow:0 6px 21px #40266a0b}
+#preparationView .lesson-card:hover{box-shadow:var(--shadow)}
+@media(min-width:731px){
+ #preparationView .lesson-grid{grid-auto-rows:1fr}
+}
+/* Сохраняем высоту двухстрочных заголовков и трёх строк пояснения в окне приложения. */
+@media(min-width:731px) and (max-width:900px){
+ #preparationView .topic{min-height:134px}
+}
 #preparationView .review-card{color:#3b266e;border-color:#e1d8f5;background:linear-gradient(115deg,#eee8fb,#fcfbff)}
 #preparationView .review-logo{color:var(--violet);background:#fff;flex:none}
 #preparationView .review-card:hover{border-color:#b6a3dc}
-#preparationView .game-link{--soft:#f5eefe;color:white;border-color:transparent}
-#preparationView .game-link .chevron{color:var(--gold)}
 #preparationView .game-link img{object-fit:cover}
-#preparationView .garden-entry{background:linear-gradient(112deg,#271939,#533477 67%,#43336b)}
-#preparationView .bus-entry{background:linear-gradient(112deg,#2a193c,#533269)}
 #preparationView .fractions-soon{padding-top:0}
 #preparationView a:focus-visible{outline-color:#a36900}
 @media(max-width:365px){
@@ -219,7 +225,7 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 @media(max-width:600px){.preparation-training .wrap{padding:max(14px,env(safe-area-inset-top)) 12px 26px}}
 </style>
 <script defer src="./skill-progress.js"></script>
-<script defer src="./practice/podgotovka.js?v=lessons-4"></script>
+<script defer src="./practice/podgotovka.js?v=lessons-5"></script>
 </head>
 <body>
 <div class="wrap">
@@ -513,6 +519,7 @@ const gameSections=new Map([
 ]);
 function showPage(name,selectedGame){
  const playing=name==='cakeView';
+ document.querySelector('meta[name="theme-color"]').content=name==='preparationView'?'#49318c':'#225d6f';
  document.body.classList.toggle('cake-mode',playing);
  const view=byId('cakeView');
  const frame=view.querySelector('iframe');

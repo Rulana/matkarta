@@ -591,23 +591,13 @@ function startTrainers(mount,styles,logoSrc){
   const solo=mount.hasAttribute('data-standalone');
   const root=mount.attachShadow({mode:'open'});
   root.innerHTML=`<style>${styles}
-.prep-tools{display:flex;align-items:center;gap:18px}
-.prep-tools .meter{margin:0 0 0 auto}
+.prep-tools{display:flex;align-items:center;gap:20px;margin:0 0 30px}
+.prep-tools .meter{flex:1;margin:0}
 .prep-tools .profile{border-radius:13px;font-size:14px;min-height:42px}
 @media(max-width:600px){
-  .prep-tools{gap:10px}
-  .prep-tools .meter{margin:0 auto;flex:0 1 152px;min-width:0}
-  .prep-tools .profile{max-width:31%;padding-inline:9px}
+  .prep-tools{gap:12px}
+  .prep-tools .profile{max-width:48%;padding-inline:9px}
   .prep-tools .profile span{min-width:0}
-  .prep-tools .profile svg:last-child{display:none}
-}
-@media(max-width:445px){
-  .prep-tools .meter>div:first-child{font-size:0;justify-content:center;gap:0}
-}
-@media(max-width:365px){
-  .prep-tools{gap:7px}
-  .prep-tools .meter-track{gap:2px}
-  .prep-tools .profile{max-width:29%;font-size:13px;padding-inline:6px;gap:4px}
 }
 .material h1{text-align:center;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;text-wrap:balance}
 .material .summary-actions{margin-top:22px}
@@ -690,12 +680,12 @@ function startTrainers(mount,styles,logoSrc){
   // Keep the standalone menu for the independent trainer without that page.
   const course=mount.querySelector('[slot="course"]');
   const examples={
-    'rules-2510':'Делится ли 240 на 10?',
-    'rules-39':'Делится ли 135 на 9?',
+    'rules-2510':'На какие из чисел 2, 5 и 10 делится 240?',
+    'rules-39':'Делится ли 135 на 9? Проверь по сумме цифр.',
     primes:'Число 17 простое или составное?',
-    factors:'Какие простые множители есть у 60?',
-    gcd:'Найди НОД чисел 12 и 18.',
-    lcm:'Найди НОК чисел 6 и 8.'
+    factors:'Запиши 60 в виде произведения простых чисел.',
+    gcd:'Какое самое большое число делит и 12, и 18?',
+    lcm:'Какое наименьшее общее кратное у 6 и 8?'
   };
   function courseMenu(selected,meter){
     const cards=E.skills.map((s,i)=>{
@@ -704,7 +694,7 @@ function startTrainers(mount,styles,logoSrc){
       const number=String(i+1).padStart(2,'0');
       const title=s.mode==='rules'?'Признаки делимости <span class="divisors">на '+s.checks.join(', ')+'</span>':
         s.subtitle?s.title+' — '+s.subtitle.toLowerCase():s.title;
-      return `<a class="lesson-card topic ${s.id===selected?'featured':''} ${solved?'mastered':''}" href="${address(s.id)}/lesson">
+      return `<a class="lesson-card topic ${s.id===selected?'featured':''} ${solved?'mastered':''}" href="${address(s.id)}/lesson"${s.id===selected?' aria-current="step"':''}>
         <span class="lesson-number">${number}</span>
         <span class="lesson-info">
           <strong>${title}</strong>
@@ -719,8 +709,8 @@ function startTrainers(mount,styles,logoSrc){
     course.querySelector('#prepCommonLessons').innerHTML=cards.slice(4).join('');
     course.querySelector('.review-logo').innerHTML=icon('mix',28);
     course.querySelector('.mix .progress-note').textContent=info(E.mix).status;
-    page.innerHTML=`<div class="prep-tools"><slot name="home"></slot>${meter}${user()}</div>
-      <slot name="course"></slot>${note()}`;
+    page.innerHTML=`<slot name="home"></slot><slot name="course"></slot>
+      <div class="prep-tools">${user()}${meter}</div>${note()}`;
   }
   function menu(){
     const count=E.skills.filter(s=>P.record(s.id).mastered).length;
