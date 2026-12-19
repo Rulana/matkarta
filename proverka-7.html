@@ -1,0 +1,670 @@
+<!doctype html><html lang="ru"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="robots" content="noindex,nofollow">
+<title>Входная проверка по математике</title>
+<style>
+/* Спокойная бирюзовая палитра, как в карте курса. Экран для телефона: одна колонка, крупные поля ввода. */
+:root {
+  --bg: #F3F6F5;
+  --surface: #FFFFFF;
+  --ink: #142629;
+  --muted: #55696C;
+  --line: #D5E0DE;
+  --accent: #0B6E63;
+  --on-accent: #FFFFFF;
+  --ok: #17603C;
+  --ok-bg: #E2F2E9;
+  --warn: #7A4E00;
+  --warn-bg: #FBEFD5;
+  --bad: #9E3B25;
+  --bad-bg: #FBE6E0;
+  --skip: #55696C;
+  --skip-bg: #E7ECEB;
+  --note-bg: #EDF3F6;
+  --note-line: #C7D6DF;
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --text: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1716; --surface: #162220; --ink: #E3EEEC; --muted: #98ACA9; --line: #2B3D3A;
+    --accent: #4FCBB2; --on-accent: #0E1716;
+    --ok: #86DDA9; --ok-bg: #1B3A2A; --warn: #F0C878; --warn-bg: #3A2E14;
+    --bad: #F2967F; --bad-bg: #3D241E; --skip: #A9BDBA; --skip-bg: #1E2D2B; --note-bg: #18262D; --note-line: #2F4350;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1716; --surface: #162220; --ink: #E3EEEC; --muted: #98ACA9; --line: #2B3D3A;
+  --accent: #4FCBB2; --on-accent: #0E1716;
+  --ok: #86DDA9; --ok-bg: #1B3A2A; --warn: #F0C878; --warn-bg: #3A2E14;
+  --bad: #F2967F; --bad-bg: #3D241E; --skip: #A9BDBA; --skip-bg: #1E2D2B; --note-bg: #18262D; --note-line: #2F4350;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--text);
+  padding-block: 16px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1 { margin: 0; font: 800 clamp(28px, 6vw, 38px)/1.15 var(--display); text-wrap: balance; }
+h2 { margin: 0; font: 800 22px/1.25 var(--display); text-wrap: balance; }
+h3 { margin: 0; font: 700 17px/1.3 var(--display); }
+p { margin: 0; }
+.kicker { margin: 0 0 8px; font: 600 12px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { margin-top: 10px; color: var(--muted); max-width: 60ch; }
+.note { color: var(--muted); font-size: 14px; }
+:is(button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 14px; }
+.brand { font: 700 13px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ghost { min-height: 40px; padding: 0 14px; border: 2px solid var(--line); border-radius: 10px; background: transparent; font: 600 14px var(--text); cursor: pointer; }
+.ghost.danger { border-color: var(--bad); color: var(--bad); }
+.link { background: none; border: 0; padding: 8px 2px; color: var(--accent); font: 600 14px var(--text); text-decoration: underline; cursor: pointer; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 14px; }
+.btn { min-height: 56px; padding: 10px 22px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); font: 700 17px/1.2 var(--display); cursor: pointer; flex: 1 1 200px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.sm { min-height: 48px; padding: 8px 18px; font-size: 16px; flex: 0 0 auto; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.field { display: grid; gap: 6px; font-size: 14px; color: var(--muted); margin-top: 14px; }
+.field input { min-height: 52px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); font: 500 18px var(--text); width: 100%; }
+ul.rules { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--ink); }
+.chipline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font: 700 12px/1.2 var(--text); background: var(--ink); color: var(--bg); }
+.pill.soft { background: var(--skip-bg); color: var(--ink); }
+
+/* вкладки блоков */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; }
+.tab { min-height: 56px; padding: 6px 4px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; display: grid; gap: 2px; align-content: center; justify-items: center; font: 700 14px/1.2 var(--display); }
+.tab small { font: 500 12px/1.2 var(--text); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tab.cur { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.tab.cur small { color: var(--on-accent); opacity: .9; }
+.blockname { margin: 14px 0 0; font: 700 14px var(--text); color: var(--muted); }
+
+/* задания */
+.tcard { position: relative; }
+.thead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.donemark { font-size: 13px; font-weight: 600; color: var(--ok); opacity: 0; }
+.tcard.done .donemark { opacity: 1; }
+.task-box { margin-top: 12px; padding: 16px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.task { font: 800 clamp(26px, 6.2vw, 38px)/1.45 var(--display); overflow-wrap: anywhere; }
+.task.wordy { font: 700 clamp(19px, 4.6vw, 24px)/1.5 var(--display); }
+.task sup { font-size: .6em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .14em; line-height: 1.12; font-size: .92em; }
+.fr > .n { padding: 0 .22em .06em; border-bottom: .09em solid currentColor; }
+.fr > .d { padding: .06em .22em 0; }
+.fig { margin-top: 10px; display: flex; justify-content: center; color: var(--ink); }
+.fig svg { width: 100%; max-width: 380px; height: auto; }
+.fig text { font: 600 15px var(--text); }
+.fig .arc { stroke: var(--accent); stroke-width: 2.5; }
+.fig line, .fig path { stroke-width: 2; stroke-linecap: round; }
+.answers { display: grid; gap: 12px; margin-top: 14px; grid-template-columns: minmax(0, 1fr); }
+.frow { display: grid; gap: 6px; min-width: 0; }
+.frow .q { font-size: 15px; font-weight: 600; }
+.inp { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pre, .suf { font: 700 20px/1 var(--display); white-space: nowrap; }
+.inp input { flex: 1 1 0; width: 0; min-width: 0; min-height: 54px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); font: 600 20px var(--text); }
+.inp input:focus { border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cb { min-width: 40px; min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font: 700 16px var(--text); cursor: pointer; color: var(--muted); }
+fieldset.radio { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
+fieldset.radio legend { padding: 0; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 52px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; background: var(--bg); font-weight: 500; }
+.opt input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex: 0 0 auto; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--note-bg); }
+.unk { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 15px; color: var(--muted); cursor: pointer; width: fit-content; min-height: 40px; }
+.unk input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.tcard.isunk .answers { opacity: .45; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 18px; }
+.warnbox { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.warnbox .actions { margin-top: 12px; }
+
+/* результат */
+.tiles { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+.tile { border-radius: 14px; padding: 14px 8px; text-align: center; border: 2px solid var(--line); }
+.tile .num { display: block; font: 800 34px/1 var(--display); font-variant-numeric: tabular-nums; }
+.tile .cap { font-size: 13px; }
+.tile.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.tile.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.tile.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.zone { flex-wrap:wrap; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.zone-tag { padding: 6px 12px; border-radius: 999px; font: 700 13px/1.2 var(--text); }
+.zone-tag.ok { background: var(--ok-bg); color: var(--ok); }
+.zone-tag.warn { background: var(--warn-bg); color: var(--warn); }
+.zone-tag.bad { background: var(--bad-bg); color: var(--bad); }
+.rows { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); }
+.row .ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 15px var(--text); }
+.row.ok { border-color: var(--ok); background: var(--ok-bg); }
+.row.ok .ic { background: var(--ok); color: var(--ok-bg); }
+.row.part { border-color: var(--warn); background: var(--warn-bg); }
+.row.part .ic { background: var(--warn); color: var(--warn-bg); }
+.row.bad { border-color: var(--bad); background: var(--bad-bg); }
+.row.bad .ic { background: var(--bad); color: var(--bad-bg); }
+.row .tt { font-weight: 700; }
+.row .st { font-size: 13px; font-weight: 600; margin-left: 6px; }
+.row.ok .st { color: var(--ok); } .row.part .st { color: var(--warn); } .row.bad .st { color: var(--bad); }
+.row .cls { font-size: 12px; color: var(--muted); margin-left: 6px; }
+.row .ans { margin-top: 4px; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.row .ans .f.good::after { content: " ✓"; font-weight: 800; color: var(--ok); }
+.row .ans .f.wrong::after { content: " ✕"; font-weight: 800; color: var(--bad); }
+.row .right { margin-top: 4px; font-size: 13px; color: var(--muted); }
+textarea.out { width: 100%; min-height: 260px; margin-top: 10px; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); font: 400 14px/1.55 var(--text); resize: vertical; }
+details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.status { min-height: 24px; margin-top: 8px; font-size: 14px; color: var(--ok); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head><body><div class="wrap" id="app"></div>
+
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function fmt(s) {
+  let h = esc(s);
+  h = h.replace(/\^\(([^)]*)\)/g, "<sup>$1</sup>");
+  h = h.replace(/\{([^{}|]*)\|([^{}]*)\}/g, '<span class="fr"><span class="n">$1</span><span class="d">$2</span></span>');
+  return h.replace(/\n/g, "<br>");
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ---------- чертежи ---------- */
+const D2R = Math.PI / 180;
+const PT = (cx, cy, r, a) => [cx + r * Math.cos(a * D2R), cy - r * Math.sin(a * D2R)];
+const n1 = n => n.toFixed(1);
+const arcPath = (cx, cy, r, a1, a2) => {
+  const p1 = PT(cx, cy, r, a1), p2 = PT(cx, cy, r, a2);
+  return `<path class="arc" fill="none" d="M${n1(p1[0])} ${n1(p1[1])} A${r} ${r} 0 ${(a2 - a1) > 180 ? 1 : 0} 0 ${n1(p2[0])} ${n1(p2[1])}"/>`;
+};
+const ln = (x1, y1, x2, y2) => `<line fill="none" stroke="currentColor" x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}"/>`;
+const tx = (x, y, t, anchor) => `<text fill="currentColor" x="${n1(x)}" y="${n1(y)}" text-anchor="${anchor || "middle"}">${t}</text>`;
+function ticks(x1, y1, x2, y2, n) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+  const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const off = (i - (n - 1) / 2) * 6, cx = mx + ux * off, cy = my + uy * off;
+    s += ln(cx - nx * 7, cy - ny * 7, cx + nx * 7, cy + ny * 7);
+  }
+  return s;
+}
+const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Чертёж к задаче" xmlns="http://www.w3.org/2000/svg">${body.join("")}</svg>`;
+const FIGS = {
+  adj() {
+    const cx = 170, cy = 118, B = PT(cx, cy, 104, 70);
+    return svg(340, 150, [
+      ln(20, cy, 320, cy), ln(cx, cy, B[0], B[1]),
+      arcPath(cx, cy, 30, 70, 180), arcPath(cx, cy, 44, 0, 70),
+      tx(20, 142, "A"), tx(320, 142, "C"), tx(cx, 142, "O"), tx(B[0] + 8, B[1] - 4, "B")
+    ]);
+  },
+  vert() {
+    const cx = 170, cy = 100;
+    const A = PT(cx, cy, 140, 200), C = PT(cx, cy, 140, 20), B = PT(cx, cy, 90, 130), D = PT(cx, cy, 90, 310);
+    const l1 = PT(cx, cy, 68, 165), l2 = PT(cx, cy, 68, 345);
+    return svg(340, 200, [
+      ln(A[0], A[1], C[0], C[1]), ln(B[0], B[1], D[0], D[1]),
+      arcPath(cx, cy, 34, 130, 200), arcPath(cx, cy, 34, 310, 380),
+      tx(A[0] - 6, A[1] + 16, "A"), tx(B[0] - 8, B[1] - 6, "B"), tx(C[0] + 10, C[1] - 4, "C"), tx(D[0] + 10, D[1] + 14, "D"), tx(cx + 10, cy - 14, "O"),
+      tx(l1[0], l1[1], "(3x + 10)°"), tx(l2[0], l2[1] + 4, "(5x − 30)°")
+    ]);
+  },
+  tri() {
+    const t1 = { A: [30, 40], B: [60, 120], C: [150, 100] };
+    const sh = 180, t2 = { D: [t1.A[0] + sh, t1.A[1]], E: [t1.B[0] + sh, t1.B[1]], F: [t1.C[0] + sh, t1.C[1]] };
+    const dirBA = Math.atan2(t1.B[1] - t1.A[1], t1.A[0] - t1.B[0]) / D2R;
+    const dirBC = Math.atan2(t1.B[1] - t1.C[1], t1.C[0] - t1.B[0]) / D2R;
+    return svg(360, 160, [
+      ln(...t1.A, ...t1.B), ln(...t1.B, ...t1.C), ln(...t1.C, ...t1.A),
+      ln(...t2.D, ...t2.E), ln(...t2.E, ...t2.F), ln(...t2.F, ...t2.D),
+      ticks(...t1.A, ...t1.B, 1), ticks(...t1.B, ...t1.C, 2),
+      ticks(...t2.D, ...t2.E, 1), ticks(...t2.E, ...t2.F, 2),
+      arcPath(t1.B[0], t1.B[1], 24, dirBC, dirBA), arcPath(t2.E[0], t2.E[1], 24, dirBC, dirBA),
+      tx(t1.A[0] - 8, t1.A[1] - 2, "A"), tx(t1.B[0] - 6, t1.B[1] + 18, "B"), tx(t1.C[0] + 10, t1.C[1] - 2, "C"),
+      tx(t2.D[0] - 8, t2.D[1] - 2, "D"), tx(t2.E[0] - 6, t2.E[1] + 18, "E"), tx(t2.F[0] + 10, t2.F[1] - 2, "F")
+    ]);
+  },
+  iso() {
+    const B = [170, 24], A = [130, 134], C = [210, 134];
+    return svg(340, 160, [
+      ln(...A, ...B), ln(...B, ...C), ln(...C, ...A),
+      ticks(...A, ...B, 1), ticks(...B, ...C, 1),
+      arcPath(B[0], B[1], 30, 250, 290), tx(170, 82, "40°"),
+      tx(A[0] - 10, A[1] + 16, "A"), tx(B[0] + 12, B[1] - 4, "B"), tx(C[0] + 10, C[1] + 16, "C")
+    ]);
+  }
+};
+
+
+/* ---------- проверка ответов ---------- */
+const SUPD = { "⁰": 0, "¹": 1, "²": 2, "³": 3, "⁴": 4, "⁵": 5, "⁶": 6, "⁷": 7, "⁸": 8, "⁹": 9 };
+function baseClean(s) {
+  s = String(s).toLowerCase();
+  s = s.replace(/[\u2010-\u2015\u2212]/g, "-");
+  s = s.replace(/[×·⋅∙•]/g, "*").replace(/÷/g, ":");
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + Array.from(m).map(c => SUPD[c]).join(""));
+  s = s.replace(/[\[{]/g, "(").replace(/[\]}]/g, ")").replace(/,/g, ".").replace(/°/g, "");
+  return s.replace(/\s+/g, " ").trim();
+}
+
+/* многочлены: ключ "a1b2" = a·b², "" = число */
+function keyToMap(k) { const m = {}; k.replace(/([a-z])(\d+)/g, (_, l, e) => { m[l] = +e; }); return m; }
+function mapToKey(m) { return Object.keys(m).sort().filter(l => m[l] > 0).map(l => l + m[l]).join(""); }
+function pClean(r) { for (const k in r) if (Math.abs(r[k]) < 1e-12) delete r[k]; return r; }
+function pAdd(a, b, sg) { const r = Object.assign({}, a); for (const k in b) r[k] = (r[k] || 0) + sg * b[k]; return pClean(r); }
+function pMul(a, b) {
+  const r = {};
+  for (const ka in a) for (const kb in b) {
+    const m = keyToMap(ka), n = keyToMap(kb);
+    for (const l in n) m[l] = (m[l] || 0) + n[l];
+    const k = mapToKey(m); r[k] = (r[k] || 0) + a[ka] * b[kb];
+  }
+  return pClean(r);
+}
+function pPow(a, n) { let r = { "": 1 }; for (let i = 0; i < n; i++) r = pMul(r, a); return r; }
+const pIsConst = p => Object.keys(p).every(k => k === "");
+const pVal = p => p[""] || 0;
+function pEq(a, b) {
+  const ks = new Set(Object.keys(a).concat(Object.keys(b)));
+  for (const k of ks) if (Math.abs((a[k] || 0) - (b[k] || 0)) > 1e-9) return false;
+  return true;
+}
+
+function tokenize(s) {
+  const t = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === " ") { i++; continue; }
+    if (/[0-9.]/.test(c)) {
+      let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+      const num = s.slice(i, j);
+      if (!/^(\d+(\.\d+)?|\.\d+)$/.test(num)) return null;
+      t.push({ k: "n", v: parseFloat(num) }); i = j; continue;
+    }
+    if (/[a-z]/.test(c)) { t.push({ k: "v", v: c }); i++; continue; }
+    if ("+-*/:^()".indexOf(c) >= 0) { t.push({ k: "o", v: c }); i++; continue; }
+    return null;
+  }
+  return t;
+}
+function parsePoly(str) {
+  const tokens = tokenize(str);
+  if (!tokens || !tokens.length) return null;
+  let i = 0;
+  const peek = () => tokens[i], next = () => tokens[i++];
+  const isOp = (t, v) => t && t.k === "o" && t.v === v;
+  function expr() {
+    let v = term();
+    while (peek() && peek().k === "o" && (peek().v === "+" || peek().v === "-")) {
+      const op = next().v; v = pAdd(v, term(), op === "+" ? 1 : -1);
+    }
+    return v;
+  }
+  function term() {
+    let v = unary();
+    for (;;) {
+      const t = peek();
+      if (!t) break;
+      if (isOp(t, "*")) { next(); v = pMul(v, unary()); }
+      else if (isOp(t, "/") || isOp(t, ":")) {
+        next(); const d = unary();
+        if (!pIsConst(d) || Math.abs(pVal(d)) < 1e-12) throw new Error("div");
+        v = pMul(v, { "": 1 / pVal(d) });
+      }
+      else if (t.k === "v" || isOp(t, "(")) { v = pMul(v, power()); }
+      else break;
+    }
+    return v;
+  }
+  function unary() {
+    if (isOp(peek(), "-")) { next(); return pMul(unary(), { "": -1 }); }
+    if (isOp(peek(), "+")) { next(); return unary(); }
+    return power();
+  }
+  function power() {
+    let b = atom();
+    if (isOp(peek(), "^")) {
+      next();
+      let e;
+      if (isOp(peek(), "-")) { next(); e = pMul(atom(), { "": -1 }); } else e = atom();
+      if (!pIsConst(e)) throw new Error("exp");
+      const n = pVal(e);
+      if (!Number.isInteger(n) || n < 0 || n > 12) throw new Error("exp");
+      b = pPow(b, n);
+    }
+    return b;
+  }
+  function atom() {
+    const t = next();
+    if (!t) throw new Error("eof");
+    if (t.k === "n") return { "": t.v };
+    if (t.k === "v") { const o = {}; o[t.v + "1"] = 1; return o; }
+    if (isOp(t, "(")) { const v = expr(); if (!isOp(next(), ")")) throw new Error("paren"); return v; }
+    throw new Error("atom");
+  }
+  try {
+    const r = expr();
+    return i === tokens.length ? r : null;
+  } catch (e) { return null; }
+}
+function termCount(str) {
+  const t = tokenize(str); if (!t) return 0;
+  let depth = 0, c = 1, prevOperand = false;
+  for (const x of t) {
+    if (x.k === "o") {
+      if (x.v === "(") { depth++; prevOperand = false; }
+      else if (x.v === ")") { depth--; prevOperand = true; }
+      else if ((x.v === "+" || x.v === "-") && depth === 0 && prevOperand) { c++; prevOperand = false; }
+      else prevOperand = false;
+    } else prevOperand = true;
+  }
+  return c;
+}
+
+/* число: целое, десятичная, обыкновенная дробь или смешанное число; выражения не принимаем */
+function numValue(raw) {
+  let s = baseClean(raw);
+  s = s.split("=").pop().trim();
+  s = s.replace(/[а-яё₽$%]/g, "").replace(/\.+$/, "").replace(/^-\s+/, "-").trim();
+  s = s.replace(/(\d)\s+(?=\d{3}(?!\d))/g, "$1");
+  let m = s.match(/^(-?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (m) { const d = +m[4]; return d ? (m[1] ? -1 : 1) * (+m[2] + (+m[3]) / d) : null; }
+  m = s.match(/^(-?\d+(?:\.\d+)?)(?:\s*\/\s*(-?\d+(?:\.\d+)?))?$/);
+  if (!m) return null;
+  if (m[2] === undefined) return parseFloat(m[1]);
+  const d = parseFloat(m[2]);
+  return d ? parseFloat(m[1]) / d : null;
+}
+function checkNum(raw, f) {
+  const v = numValue(raw);
+  return v !== null && Math.abs(v - f.ans) <= 1e-9 * Math.max(1, Math.abs(f.ans));
+}
+function checkExp(raw, f) {
+  const s = baseClean(raw).replace(/х/g, "x").replace(/а/g, "a").split("=").pop().trim();
+  const p = parsePoly(s), t = parsePoly(f.ans);
+  if (!p || !t || !pEq(p, t)) return false;
+  if (f.noParens && /[()]/.test(s)) return false;
+  if (f.maxTerms && termCount(s) > f.maxTerms) return false;
+  return true;
+}
+function checkEq(raw, f) {
+  const s = baseClean(raw).replace(/х/g, "x").replace(/а/g, "a");
+  const parts = s.split("=");
+  if (parts.length !== 2) return false;
+  const L = parsePoly(parts[0]), R = parsePoly(parts[1]);
+  if (!L || !R) return false;
+  const D = pAdd(L, R, -1);
+  const keys = Object.keys(D).filter(k => k !== "");
+  if (keys.length !== 1 || !/^[a-z]1$/.test(keys[0])) return false;
+  const a = D[keys[0]], b = D[""] || 0;
+  const root = -b / a;
+  if (!f.roots.some(r => Math.abs(r - root) < 1e-9)) return false;
+  const nums = (s.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  return f.need.every(n => nums.indexOf(n) >= 0);
+}
+function checkField(f, v) {
+  v = String(v);
+  if (f.t === "radio") return Number(v) === f.ans;
+  if (f.t === "num") return checkNum(v, f);
+  if (f.t === "exp") return checkExp(v, f);
+  if (f.t === "eq") return checkEq(v, f);
+  return false;
+}
+
+const BLOCKS = [{"id":1,"name":"Фундамент 5–6 классов"},{"id":2,"name":"Алгебра 7 класса"},{"id":3,"name":"Текстовые задачи и логика"},{"id":4,"name":"Геометрия 7 класса"}];
+const SKILLS = [{"id":"f1","b":1,"cls":"5–6 класс","title":"Дроби: общий знаменатель","task":"{5|6} − {3|8} = ?","fields":[{"t":"num","ans":0.4583333333333333,"disp":"11/24","frac":true,"ph":"дробью, например 3/4"}]},{"id":"f2","b":1,"cls":"6 класс","title":"Дроби: деление","task":"{2|3} : {4|9} = ?","fields":[{"t":"num","ans":1.5,"disp":"3/2 (или 1 1/2)","frac":true,"ph":"дробью, например 3/4"}]},{"id":"f3","b":1,"cls":"6 класс","title":"Смешанные числа","task":"2{1|3} − 1{1|2} = ?","fields":[{"t":"num","ans":0.8333333333333334,"disp":"5/6","frac":true,"ph":"дробью, например 3/4"}]},{"id":"f4","b":1,"cls":"5–6 класс","title":"Десятичные дроби: запятая","task":"а) 0,6 · 0,05 = ?\nб) 3,6 : 0,12 = ?","fields":[{"t":"num","ans":0.03,"disp":"0,03","lab":"а)","pre":"а)"},{"t":"num","ans":30,"disp":"30","lab":"б)","pre":"б)"}]},{"id":"f5","b":1,"cls":"6 класс","title":"Отрицательные числа: сложение","task":"а) −7 + 12 = ?\nб) −15 + 9 = ?","fields":[{"t":"num","ans":5,"disp":"5","lab":"а)","pre":"а)"},{"t":"num","ans":-6,"disp":"−6","lab":"б)","pre":"б)"}]},{"id":"f6","b":1,"cls":"6 класс","title":"Минус перед скобкой и вычитание отрицательного","task":"а) 5 − (−3) = ?\nб) −(4 − 9) = ?","fields":[{"t":"num","ans":8,"disp":"8","lab":"а)","pre":"а)"},{"t":"num","ans":5,"disp":"5","lab":"б)","pre":"б)"}]},{"id":"f7","b":1,"cls":"5–6 класс","title":"Порядок действий","task":"36 − 2 · (7 − 4)^(2) : 3 = ?","fields":[{"t":"num","ans":30,"disp":"30"}]},{"id":"f8","b":1,"cls":"5–6 класс","title":"Распределительный закон","task":"Вычисли удобным способом:\n63 · 17 + 63 · 83","fields":[{"t":"num","ans":6300,"disp":"6300"}]},{"id":"a1","b":2,"cls":"7 класс","title":"Линейное уравнение: перенос слагаемых","task":"7x − 4 = 3x + 12","fields":[{"t":"num","ans":4,"disp":"4","pre":"x ="}]},{"id":"a2","b":2,"cls":"7 класс","title":"Уравнение: дробный и отрицательный коэффициент","task":"а) {2|3}x = 10\nб) −4x = 14","fields":[{"t":"num","ans":15,"disp":"15","lab":"а)","pre":"а) x ="},{"t":"num","ans":-3.5,"disp":"−3,5 (или −7/2)","lab":"б)","pre":"б) x =","frac":true}]},{"id":"a3","b":2,"cls":"7 класс","title":"Свойства степеней","task":"Упрости:\n(x^(2))^(3) · x^(4) : x^(5)","fields":[{"t":"exp","ans":"x^5","disp":"x⁵","ph":"степень пиши так: x^7","vars":["x"]}]},{"id":"a4","b":2,"cls":"7 класс","title":"Приведение подобных слагаемых","task":"Упрости:\n5a − 3b + 2a + b − 4a","fields":[{"t":"exp","ans":"3a-2b","noParens":true,"maxTerms":2,"disp":"3a − 2b","ph":"буквы латинские: a, b","vars":["a","b"]}]},{"id":"a5","b":2,"cls":"7 класс","title":"Раскрытие скобок","task":"Упрости:\n3(2x − 4) − (x − 5)","fields":[{"t":"exp","ans":"5x-7","noParens":true,"disp":"5x − 7","ph":"без скобок","vars":["x"]}]},{"id":"a6","b":2,"cls":"7 класс","title":"Линейная функция: смысл k и b","task":"y = −2x + 3","fields":[{"t":"radio","lab":"число 3","q":"Что показывает число 3?","opts":["Наклон графика","Точку, где график пересекает ось y","Точку, где график пересекает ось x"],"ans":1},{"t":"radio","lab":"число −2","q":"Что показывает число −2?","opts":["Точку, где график пересекает ось x","Точку, где график пересекает ось y","Наклон графика"],"ans":2},{"t":"radio","lab":"график","q":"Если смотреть слева направо, график идёт:","opts":["вверх","вниз","горизонтально"],"ans":1}]},{"id":"a7","b":2,"cls":"7 класс","title":"Координаты точек графика","task":"а) Лежит ли точка A(2; −1) на графике y = 3x − 7?\nб) График y = 2x − 6 пересекает оси координат.","fields":[{"t":"radio","lab":"а) точка A","q":"а) Точка A лежит на графике?","opts":["Да","Нет"],"ans":0},{"t":"num","ans":-6,"disp":"−6","lab":"б) с осью y","q":"б) С осью y в точке:","pre":"(0;","suf":")"},{"t":"num","ans":3,"disp":"3","lab":"б) с осью x","q":"С осью x в точке:","pre":"(","suf":"; 0)"}]},{"id":"t1","b":3,"cls":"5–6 класс","title":"Проценты: найти процент от числа","task":"Куртка стоила 2400 ₽. Цену снизили на 15%. Сколько стоит куртка сейчас?","fields":[{"t":"num","ans":2040,"disp":"2040","suf":"₽"}]},{"id":"t2","b":3,"cls":"6 класс","title":"Проценты: найти число по проценту","task":"15% некоторого числа равны 36. Найди это число.","fields":[{"t":"num","ans":240,"disp":"240"}]},{"id":"t3","b":3,"cls":"6 класс","title":"Пропорция","task":"Реши пропорцию и найди x:\n{x|12} = {5|8}","fields":[{"t":"num","ans":7.5,"disp":"7,5","pre":"x =","frac":true}]},{"id":"t4","b":3,"cls":"6–7 класс","title":"Условие задачи → уравнение","task":"В двух коробках вместе 45 карандашей. В первой на 7 больше, чем во второй.\nСоставь уравнение и найди, сколько карандашей во второй коробке.","fields":[{"t":"eq","lab":"уравнение","q":"Уравнение:","roots":[19,26],"need":[7,45],"disp":"x + (x + 7) = 45","ph":"запиши уравнение","vars":["x"]},{"t":"num","ans":19,"disp":"19","lab":"во второй коробке","q":"Во второй коробке:","suf":"шт."}]},{"id":"g1","b":4,"cls":"7 класс","title":"Смежные углы","task":"AC — прямая. ∠AOB на 40° больше ∠BOC.\nНайди оба угла.","fields":[{"t":"num","ans":70,"disp":"70°","lab":"∠BOC","pre":"∠BOC =","suf":"°"},{"t":"num","ans":110,"disp":"110°","lab":"∠AOB","pre":"∠AOB =","suf":"°"}],"fig":"adj"},{"id":"g2","b":4,"cls":"7 класс","title":"Вертикальные углы","task":"Прямые AC и BD пересекаются в точке O.\n∠AOB = (3x + 10)°, ∠COD = (5x − 30)°.\nНайди x и ∠AOB.","fields":[{"t":"num","ans":20,"disp":"20","lab":"x","pre":"x ="},{"t":"num","ans":70,"disp":"70°","lab":"∠AOB","pre":"∠AOB =","suf":"°"}],"fig":"vert"},{"id":"g3","b":4,"cls":"7 класс","title":"Признаки равенства треугольников","task":"На чертеже AB = DE, BC = EF и ∠B = ∠E.\nРавны ли треугольники ABC и DEF?","fields":[{"t":"radio","lab":"","q":"Выбери верный ответ:","opts":["Равны по трём сторонам","Равны по двум сторонам и углу между ними","Равны по стороне и двум углам","Равенство доказать нельзя"],"ans":1}],"fig":"tri"},{"id":"g4","b":4,"cls":"7 класс","title":"Равнобедренный треугольник","task":"В треугольнике ABC стороны AB = BC, ∠B = 40°.\nНайди ∠A и ∠C.","fields":[{"t":"num","ans":70,"disp":"70°","lab":"∠A","pre":"∠A =","suf":"°"},{"t":"num","ans":70,"disp":"70°","lab":"∠C","pre":"∠C =","suf":"°"}],"fig":"iso"}];
+
+/* ---------- состояние ---------- */
+const KEY = "matkarta-check7-v1";
+let S = { name: "", a: {}, u: {}, blk: 0, view: "start", fin: 0 };
+let confirmReset = false, askFinish = null, showRight = false, statusMsg = "";
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const o = JSON.parse(raw); S = Object.assign(S, o); if (!["start", "test", "result"].includes(S.view)) S.view = "start"; }
+  } catch (e) { /* без сохранения тоже работает */ }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+const blank = v => v === undefined || v === null || String(v).trim() === "";
+function isDone(sk) {
+  if (S.u[sk.id]) return true;
+  const v = S.a[sk.id] || [];
+  return sk.fields.every((f, i) => !blank(v[i]));
+}
+function evalSkill(sk) {
+  const vals = S.a[sk.id] || [], unk = !!S.u[sk.id];
+  const res = sk.fields.map((f, i) => {
+    const v = vals[i], empty = unk || blank(v);
+    return { empty, v, ok: !empty && checkField(f, v) };
+  });
+  const n = res.filter(r => r.ok).length;
+  const st = n === res.length ? "ok" : n > 0 ? "part" : "bad";
+  const label = st === "ok" ? "верно" : st === "part" ? "частично" : unk ? "не знаю" : res.every(r => r.empty) ? "нет ответа" : "пока не получилось";
+  return { sk, res, st, unk, label };
+}
+function blockZone(bid) {
+  const ev = SKILLS.filter(s => s.b === bid).map(evalSkill);
+  const score = ev.reduce((a, e) => a + (e.st === "ok" ? 1 : e.st === "part" ? .5 : 0), 0) / ev.length;
+  return { ev, zone: score >= .8 ? "ok" : score >= .5 ? "warn" : "bad" };
+}
+const ZONE = { ok: "Получается хорошо", warn: "Есть что повторить", bad: "Нужно подтянуть" };
+const ICON = { ok: "✓", part: "◐", bad: "✕" };
+function shown(f, v) {
+  if (blank(v)) return "—";
+  if (f.t === "radio") return f.opts[Number(v)] || "—";
+  return String(v).trim();
+}
+const rightText = f => f.t === "radio" ? f.opts[f.ans] : f.disp;
+function ansPieces(e) {
+  return e.sk.fields.map((f, i) => {
+    const r = e.res[i];
+    const txt = e.unk ? "не знаю" : shown(f, r.v);
+    return { lab: f.lab || "", txt, ok: r.ok, empty: r.empty };
+  });
+}
+
+/* ---------- экраны ---------- */
+function topBar(extra) {
+  return `<div class="top"><span class="brand">Входная проверка · математика</span><div>${extra || ""}</div></div>`;
+}
+function renderStart() {
+  const started = Object.keys(S.a).length || Object.keys(S.u).length;
+  const blocks = BLOCKS.map(b => `<span class="pill soft">${esc(b.name)}</span>`).join("");
+  return `${topBar()}
+  <header>
+    <p class="kicker">7 класс · первый урок</p>
+    <h1>Входная проверка по математике</h1>
+    <p class="lede">${SKILLS.length} небольших задач из 5, 6 и 7 классов. Это не оценка в журнал. Ответы покажут, что у тебя уже получается хорошо, а что стоит подтянуть, чтобы дальше было легче.</p>
+  </header>
+  <section class="card">
+    <h2>Как решать</h2>
+    <ul class="rules">
+      <li>Решай на листочке, без калькулятора и подсказок.</li>
+      <li>Не получается? Отметь «Не знаю, как решать» и иди дальше. Это нормально.</li>
+      <li>Дробь пиши через косую черту: 3/4. Десятичную через запятую: 0,5.</li>
+      <li>Минус, дробь и степень можно вставить кнопками под полем. Степень пишется так: x^2.</li>
+      <li>Времени нужно около 30–40 минут. Можно закрыть страницу и вернуться: ответы сохраняются в этом браузере.</li>
+      <li>В конце появится результат. Сделай с него скриншот или нажми «Скопировать результат» и отправь репетитору.</li>
+    </ul>
+    <div class="chipline" aria-label="Блоки">${blocks}</div>
+  </section>
+  <section class="card">
+    <label class="field"><span>Как тебя зовут? (необязательно, чтобы имя было на результате)</span><input id="name" type="text" autocomplete="off" value="${esc(S.name)}"></label>
+    <div class="actions"><button class="btn primary" data-act="start">${started ? "Продолжить" : "Начать"}</button></div>
+  </section>`;
+}
+
+function fieldHtml(sk, f, i, dis) {
+  const id = `f-${sk.id}-${i}`, val = (S.a[sk.id] || [])[i];
+  if (f.t === "radio") {
+    return `<fieldset class="radio"${dis ? " disabled" : ""}><legend>${fmt(f.q)}</legend>${f.opts.map((o, k) =>
+      `<label class="opt"><input type="radio" name="${id}" value="${k}" data-sk="${sk.id}" data-i="${i}"${String(val) === String(k) ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}</fieldset>`;
+  }
+  const chips = f.t === "num" ? (f.frac ? ["−", "/"] : ["−"]) : f.t === "eq" ? ["x", "+", "−", "(", ")", "="] : ["−", "^", "(", ")"].concat(f.vars || []);
+  const inputmode = f.t === "num" && !f.frac ? "decimal" : "text";
+  return `<div class="frow">${f.q ? `<label class="q" for="${id}">${fmt(f.q)}</label>` : ""}
+    <div class="inp">${f.pre ? `<span class="pre">${esc(f.pre)}</span>` : ""}<input id="${id}" type="text" inputmode="${inputmode}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-sk="${sk.id}" data-i="${i}" value="${esc(val === undefined ? "" : val)}" placeholder="${esc(f.ph || "ответ")}" aria-label="${esc(f.lab || "Ответ")}"${dis ? " disabled" : ""}>${f.suf ? `<span class="suf">${esc(f.suf)}</span>` : ""}</div>
+    <div class="chips">${chips.map(c => `<button type="button" class="cb" data-act="chip" data-ch="${c}" data-for="${id}"${dis ? " disabled" : ""} aria-label="вставить ${c}">${c}</button>`).join("")}</div></div>`;
+}
+function taskCard(sk, n) {
+  const dis = !!S.u[sk.id];
+  const plain = sk.task.replace(/\{[^|}]*\|[^}]*\}/g, "0").replace(/\^\([^)]*\)/g, "");
+  return `<section class="card tcard${isDone(sk) ? " done" : ""}${dis ? " isunk" : ""}" id="card-${sk.id}" data-card="${sk.id}">
+    <div class="thead"><span class="pill">Задание ${n}</span><span class="donemark">ответ записан ✓</span></div>
+    <div class="task-box"><div class="task${plain.length > 44 ? " wordy" : ""}">${fmt(sk.task)}</div>${sk.fig ? `<div class="fig">${FIGS[sk.fig]()}</div>` : ""}</div>
+    <div class="answers">${sk.fields.map((f, i) => fieldHtml(sk, f, i, dis)).join("")}</div>
+    <label class="unk"><input type="checkbox" data-unk="${sk.id}"${dis ? " checked" : ""}> Не знаю, как решать</label>
+  </section>`;
+}
+function tabCounts() {
+  return BLOCKS.map(b => { const sks = SKILLS.filter(s => s.b === b.id); return { done: sks.filter(isDone).length, n: sks.length }; });
+}
+function renderTest() {
+  const b = BLOCKS[S.blk], sks = SKILLS.filter(s => s.b === b.id), c = tabCounts(), last = S.blk === BLOCKS.length - 1;
+  const tabs = BLOCKS.map((x, i) => `<button class="tab${i === S.blk ? " cur" : ""}" data-act="blk" data-i="${i}" id="tab-${i}"${i === S.blk ? ' aria-current="step"' : ""}>Блок ${x.id}<small>${c[i].done} из ${c[i].n}</small></button>`).join("");
+  const cards = sks.map(sk => taskCard(sk, SKILLS.indexOf(sk) + 1)).join("");
+  let warn = "";
+  if (askFinish) warn = `<div class="warnbox" role="alert">Нет ответа в заданиях: ${askFinish.join(", ")}. Можно вернуться и дописать или показать результат как есть.
+    <div class="actions"><button class="btn sm" data-act="back-fill">Вернуться к заданиям</button><button class="btn sm primary" data-act="finish-force">Показать результат</button></div></div>`;
+  return `${topBar(`<button class="ghost" data-act="home">В начало</button>`)}
+  <nav class="tabs" aria-label="Блоки заданий">${tabs}</nav>
+  <p class="blockname">${esc(b.name)}</p>
+  ${cards}
+  ${warn}
+  <div class="nav">
+    <button class="btn sm" data-act="prev"${S.blk === 0 ? " disabled" : ""}>← Назад</button>
+    <button class="btn sm primary" data-act="${last ? "finish" : "next"}">${last ? "Закончить и посмотреть результат" : "Дальше →"}</button>
+  </div>`;
+}
+
+function rowHtml(e) {
+  const pcs = ansPieces(e).map(p => `<span class="f ${p.empty ? "" : p.ok ? "good" : "wrong"}">${p.lab ? esc(p.lab) + ": " : ""}${esc(p.txt)}</span>`).join("");
+  const right = showRight && e.st !== "ok" ? `<div class="right">Правильно: ${e.sk.fields.map(f => (f.lab ? f.lab + ": " : "") + rightText(f)).join("; ")}</div>` : "";
+  return `<li class="row ${e.st}"><span class="ic" aria-hidden="true">${ICON[e.st]}</span><div><div><span class="tt">${esc(e.sk.title)}</span><span class="st">${e.label}</span><span class="cls">${esc(e.sk.cls)}</span></div><div class="ans">${pcs}</div>${right}</div></li>`;
+}
+function totals() {
+  const all = SKILLS.map(evalSkill);
+  return { all, ok: all.filter(e => e.st === "ok").length, part: all.filter(e => e.st === "part").length, bad: all.filter(e => e.st === "bad").length };
+}
+function renderResult() {
+  const T = totals(), nm = S.name.trim();
+  const d = new Date(S.fin || Date.now()).toLocaleDateString("ru-RU");
+  const blocks = BLOCKS.map(b => {
+    const z = blockZone(b.id);
+    return `<section class="card"><div class="zone"><h3>Блок ${b.id}. ${esc(b.name)}</h3><p>Полностью верно — ${z.ev.filter(e=>e.st==="ok").length} из ${z.ev.length}</p><span class="zone-tag ${z.zone}">${ZONE[z.zone]}</span></div><ul class="rows">${z.ev.map(rowHtml).join("")}</ul></section>`;
+  }).join("");
+  return `${topBar(confirmReset
+    ? `<button class="ghost danger" data-act="reset-yes">Да, стереть ответы</button> <button class="ghost" data-act="reset-no">Отмена</button>`
+    : `<button class="ghost" data-act="reset">Пройти заново</button>`)}
+  <header>
+    <p class="kicker">Результат · ${esc(d)}</p>
+    <h1>${nm ? esc(nm) + ", твоя карта навыков" : "Твоя карта навыков"}</h1>
+    <p class="lede">Ниже — результат по каждой теме. В конце страницы можно посмотреть правильные ответы и скопировать итог для отправки в MAX.</p>
+  </header>
+  <div class="tiles">
+    <div class="tile ok"><span class="num">${T.ok}</span><span class="cap">верно</span></div>
+    <div class="tile warn"><span class="num">${T.part}</span><span class="cap">частично</span></div>
+    <div class="tile bad"><span class="num">${T.bad}</span><span class="cap">не получилось</span></div>
+  </div>
+  ${blocks}
+  <section class="card">
+    <h2>Отправить репетитору</h2>
+    <p class="note" style="margin-top:6px">Сделай скриншот этого экрана (прокрути вниз и сделай несколько) или скопируй результат текстом и вставь в сообщение.</p>
+    <div class="actions"><button class="btn primary" data-act="copy">Скопировать результат</button><button class="btn" data-act="toggle-right">${showRight ? "Скрыть правильные ответы" : "Показать правильные ответы"}</button></div>
+    <div class="status" id="status" role="status" aria-live="polite">${esc(statusMsg)}</div>
+    <details id="txt"><summary>Текст результата</summary><textarea id="out" class="out" readonly aria-label="Текст результата"></textarea></details>
+  </section>`;
+}
+function resultText() {
+  const T = totals(), nm = S.name.trim(), d = new Date(S.fin || Date.now()).toLocaleDateString("ru-RU");
+  let t = `Входная проверка по математике, 7 класс\n${nm ? "Ученица: " + nm + " · " : ""}${d}\nВерно: ${T.ok}, частично: ${T.part}, не получилось: ${T.bad} (из ${SKILLS.length})\n`;
+  BLOCKS.forEach(b => {
+    const z = blockZone(b.id);
+    t += `\nБлок ${b.id}. ${b.name}: ${ZONE[z.zone].toLowerCase()}\n`;
+    z.ev.forEach(e => {
+      const a = ansPieces(e).map(p => (p.lab ? p.lab + ": " : "") + p.txt).join("; ");
+      t += `${ICON[e.st]} ${e.sk.title} (${e.label}). Ответ: ${a}\n`;
+    });
+  });
+  return t.trim();
+}
+
+/* ---------- отрисовка и события ---------- */
+const app = document.getElementById("app");
+function render(toTop) {
+  app.innerHTML = S.view === "start" ? renderStart() : S.view === "test" ? renderTest() : renderResult();
+  if (S.view === "result") { const o = document.getElementById("out"); if (o) o.value = resultText(); }
+  if (toTop) window.scrollTo(0, 0);
+}
+function refreshProgress() {
+  const c = tabCounts();
+  c.forEach((x, i) => { const s = document.querySelector(`#tab-${i} small`); if (s) s.textContent = `${x.done} из ${x.n}`; });
+  document.querySelectorAll("[data-card]").forEach(el => {
+    const sk = SKILLS.find(s => s.id === el.dataset.card);
+    el.classList.toggle("done", isDone(sk));
+  });
+}
+function setAns(id, i, v) {
+  const sk = SKILLS.find(s => s.id === id), arr = S.a[id] || (S.a[id] = sk.fields.map(() => ""));
+  arr[i] = v; save(); refreshProgress();
+}
+const pendingList = () => SKILLS.map((s, i) => ({ s, n: i + 1 })).filter(x => !isDone(x.s)).map(x => x.n);
+
+app.addEventListener("pointerdown", e => { if (e.target.closest('[data-act="chip"]')) e.preventDefault(); });
+app.addEventListener("mousedown", e => { if (e.target.closest('[data-act="chip"]')) e.preventDefault(); });
+app.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "name") { S.name = t.value; save(); return; }
+  if (t.dataset && t.dataset.sk && t.type === "text") setAns(t.dataset.sk, Number(t.dataset.i), t.value);
+});
+app.addEventListener("change", e => {
+  const t = e.target;
+  if (t.type === "radio" && t.dataset.sk) { setAns(t.dataset.sk, Number(t.dataset.i), t.value); return; }
+  if (t.dataset && t.dataset.unk) {
+    const id = t.dataset.unk, card = document.getElementById("card-" + id);
+    S.u[id] = t.checked; save();
+    card.classList.toggle("isunk", t.checked);
+    card.querySelectorAll(".answers input, .answers button, .answers fieldset").forEach(el => { el.disabled = t.checked; });
+    refreshProgress();
+  }
+});
+app.addEventListener("click", async e => {
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  switch (t.dataset.act) {
+    case "start": S.view = "test"; save(); render(true); break;
+    case "home": S.view = "start"; save(); render(true); break;
+    case "blk": S.blk = Number(t.dataset.i); askFinish = null; save(); render(true); break;
+    case "next": S.blk = Math.min(BLOCKS.length - 1, S.blk + 1); askFinish = null; save(); render(true); break;
+    case "prev": S.blk = Math.max(0, S.blk - 1); askFinish = null; save(); render(true); break;
+    case "chip": {
+      const inp = document.getElementById(t.dataset.for); if (!inp || inp.disabled) break;
+      const st = inp.selectionStart == null ? inp.value.length : inp.selectionStart, en = inp.selectionEnd == null ? st : inp.selectionEnd;
+      inp.value = inp.value.slice(0, st) + t.dataset.ch + inp.value.slice(en);
+      inp.focus(); try { inp.setSelectionRange(st + 1, st + 1); } catch (err) { /* ignore */ }
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      break;
+    }
+    case "finish": { const p = pendingList(); if (p.length) { askFinish = p; render(); const w = document.querySelector(".warnbox"); if (w) w.scrollIntoView({ block: "center" }); } else { S.view = "result"; S.fin = Date.now(); save(); render(true); } break; }
+    case "back-fill": askFinish = null; render(); break;
+    case "finish-force": askFinish = null; S.view = "result"; S.fin = Date.now(); save(); render(true); break;
+    case "toggle-right": showRight = !showRight; render(); break;
+    case "reset": confirmReset = true; render(); break;
+    case "reset-no": confirmReset = false; render(); break;
+    case "reset-yes": S = { name: S.name, a: {}, u: {}, blk: 0, view: "start", fin: 0 }; confirmReset = false; showRight = false; statusMsg = ""; save(); render(true); break;
+    case "copy": {
+      const out = document.getElementById("out"), box = document.getElementById("status");
+      try { await navigator.clipboard.writeText(out.value); statusMsg = box.textContent = "Результат скопирован. Вставь его в сообщение репетитору."; }
+      catch (err) { const d = document.getElementById("txt"); if (d) d.open = true; out.focus(); out.select(); statusMsg = box.textContent = "Текст выделен. Нажми Ctrl+C (на телефоне «Копировать»)."; }
+      break;
+    }
+  }
+});
+
+load();
+render();
+</script>
+
+</body></html>
