@@ -817,12 +817,12 @@ function startTrainers(mount,styles,logoSrc){
       extra.slot='game';
       extra.className='lesson-panel lesson-section';
       extra.setAttribute('aria-labelledby','lessonGameTitle');
-      const detail=id==='factors'?'Разложи число на простые множители, чтобы выпустить светлячков.':
-        'Составь расписание и узнай, когда автобусы снова приедут вместе.';
+      const detail=game.detail || (id==='factors'?'Разложи число на простые множители, чтобы выпустить светлячков.':
+        'Составь расписание и узнай, когда автобусы снова приедут вместе.');
       extra.innerHTML=`<div class="section-heading"><h2 id="lessonGameTitle">Игра</h2><small>По желанию</small></div>
         <a class="lesson-card lesson-game" href="${esc(game.href)}">
           <img class="lesson-number" alt="">
-          <span class="lesson-info"><strong>${esc(game.title)}</strong><small>${detail}</small></span>
+          <span class="lesson-info"><strong>${esc(game.title)}</strong><small>${esc(detail)}</small></span>
           <span class="chevron" aria-hidden="true">→</span>
         </a>`;
       extra.querySelector('img').src=game.thumbnail;
@@ -895,7 +895,7 @@ function startTrainers(mount,styles,logoSrc){
     section?.classList.toggle('lesson-open',overview);
     document.body.classList.toggle('preparation-training',!!id&&!overview);
     if(dialog.open)dialog.close();
-    if(!solo&&(!onPage||parts[1]==='vstrecha-na-ostanovke'||parts[1]==='sad-svetlyachkov'))return;
+    if(!solo&&(!onPage||parts[1]==='dva-mosta'||parts[1]==='vstrecha-na-ostanovke'||parts[1]==='sad-svetlyachkov'))return;
     if(id && id!=='mix' && parts[2]==='lesson'){
       r=null;lesson(skill,parts[3]==='card');
     }else if(id){
