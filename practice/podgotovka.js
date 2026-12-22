@@ -711,6 +711,23 @@ function startTrainers(mount,styles,logoSrc){
 .rule{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .rule h2{color:var(--violet);font-size:1.25rem}
 .rule strong{display:block;margin-top:8px;background:#fff6da;padding:9px 14px;border-radius:12px}
+.circles{text-align:center}
+.circles .switch{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px auto 8px}
+.circles button{background:var(--soft);color:var(--violet);border-radius:14px;min-height:44px;padding:9px 18px;font-weight:700}
+.circles button[aria-pressed=true]{background:var(--violet);color:#fff}
+.circles svg{display:block;width:min(100%,520px);margin:16px auto;text-anchor:middle;fill:var(--ink);font:700 33px system-ui,sans-serif}
+.circles .ring{fill:var(--violet);fill-opacity:.06;stroke:var(--violet);stroke-width:2.5}
+.circles .chip circle{fill:white;stroke:#a59aba;stroke-width:2}
+.circles.joined .pair circle,.circles.joined.all .chip circle{fill:#ffe18a;stroke:#f5ca45;stroke-width:3}
+.circles.joined .copy{visibility:hidden}
+.circles .reading{display:grid;align-content:center;gap:5px;min-height:4.7rem;color:var(--muted)}
+.circles .reading strong{color:var(--ink);font-size:clamp(1.09rem,4vw,1.4rem);font-variant-numeric:tabular-nums}
+.circles .products{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px}
+@media(prefers-reduced-motion:no-preference){
+ .circles svg g{transition:transform .55s ease-in-out}
+ .circles .chip circle{transition:fill .26s,stroke .26s}
+ .circles.joined .copy{transition:transform .55s ease-in-out,visibility 0s .55s}
+}
 </style><div class="page ${solo?'solo':'inside'}"></div><dialog aria-labelledby="modalHeading"></dialog>`;
   const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
   const page=$('.page'), dialog=$('dialog');
@@ -767,6 +784,54 @@ function startTrainers(mount,styles,logoSrc){
     gcd:'Как найти общие множители и вычислить НОД.',
     lcm:'Как выбрать множители для вычисления НОК.'
   };
+  // Каждому уроку доступны только разложения и его собственный результат.
+  const illustrations={
+    gcd:{description:'Какие множители у 12 и 18 общие?',area:'Общая часть',result:'2 × 3 = 6',
+      alt:'В пересечении выделены одна двойка и одна тройка. Слева осталась двойка, справа тройка.'},
+    lcm:{description:'Какие множители нужны, чтобы число делилось и на 12, и на 18?',area:'Оба круга',result:'2 × 2 × 3 × 3 = 36',
+      alt:'Выделены все четыре множителя. Двойку и тройку в пересечении берём по одному разу.'}
+  };
+  function showCircles(s){
+    const data=illustrations[s.id], label=s.title;
+    document.title=label+' чисел 12 и 18 · МатКарта';
+    const ring=(side,n)=>`<g data-side="${side}" data-start="146" data-end="76">
+      <text y="-161">${n}</text><circle class="ring" r="133"/></g>`;
+    const chip=(side,n,y,paired)=>`<g class="chip${paired?' pair':''}${paired&&side===1?' copy':''}"
+        data-side="${side}" data-start="${paired?98:198}" data-end="${paired?0:129}" data-y="${y}">
+        <circle r="32"/><text y="12">${n}</text></g>`;
+    page.innerHTML=`<div class="lesson">
+      <header class="task-head"><a class="back" href="${address(s.id)}/lesson">← К уроку</a></header>
+      <article class="surface material circles${s.id==='lcm'?' all':''}">
+        <h1>${label} чисел 12 и 18</h1>
+        <div class="switch" role="group" aria-label="Что показать">
+          <button type="button" aria-pressed="true">Разложения</button>
+          <button type="button" aria-pressed="false">${label}</button>
+        </div>
+        <svg role="img" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+          ${ring(-1,12)}${ring(1,18)}
+          ${chip(-1,2,0,false)}${chip(1,3,0,false)}
+          ${[-1,1].map(side=>chip(side,2,-45,true)+chip(side,3,45,true)).join('')}
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true"></div>
+      </article></div>`;
+    const figure=$('.circles'), buttons=$$('.circles button');
+    function display(joined){
+      figure.classList.toggle('joined',joined);
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(joined))));
+      for(const el of $$('.circles [data-side]')){
+        const {side,start,end,y=0}=el.dataset;
+        const x=300+side*(joined?end:start);
+        el.style.transform=`translate(${x}px,${193+Number(y)}px)`;
+      }
+      $('.circles svg').setAttribute('aria-label',joined?data.alt:
+        'В левом круге две двойки и одна тройка. В правом одна двойка и две тройки.');
+      $('.circles .reading').innerHTML=joined
+        ?`<span>${data.area}</span><strong>${label}(12, 18) = ${data.result}</strong>`
+        :'<span>Простые множители</span><div class="products"><strong>12 = 2 × 2 × 3</strong><strong>18 = 2 × 3 × 3</strong></div>';
+    }
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>display(i===1)));
+    display(false);
+  }
   function lessonPage(s){
     const number=E.skills.indexOf(s)+1;
     const title=s.subtitle?s.title+' — '+s.subtitle.toLowerCase():s.title;
@@ -819,13 +884,32 @@ function startTrainers(mount,styles,logoSrc){
       extra.setAttribute('aria-labelledby','lessonGameTitle');
       const detail=game.detail || (id==='factors'?'Разложи число на простые множители, чтобы выпустить светлячков.':
         'Составь расписание и узнай, когда автобусы снова приедут вместе.');
-      extra.innerHTML=`<div class="section-heading"><h2 id="lessonGameTitle">Игра</h2><small>По желанию</small></div>
+      const illustration=illustrations[id];
+      extra.innerHTML=`<div class="section-heading"><h2 id="lessonGameTitle">${illustration?'Игра и иллюстрация':'Игра'}</h2><small>По желанию</small></div>
         <a class="lesson-card lesson-game" href="${esc(game.href)}">
           <img class="lesson-number" alt="">
           <span class="lesson-info"><strong>${esc(game.title)}</strong><small>${esc(detail)}</small></span>
           <span class="chevron" aria-hidden="true">→</span>
         </a>`;
       extra.querySelector('img').src=game.thumbnail;
+      if(illustration){
+        const grid=document.createElement('div');
+        grid.className='lesson-grid';
+        grid.append(extra.querySelector('.lesson-game'));
+        grid.insertAdjacentHTML('beforeend',`<a class="lesson-card lesson-circles" href="${address(id)}/lesson/circles">
+          <span class="lesson-number" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="100%" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="21" cy="30" r="15"/><circle cx="39" cy="30" r="15"/>
+              <g fill="#ffd354" stroke-width="1.2"><circle cx="30" cy="25" r="3.3"/><circle cx="30" cy="35" r="3.3"/>
+                ${id==='lcm'?'<circle cx="15" cy="30" r="3.3"/><circle cx="45" cy="30" r="3.3"/>':''}
+              </g>
+            </svg>
+          </span>
+          <span class="lesson-info"><strong>Как это работает?</strong><small>${illustration.description}</small></span>
+          <span class="chevron" aria-hidden="true">→</span>
+        </a>`);
+        extra.append(grid);
+      }
       mount.append(extra);
     }
     const progress=`<div class="meter">
@@ -889,7 +973,8 @@ function startTrainers(mount,styles,logoSrc){
     const skill=onPage?E.byId[parts[1]]:null;
     id=skill&&Object.hasOwn(E.byId,parts[1])?skill.id:'';
     const section=mount.closest('#preparationView');
-    const overview=!!id&&id!=='mix'&&parts[2]==='lesson'&&parts[3]!=='card'&&!solo;
+    const circles=parts[3]==='circles'&&!!illustrations[id];
+    const overview=!!id&&id!=='mix'&&parts[2]==='lesson'&&parts[3]!=='card'&&!circles&&!solo;
     mount.querySelectorAll(':scope > .lesson-panel').forEach(el=>el.remove());
     section?.classList.toggle('practice-active',!!id);
     section?.classList.toggle('lesson-open',overview);
@@ -897,7 +982,9 @@ function startTrainers(mount,styles,logoSrc){
     if(dialog.open)dialog.close();
     if(!solo&&(!onPage||parts[1]==='dva-mosta'||parts[1]==='vstrecha-na-ostanovke'||parts[1]==='sad-svetlyachkov'))return;
     if(id && id!=='mix' && parts[2]==='lesson'){
-      r=null;lesson(skill,parts[3]==='card');
+      r=null;
+      if(circles)showCircles(skill);
+      else lesson(skill,parts[3]==='card');
     }else if(id){
       document.title=`${E.byId[id].title} · МатКарта`;
       r=P.openRun(id)||P.begin(id);
