@@ -140,10 +140,11 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 .cake-entry.glass-entry{background:linear-gradient(112deg,#321331,#663054)}
 .cake-entry .course-kicker{color:#ffdc68}
 .cake-entry .entry-text>span:last-child{color:#f5eefe;font-size:16px;line-height:1.4}
-/* Первый урок курса. Пока доступен один материал, открываем его сразу. */
+/* В каждом уроке пока один материал, открываем его сразу. */
 .cake-entry.fraction-practice{background:#fff;border:1px solid #ded5f0;color:#33235a;box-shadow:0 6px 22px #29145208}
 .fraction-practice .course-kicker{color:#694ca5}
 .fraction-practice .entry-text>span:last-child{color:#5d566f}
+.fraction-practice .entry-text{min-width:0;overflow-wrap:anywhere}
 .fraction-practice .cake-play{min-width:158px}
 .fraction-practice:hover{border-color:#8066b5}
 .fraction-model{width:112px;height:auto}
@@ -321,6 +322,24 @@ body:has(#preparationView:not([hidden]).lesson-open){
       <span id="equalPartsNote">Раздели целое на равные части и выдели одну долю. 15 заданий.</span>
     </span>
     <span class="cake-play" id="equalPartsAction">Начать</span>
+  </a>
+  <a class="cake-entry fraction-practice" href="./practice/chislitel-i-znamenatel.html">
+    <svg class="fraction-model" viewBox="0 0 112 112" aria-hidden="true">
+      <rect width="112" height="112" rx="26" fill="#f3effc"/>
+      <rect x="34" y="9" width="44" height="40" rx="12" fill="#f5ca45"/>
+      <rect x="34" y="63" width="44" height="40" rx="12" fill="#7954ce"/>
+      <g text-anchor="middle" font-size="32" font-weight="800">
+        <text x="56" y="40" fill="#352069">3</text>
+        <text x="56" y="94" fill="white">5</text>
+      </g>
+      <path d="M25 56H87" stroke="#49318c" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <span class="entry-text">
+      <span class="course-kicker">Урок 2 · Тренажёр</span>
+      <strong>Числитель и знаменатель</strong>
+      <span id="fractionNumbersNote">Запиши дробь по рисунку и закрась часть фигуры по дроби. 15 заданий.</span>
+    </span>
+    <span class="cake-play" id="fractionNumbersAction">Начать</span>
   </a>
   <h2 class="fractions-extra">Игры и разминка</h2>
   <a class="cake-entry" href="#fractions/sladkaya-dolya" aria-label="Сладкая доля">
@@ -568,15 +587,19 @@ function showActivity(lesson,key){
  showPage('activityView');
 }
 // Статус текущей серии ученика, в том числе при возврате кнопкой браузера.
-const fractionNote=byId('equalPartsNote'), fractionAction=byId('equalPartsAction');
-const introNote=fractionNote.textContent;
-function refreshEqualParts(){
+const fractionLessons=[
+ ['equalParts','matkarta.fractions.equal.v1.'],
+ ['fractionNumbers','matkarta.fractions.numbers.v1.']
+].map(([id,prefix])=>{
+ const fractionNote=byId(id+'Note');
+ return {prefix,fractionNote,fractionAction:byId(id+'Action'),introNote:fractionNote.textContent};
+});
+function refreshFractionLesson({fractionNote,fractionAction,introNote,prefix}){
  fractionNote.textContent=introNote;
  fractionAction.textContent='Начать';
  try{
   const read=k=>JSON.parse(localStorage.getItem(k));
-  const prefix='matkarta.fractions.equal.v1.';
-  const name=read(prefix+'name')??read('matkarta.prepare.v1.name')??'';
+  const name=read('matkarta.fractions.equal.v1.name')??read('matkarta.prepare.v1.name')??'';
   const learner=name.trim().normalize('NFC').replace(/\s+/g,' ').toLocaleLowerCase('ru');
   const record=read(prefix+JSON.stringify([learner]));
   const run=record?.run;
@@ -588,20 +611,22 @@ function refreshEqualParts(){
    fractionNote.textContent=who+(run.review?'Повторение. ':'')+
     (passed?'Тренажёр пройден. 15 из 15.':'Верно с первой попытки — '+first+' из '+run.tasks.length+'.');
    fractionAction.textContent='Итоги';
-  }else if(run.i||run.a?.help||run.marks?.length||run.a?.choice!=null||run.a?.lines?.length||run.review){
+  }else if(run.i||run.a?.help||run.marks?.length||run.a?.choice!=null||run.a?.lines?.length||
+           run.a?.fields?.some(Boolean)||run.a?.painted?.length||run.review){
    fractionNote.textContent=who+(run.review?'Повторение. ':'')+'Задание '+(run.i+1)+' из '+run.tasks.length+'.';
    fractionAction.textContent='Продолжить';
   }
  }catch{/* При запрете хранения открываем обычную ссылку. */}
 }
-window.addEventListener('pageshow',refreshEqualParts);
-window.addEventListener('storage',refreshEqualParts);
+function refreshFractions(){fractionLessons.forEach(refreshFractionLesson)}
+window.addEventListener('pageshow',refreshFractions);
+window.addEventListener('storage',refreshFractions);
 function route(){
  const parts=decodeURIComponent((location.hash||'#home').slice(1)).split('/').filter(Boolean);
  const section=gameSections.get(parts[0]);
  if(section){
   resetFrame();
-  if(parts[0]==='fractions')refreshEqualParts();
+  if(parts[0]==='fractions')refreshFractions();
   const game=section.games.get(parts[1]);
   if(game){
    const lesson=game.lesson;
