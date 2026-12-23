@@ -982,7 +982,8 @@ function createLesson(){
     const rows=E.results(r).map(({right,count},i)=>{
       if(!count)return '';
       const [name,url]=E.topics[i],perfect=right===count;
-      return `<li><a href="./${url}.html" aria-label="Урок ${i+1}. ${name}. Результат ${right} из ${count}. Открыть урок">
+      const href=i===1||i===2?'../#fractions/lesson/'+(i+1):'./'+url+'.html';
+      return `<li><a href="${href}" aria-label="Урок ${i+1}. ${name}. Результат ${right} из ${count}. Открыть урок">
         <span class="rank">${i+1}</span><span>${name}</span><b class="${perfect?'pass':'again'}">${right} из ${count}</b><span aria-hidden="true">→</span>
       </a></li>`;
     }).join('');
