@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/matkarta-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./icons/matkarta-16.png">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#225d6f"><meta name="description" content="МатКарта. Подготовка к дробям, курс «Дроби» и повторение вычислений.">
+<meta name="theme-color" content="#225d6f"><meta name="description" content="МатКарта. Подготовка к дробям, раздел «Что такое дробь, смешанные числа» и повторение вычислений.">
 <title>МатКарта — собери свою математику</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/matkarta-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -102,7 +102,7 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 .course-intro{background:#49318c;color:white;padding:clamp(28px,5vw,56px);grid-template-columns:1fr 31%;margin-bottom:22px}
 .course-kicker{display:block;font-size:12px;line-height:1.45;font-weight:800;letter-spacing:.105em;text-transform:uppercase;margin:0;color:#694ca5}
 .course-intro .course-kicker{color:#ffdc68}
-.course-intro h1{font-size:clamp(46px,6.6vw,76px);letter-spacing:-.05em;line-height:1.15;margin:12px 0 17px}
+.course-intro h1{font-size:clamp(32px,5vw,56px);text-wrap:balance;letter-spacing:-.05em;line-height:1.15;margin:12px 0 17px}
 .course-note{color:#f3eefc;font-size:clamp(16px,1.8vw,19px);line-height:1.55;margin:0;max-width:49ch}
 .quarters{width:100%;height:auto}
 .preparation-entry,.review-entry{background:white;border:1px solid #e1ddec;padding:32px 38px;grid-template-columns:auto 1fr auto;box-shadow:0 6px 22px #29145208}
@@ -116,8 +116,11 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
  .course-intro,.preparation-entry,.review-entry{padding:24px;gap:14px;border-radius:22px}
  .course-intro{display:block;position:relative;margin-bottom:16px}
  .course-intro .course-kicker{max-width:60%;font-size:10px}
- .quarters{width:29%;position:absolute;right:17px;top:24px;max-width:133px}
- .course-intro h1{margin-top:9px;margin-bottom:20px}
+ .quarters{position:absolute;width:clamp(64px,18vw,96px);right:20px;bottom:22px}
+ .course-intro h1{margin-top:9px;margin-bottom:14px;font-size:clamp(24px,6.65vw,40px)}
+ .course-intro .course-open{padding-inline:16px}
+ .course-intro .course-note{font-size:15px}
+
  .preparation-entry,.review-entry{grid-template-columns:1fr auto;gap:8px}
  .calc-signs{display:none}.entry-arrow{width:38px;height:38px;font-size:22px}
  .entry-text .course-kicker{font-size:10px;letter-spacing:.06em}
@@ -131,6 +134,7 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 :is(#preparationView,#fractionsView) .detail-back{color:#49318c;border-color:#e1ddec}
 :is(#preparationView,#fractionsView) .detail-back:hover{background:#f0ebfb}
 .fractions-title{margin:28px 0 24px}
+#fractionsView .fractions-title h1{font-size:clamp(26px,4.7vw,53px);text-wrap:balance;letter-spacing:-.043em;line-height:1.13;margin:6px 0 0}
 .fractions-title h1{font-size:clamp(40px,6vw,62px);letter-spacing:-.05em;line-height:1.15;margin:6px 0 0}
 .cake-entry{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:26px;padding:30px 34px;border-radius:26px;background:linear-gradient(112deg,#30204e,#4b2c7d);color:white;box-shadow:0 10px 24px #29145214}
 .cake-entry img{width:112px;height:112px;border-radius:25%;box-shadow:0 4px 18px #24133550}
@@ -147,6 +151,11 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 .fraction-practice .entry-text{min-width:0;overflow-wrap:anywhere}
 .fraction-practice .cake-play{min-width:158px}
 .fraction-practice:hover{border-color:#8066b5}
+.fraction-practice.mix-final{background:#49318c;color:white;border-color:#49318c}
+.mix-final .course-kicker{color:#ffdc68}
+.mix-final .entry-text>span:last-child{color:#f5eefe}
+@media(max-width:365px){.course-intro .course-open{padding-inline:12px;font-size:14px;gap:7px}.course-intro .quarters{width:54px;right:13px;bottom:27px}}
+
 .fraction-model{width:112px;height:auto}
 .fractions-extra{margin:32px 0 16px;font-size:23px;letter-spacing:-.03em}
 @media(max-width:680px){
@@ -166,7 +175,7 @@ body:has(#homeView:not([hidden]),#preparationView:not([hidden]),#fractionsView:n
 #cakeView iframe{display:block;flex:1;min-height:0;width:100%;border:0}
 @media(max-width:680px){
  .course-open{margin-top:18px;font-size:15px}
- .course-intro .course-note{clear:both;margin-top:24px}
+ .course-intro .course-note{clear:both;margin-top:12px}
  .cake-entry{padding:21px 18px;gap:18px 14px;grid-template-columns:auto minmax(0,1fr);border-radius:22px}
  .cake-entry img{width:clamp(68px,21vw,100px);height:auto}
  .cake-entry .entry-text strong{font-size:clamp(19px,5.3vw,25px)}
@@ -262,11 +271,11 @@ body:has(#preparationView:not([hidden]).lesson-open){
     </span>
     <span class="entry-arrow" aria-hidden="true">→</span>
   </a>
-  <a class="course-intro" href="#fractions" aria-label="Дроби">
+  <a class="course-intro" href="#fractions" aria-label="Что такое дробь, смешанные числа">
     <div>
       <p class="course-kicker">Основной курс</p>
-      <h1>Дроби</h1>
-      <p class="course-note">Учимся делить целое на равные части и собирать целое из долей.</p>
+      <h1>Что такое дробь, смешанные числа</h1>
+      <p class="course-note">Пять уроков и итоговый микс. От равных частей до перевода смешанных чисел в неправильные дроби и обратно.</p>
       <span class="course-open">Открыть раздел <span aria-hidden="true">→</span></span>
     </div>
     <svg class="quarters" viewBox="0 0 300 200" role="img" aria-label="Три четверти. Закрашены три из четырёх равных частей круга.">
@@ -304,7 +313,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
   <a class="detail-back" href="#home">← На главную</a>
   <div class="fractions-title">
     <p class="course-kicker">Основной курс</p>
-    <h1>Дроби</h1>
+    <h1>Что такое дробь, смешанные числа</h1>
   </div>
   <a class="cake-entry fraction-practice" href="./practice/ravnye-chasti-i-doli.html">
     <svg class="fraction-model" viewBox="0 0 112 112" aria-hidden="true">
@@ -395,6 +404,26 @@ body:has(#preparationView:not([hidden]).lesson-open){
     </span>
     <span class="cake-play" id="toImproperAction">Начать</span>
   </a>
+  <a class="cake-entry fraction-practice mix-final" href="./practice/miks-doli-i-smeshannye-chisla.html">
+    <svg class="fraction-model" viewBox="0 0 112 112" aria-hidden="true">
+      <rect width="112" height="112" rx="26" fill="#6045a0"/>
+      <g fill="#ffda5e">
+        <path d="M37 37V15a22 22 0 1 1-22 22Z"/>
+        <rect x="68" y="16" width="12" height="43" rx="5" fill="#fff"/>
+        <rect x="85" y="16" width="12" height="43" rx="5"/>
+        <rect x="15" y="68" width="24" height="28" rx="6"/>
+        <rect x="44" y="68" width="24" height="28" rx="6" fill="#fff"/>
+        <rect x="73" y="68" width="24" height="28" rx="6" fill="#fff"/>
+      </g>
+      <path d="M32 32H10a22 22 0 0 1 22-22Z" fill="#fff"/>
+    </svg>
+    <span class="entry-text">
+      <span class="course-kicker">Итоговое повторение</span>
+      <strong>Микс уроков</strong>
+      <span id="fractionMixNote">15 заданий вперемешку, по три из каждого урока. В конце увидишь результат по каждой теме.</span>
+    </span>
+    <span class="cake-play" id="fractionMixAction">Начать</span>
+  </a>
   <h2 class="fractions-extra">Игры и разминка</h2>
   <a class="cake-entry" href="#fractions/sladkaya-dolya" aria-label="Сладкая доля">
     <img width="112" height="112" alt="" src="data:image/webp;base64,UklGRmAVAABXRUJQVlA4IFQVAAAQTQCdASqAAIAAPi0ShkIhoQvGzx4MAWJbACdMuOBR9L5jtP/rP9q/PX9S/83+V5gw0PcX+g/M7/CfDn/ae0n89/8z3AP06/yf9d/JD4wvXV+03qG/nX9//Zb3gv8B/tP9V7qv8D/pfYD/of9y6w39wPYE/YX0zv3B+Df+rf7L/0/674EP57/e/+1+f/yAf+71AP/nfRfi/0v+P/Kj11tBfXvqR/KPvT+d/Mb2b/3fir8Q/7v8r/gF/Gv5N/lPzM492xXoHe1v2j/gfcB6SP9P6L/Nr7gH87/sv/E9du8i9C9gD8+/837o/kS/6/9b53/pL/vf574Cf5r/bv+T/ffbd9jX7sezP+1qkzoY/Ca6Ennb2NmEyqdYiEOIbuK8MR/KiJtRd9PtyaeTbStlhrxtpAnMX86OzwtQDVQZParlLarIlwV2G92BikZKspTY4CGBjR/1GechAWozbO97oPUieq7I2DbOF/HarlphZ9ysWpHn0X9i7/tzneNIvAsHCLnIaJZzP56dYdsNDXbKukgLxn7ywV57J39HuIwUfXd3WkJiOkhMcLb8u1GJbOC4ADyplS36eVNvPOKu/iwRhnIJok46U9On1YygOGL04gYxsN7rwxWlqjwvWumNIMgArUwozN2uEFp8dw1VDueQ94Q8/rHOBPg4kOQROPrtzd5nKrUxX9NcIzoJhxXIWBcm86m0Uu6XmnuHjVUjPSSqTiPSeXgF/z5wEuSLPUunMTKvqBp79xo2Ef0Af+vQ3tqsPk6BTpck3uqmZlRfSUyvsWnYu5r1pUm90uAC06LYRgPs6pRv9Sznjpxx6uEVHyge/Tr4AP7+l7esa5/hbvZf/Hu/+V7/8r3JEP/1Vn/aKv+lcM4t07MI74seNae+jKmPRWimun2IE2CWFn06tNL0EB1x5ehDwLtJazWpLsQtBi00pPZDsm6WuP9boSMKendrDZ34F4SqUniGuBsWwACnAt8vrEWGzEdMbzA6/QpAq7Vll9blLFeezGna3mNcHe+w9QFM/ydiPV//+8Zy0kRU6v++uFGLaEjNiFDDWBJfXNcwQUZwImkcdN3pmCgQQyGOC7EueOIzA9wcBgxlqpfcNFWKEDY3wbk2hn6Fmfwbm3qTb3l4OAtjbYhyipqYBwQZmfpvptwHGtRVs7tONVE4UYUSAi89PRKbUqUKdVFF3G0B+E4/RD6bXzb/gTTHTRKYhCez2x+s3Xr9Uj5wv01zebv8Q9TzIJPJHElfvX5r7zdzzt6dGSIqftPRPrB1KJY4T+iSmHQuT+K6MAQHgCltgaSvTGw4X6zIKljkTAf8sK5/p5Vb3EvQav/4G+5ybOPUMJ29DJxTw0XyLCsG3XKGLd2l5NuP3oP8DlMuB0tDtJklVzjPe1yf3qUZnfnVtEFlRw6nwTHYS4hHzAalmfSLNe0b1E2kCZ8uN0QfULn5XcVtuz2eOe0d6KXPFpKU0PA3dbFgrRzsx8dTdXmnzYkNtx5/Oq16An9G3Z9W4yep98kSy5RKGSefC0eLaWsY0PAadDeP/0YPQA+/Yzvsvvt9X4xiYBoVslwpTp2DT0LYxW35fQ5LQ7H8zqiklLX8+XrcwYk7LIlsjWD/5G29Oz1we3WPhhFg+l9rkaReIPwMIgPrZ9ovc/8KtfBrF8qOHsxafVNOOazNi7FGVMZVt/UvAWFnPz1sl3E7oJxN+P02aAzVMLdUwnhp5X3WX7VBeOPx32gGJqKQNVNj0/Py6q9/V/SXLiFsDOpR5cnIHGmdXpn3h0hqOpLDF5fsS877V5RRaMUXGw8Y+ALeiYLO+H+qfR8sOVtEYucAZ27vtfmiceGkvG1pU9t+ekeuf0xlXBo1e1d/EITCZt9UAkV72dZ7CiJM4WXpySZp32NwAz6TaNIvvJ35P4V5etAg20lXoa8Ij1un9oTAMZMIW3SGTrxM/TGc/tnz4h1MBX9EdHH0HrA6thrgrrPNppeT+YtOmT4vZi+rePqcp8BLx1EZ7/5/0MYHSLbUXGlwqnFVu2Jr8L2Mb9beBNDNKqrbNSmv9PDW0gOkqCPGb/GX+fJbULnsnTzwnd/Ghdp4OhfqomRrTPOLH/phRdGZ846EEsPuoWAPf7UjgHAK3QZoqE0G4UIYQIno71YKQqXj2X74iWEOidK3al1clJvq//X7SAMkaJA4vBTkeGJWpPOwaYfQHhNO7bsU2D7ZpmNMjGpNDrLpjlv15X9QyFfUXDxUV+knaQt6blz7SoUQHs4G/81CELS08lv+DeH7oacAAp+L2hKqrEB33/C/WzYU0kl8cdatrd8SSo1LUbmUiRU6pBakg2OJo9atsMQ+1OTRYpPAAddyywI1yxvtkVnOnDWHra2qunTsmvFpKpYdUEAjO5hxuzTdp3se4w95/btdog89Q4KKcO7+xig+Cvw/dwXOMeli1mRPWP/3uYYh6J+UkX9y/xX1WEZe6bvYsSWNHqPsvmvx5JnWVkLuL4JHDNYinwGpu2MigqCNIwqekQep0/Qw5q36fOPBJh7FSoBq7MNOY0GoRW5g0QcQ4/tpVCjPmjXWRFEUjzIDU7tPmFYfKMeWIYZ3sCDaHa42Qp0u1msOsMU+63xg1k9OTx95an/fmVDPD6OZcdtRd8VUxFOyVd5eDnc4yOMbs2k1jXfdg2MxJKNn122SNh2WbO1gMAq0Z/CzXz9/YEFA+WlctRYf2dMzMSNDVGM3HoqHgnJT9O3q5Nk7lQXhGb6EfFrcQ3xo2+0He1SuzEE9JJV/hwHKQC0Ln0THtbfxTfUZbwSPdZJvLTYfikY/aHlbcEWls/Xj6y9UwogcRJA+eedPKCVlWC+3goxBUvZ2/BDhlkUADQhKKhCbjppe/1A2B8SY4N9QtB1hdiV24QgXWzAKUJ7WOH8CuvpKneOpXg+FQTglrBHJhLj9wELx14KgRc0XRIXwnQQrzdtaFZqbb7XohG7IfUJ/G+H+1woz3JEpQuQOyMfj5U33UHPnPWaUZKxwkV5cb3jS9v7x+IpneTDPPHJws+lGk+tc8VlX4G3ADrHElhrl8vd+4JuhRvGSwPPfNLfA4mmVLcF6ZzgKB8FkY37v++2Dkd+/pjWl9o8pELTlHw14IOB47Xdj7Rgc89Ql/2W83nHedQI/LvbJ6RAvZbG2FyDcvB9ao+YP+r37moL+OjKxf4UjbAr4+681F5iP/mM3pOr1fXr42apBJrJ7XGNoU4gQ5WiSu+K5SgbOj/dxQiudxgD4c+Cbo3WUefPwI5+Cs/w19ToPtx3D4D3VYo/SqwyogPKp6R00fuaNT3q+XVY14BbbjCEWpUm48X/V2Kp5n8vgDlnmuyHTIEHMyZ8z678dkq8aX5RPw0KNyziM2frk+crrpVQZLBT/Ib1LQCPPkYMep5fP7N1w5bTCWY+CDTFfW6KGpenNkdckt+ATvr7HU+gob4AN3ZDfI6hNkiZZkQeBgJwqPNStVNd1tTgSubcHQ22+GJs6YfgYq4EGKxvrZ0fqAY+UA0c3KgWYJ/x/yCGrCMcHCBnqFloeRNf8Y7x5x5gtnlsMxBBtqlXCJAfw+n5yPxIJfNX7qYYWsBDd3xDjg/3j20Q+BrrOWE4h9zfWJ5uHQP/8Feb0NvW8oEGHouLampEFmnYbrIWu0RTjQjvOaLq/HjNtSlRcBWL1AcA2NpD0P4u0UrmoWfGfG8QCaPSJpfBNNsAsxocFURtWKkGV/VDd37kSZ4l5adVimT5NcGKni2KKDVTWMeTWP50ONHx+LTWh2q//Uj1+kY5LxKCmSxj9cNyxdVaqtBLl3oXGnepAZKa0+5YqrZqZn0i3aNSW8huEUwctfcwZWDPtLE1MhpTy/sJmGON1R0Z0es6/R9BesZNBHzDyX3aTYoKRC7hD1yFxxH45pm05tl38w/ePqHVG5IjGrB1TIQpd9iVXTLgf/lW++TcsbrjAYS1mTOlTAnuI7/PxcrKyyZjfAjL7l9CRXiyNo2pceHUMMlFxyf1Hl8wl7Ft36Xm/DoCnDbht9q8VapEoSW88tNPb4fnfbYGvey1Xkp6jVUxLxcrOWgDCjXjkZNqA3MhZRLG0PG7PDydZQO6dvivqJ49/JiY2OqrKrz5G+3W9g+4Kx8js56pEf1iKihZpOzF+wDCA+9mWZj1ssfT7hHUBlmnT0xHpHxYIz3FI7ddjTfrT9G2NSpTa719TWpATehQH37FTkP+wYxCiIf3QB61FxPst7fhOUClvFhI/Zenrb/3tgLuK5iHw/DPmRcFg4wS29AgcU2AfRCD7tequJGoy6YvlIE0V7jT6sH/MGLCk+IYJZjK52LiAfuySHl/P+ndTuncK05WLcbrdFZiSYOQ3Y6Z2+zOwd8pCqpO74p05e4PBjfyvNKMoPEL+6vfPKkU92uNQEvh3a4zU/27v9JHzrGZbaVY9wJIdAj9vfbbHiN/lEHbLhV+uQaTW92IJX9/KOW0Rizhx+1wV792AwJ86l4RcdrZkd7KruT+B9nnLIHbIZoWt9Fp9K0Eso3Z+kcxcPN7iUHfTguO9jRCAbtEZ6tFHD9dhmTD9FwkrtczJ4MR1nULNUqVDWuWkF8kLA7EI2dcUoxLt51x33n4XauFWHD9QP9cm0RhC0N0GHvWg1WXVICXyds3OIlyHqmPmLbFvUMbzWCyfV3qf/u7tVwzpsFk645x4z1JSCXBLXpkuAjCvMd9GTaP8deZujr+8ZHX4C3v/OQKFNBuVralibja/Kg8EFhTUtRvnZ5IrWQpyiFibFeMZvginByhZ0kv/HAlCrunE/g349YG5qS9dRFRgDb3+XKx19Q/au8hN00y0EG6fEY3gcsxhytD1OIHpuYsTQ8Rmhr5RclKUx6j68zjLfcu+W2F+PVKsEpHNaj8L0JTCMU4HW6293sMDKLjUzMaaohR09UHKxbNC09cFg6HA8Ymib8eTajT3Ie7RpWb/tm5gcj0i3c+EMS3shx14ZOJgi/OUkeZSHhI5DjphczoHJbS00coe7wZdSlde2SrFN1oH8va21BSmdM++lqcpdBwt1p5TU17xYL/2GsWm9Ku3DveStLteMME8cU6a/fOYhN1Nbd94jCjAHfe1QNvIF1AFYF4nIzXajv5oBhIDBGTdinSW0JvvQisISMPP7rNC6Mg4lqcUeFJP8UWB+U/kzJg4Vq6QtMZH2XXUXe+QwUQLj2DHWj8tO15SZj5MDl0XQSaUiDC9aAXV04+Ql82Lgf/ytHryu82sJrqW+wEPULwStHGlW+gIJdnTnrqgsZFr0NDTPOcd0Ux2mJxpD8PnkFJAqSNAWjioFnTIjzcvAcqET9BsjpJ/YdrD5D/7mjN+PYD53SA4c0Re+A5J2Q1g5XfS5cxOrzMoGaq+VnrpcJ81hKzuFfIrU8QGfR+bo4pFUDvFTF80URfo1mPii9aqz8j0qKe97soyXz7wSZmqSidpNHaWNq5v/tZwubtt7gToSs14yozf4fPs+M1/r9RBF8pGwvPPySB99O3L0gTGWSX6eCmC40FI/DpvAxjZMK4G/SYH3nE/nruTnzPNeFlOUzbhBA1KKWo+6GJOQjVlFzBRdIv9DpZGJQBQRQkYzjaWR9jE0sebo0Rci505BDCuBylqFYXPwTZOYJnuiqBuww3AIqEPfOEV2srsJIlkGfIRe1h5hzqSQHAEDtkhObpOYhIusQ8c1DSOdaRtZ7gncqfUtdiuY27Jf1d/5Ql0pOW8XAwhrI29yO5qmzqlWaA6g4kMB4IXkJ+XmiYuExf2q2TxGBcxhAdNt01zmOAFxBxHa6h10Qi4Oq2XNnAxzOhlZEspIQI11W/mPT+tvfTfG2aDGo4rCLhNSUy//hIw3jKN69dDJVS0G8N32YSJjZ5ivPmIw0IFq78fN7zAh+SBSc6szP0lmZRRImd+f/pxFw+M34IRy49Ct00Dg8eoRyVcCQorbgT0BNpKs6USBio3WPncVulMyUNhWZHAsc2I8TQ0ZgUzdmBjHzHBF57MXI223KaPFvmB50x28or1U21IyLAjkofHlJ5KNscjm7VFS/C38JtcXXj9DajLSts214rphmmN5jaX2NBGm2+6Mqn2GBSz7O69enrLYEm3C2wUXbYrIOFGQnqFmDh2mjXkweHZnb73Yu4k0Igpzd2NoqtEwuEQKa66KefJMe7rjZdSqQejogDpE10+4xb4N3qryWSqURUZrPLYZu8xkJre0RaF1zrShK9PmK7IutDT554QVMnKY1l4TBcP+SPF9/mYhPRv7AFWp2w7cTS0EMxN1DlxmL5LwgKiecE7zYm+2UybXuJZs3+SkxKDfiy7nK8iaNr/PQ5DjqKy3jOWH+Oo2oU8h3/tnDyD9KAXS7fmMTUXuvwz4t9Lk8WG+7Wl9DFrB6Ykk8BOEkUhkKOHDpbx1uROLm3f4u+rSlE4T4OGduMZSeVpud0bQRJ5ySKU/ABDLIfV3nOsucjx2ecxHM/QjOg1WJtyTKZSNnrqGvt1UXhFZ260WP/I3BGX3ZnPWIUl1UxsVC8ts7M961kQuVLtxKyqzz1y4ufePldAx7F6VA3e8glmdcWT3Aa3NpJe/hnxjSs8x4nAWj8k8GSoB93N8dy5kM98+Dqrv7+2DQGhrj4sob92aBWsCiLtQEqtR07gDUqrgPpEofs1j4S5EnFgSoZCwfWK7gLF//HJArKDzf+Oj5opbxV11C9/EdItK1Xik9LzSfjpLhPV9K71Qk41CJt0g5xohqOGNZUlEdhwVhow57Jtn1te9cfHLslOPUiv9biL/rCuiM+/tPwon79CO33Uleylg3H7vwGqh34ZL9pJ+aVN+JWN1ZK0Dkb8u3uJeQH+QvUewDFvxqHa5HfJfMAim8GsZ7Vx/GJ9NawXNj10vIZzbIURPUE5Wi7V/P+SdyE77PeVshWX6noBoinYE9CBEC0Y7BgMPclE5wvJ9NnZcwDvZxiuZ7rr/hbBKO1z19sIt4LKS2+ql74JMuVSC4P/EurJ8FoM0xez//lJ8mRyqc6RO6Ugrcj8bFHBlgVcQsYRLqCfDFrq1WV3Js5sZlHWujSqPXzb+SwC2Id5CXk1zUes0XCDCSbhtGKv0DkgsAv1uvFqhVqEp+blVgVVRobuFHvFxJ+68mq77nWY55JiCY8g8ssV/40XlGq+UhaSpkVcQ9b/6/Ggmsn81Hd3BY6Sg04rdPp0A6uXr/QVd1n1Y7D/kZdHj6WR5xrW2kvnwYRdbAlyCUBnatr7MmZvzR2kcKU/2EWekcxZjoISR6grzxvFDhXXlrKRyv1QQbHQGi58e0fIf8xIpCZAbRjdem6AAAA=">
@@ -427,7 +456,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
 </section>
 <section id="cakeView" class="view" aria-label="Сладкая доля" hidden>
   <nav class="cake-bar" aria-label="Навигация в игре">
-    <a id="gameBack" href="#fractions">← К дробям</a>
+    <a id="gameBack" href="#fractions">← К разделу</a>
     <a id="openCake" href="./sladkaya-dolya.html" target="_blank" rel="noopener">На весь экран ↗</a>
   </nav>
 </section>
@@ -587,7 +616,7 @@ const fractionGames=new Map([
 ]);
 const gameSections=new Map([
  ['preparation',{view:'preparationView',back:'← К подготовке',games:preparationGames}],
- ['fractions',{view:'fractionsView',back:'← К дробям',games:fractionGames}]
+ ['fractions',{view:'fractionsView',back:'← К разделу',games:fractionGames}]
 ]);
 function showPage(name,selectedGame){
  const playing=name==='cakeView';
@@ -609,7 +638,7 @@ function showPage(name,selectedGame){
   }
  }
  ['homeView','preparationView','fractionsView','cakeView','calculationsView','lessonView','activityView'].forEach(id=>byId(id).hidden=(id!==name));
- document.title=(name==='preparationView'?'Подготовка к дробям — МатКарта':name==='fractionsView'?'Дроби — МатКарта':name==='cakeView'?selectedGame.title+' — МатКарта':name==='homeView'?'МатКарта — Дроби':name==='calculationsView'?'Повторение вычислений — МатКарта':name==='lessonView'?byId('lessonTitle').textContent+' — МатКарта':byId('activityTitle').textContent+' — МатКарта');
+ document.title=(name==='preparationView'?'Подготовка к дробям — МатКарта':name==='fractionsView'?'Что такое дробь, смешанные числа — МатКарта':name==='cakeView'?selectedGame.title+' — МатКарта':name==='homeView'?'МатКарта — Дроби':name==='calculationsView'?'Повторение вычислений — МатКарта':name==='lessonView'?byId('lessonTitle').textContent+' — МатКарта':byId('activityTitle').textContent+' — МатКарта');
  window.scrollTo(0,0);
 }
 function showLesson(lesson){
@@ -646,7 +675,8 @@ const fractionLessons=[
  ['fractionNumbers','matkarta.fractions.numbers.v1.'],
  ['mixedNumbers','matkarta.fractions.mixed.v1.'],
  ['extractWhole','matkarta.fractions.extract.v1.'],
- ['toImproper','matkarta.fractions.improper.v1.']
+ ['toImproper','matkarta.fractions.improper.v1.'],
+ ['fractionMix','matkarta.fractions.mix.v1.']
 ].map(([id,prefix])=>{
  const fractionNote=byId(id+'Note');
  return {prefix,fractionNote,fractionAction:byId(id+'Action'),introNote:fractionNote.textContent};
@@ -663,6 +693,11 @@ function refreshFractionLesson({fractionNote,fractionAction,introNote,prefix}){
   if(!run?.tasks?.length)return;
   const who=(name||'Гость')+' · ';
   if(run.i===run.tasks.length){
+   if(prefix==='matkarta.fractions.mix.v1.'&&run.review&&record.last){
+    fractionNote.textContent=who+'Микс — '+record.last.score+' из 15. Повторение завершено.';
+    fractionAction.textContent='Итоги';
+    return;
+   }
    const first=run.marks.filter(m=>m==='first').length;
    const passed=!run.review&&first===15;
    fractionNote.textContent=who+(run.review?'Повторение. ':'')+
