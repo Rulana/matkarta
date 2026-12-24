@@ -91,7 +91,38 @@
     }
     return 'memory';
   }
+  // Маршруты каталога и прямые ссылки используют один критерий «Пройдено».
+  const prep = ['rules-2510','rules-39','primes','factors','gcd','lcm'];
+  const first = ['equal','numbers','axis','types','mixed','extract','improper'];
+  const weekOne = Object.values(pages);
+  const early = [...prep.map((_,i)=>'2.'+(i+1)), ...weekOne];
+  function evidence(state, name) {
+    const ids = window.MKPlan?.items.map(l=>l.id) || early;
+    const mastered = [], errors = {}, seen = {};
+    let baseline;
+    if (!name) {
+      try { baseline = JSON.parse(sessionStorage.getItem(prefix+'guestStart')); } catch {}
+    }
+    for (const id of ids) {
+      const field = id.startsWith('2.') ? 'matkarta.prepare.v1.'+JSON.stringify([name,prep[Number(id[2])-1]])
+        : id.startsWith('3.') ? 'matkarta.fractions.'+first[weekOne.indexOf(id)]+'.v1.'+JSON.stringify([name])
+        : 'matkarta.course.v1.'+JSON.stringify([name,id]);
+      const data = read(field);
+      if (!data?.mastered) continue;
+      const score = data.last?.score ?? data.last?.first;
+      seen[id] = [data.mastered, data.last?.day, score].join('|');
+      if (!name && !state.studied[id] && (!baseline || baseline[id]===seen[id])) continue;
+      mastered.push(id);
+      if (score < 15) errors[id] = 15-score;
+    }
+    if (!name && !baseline) {
+      try { sessionStorage.setItem(prefix+'guestStart',JSON.stringify(seen)); } catch {}
+    }
+    return {ids,mastered,errors,seen};
+  }
   function ready(state, id) {
+    const {ids,mastered} = evidence(state, learner());
+    if (!ids.slice(0,ids.indexOf(id)).some(k=>mastered.includes(k))) return true;
     const end = state.runs[id]?.completed;
     return !!end && new Date(end).toDateString() === new Date().toDateString() && !state.locked.includes(id);
   }
@@ -99,7 +130,9 @@
     try { return parent !== window && parent.MKWarmup?.practising(id, learner()); }
     catch { return false; }
   }
-  window.MKWarmStorage = {learner, load, save, storageFor, ready, recovery, key, names};
+  const exercise = window.frameElement?.warmup;
+  window.MKWarmStorage = {learner, load, save, storageFor, ready, recovery, key, names, evidence, exercise};
+  if (exercise) return;
 
   const page = location.pathname.split('/').pop().replace(/\.html$/, '');
   const id = page === 'course-trainer' ? new URLSearchParams(location.search).get('unit') : pages[page];

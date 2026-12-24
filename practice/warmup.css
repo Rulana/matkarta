@@ -16,43 +16,23 @@
 .wu-progress i.now {background:#f5ca45}
 .wu-paper {background:#fff;border:1px solid var(--line);box-shadow:0 12px 35px #49318c10;border-radius:26px;padding:clamp(18px,4vw,36px);text-align:center;scroll-margin:12px}
 .wu-paper h2 {font-size:clamp(21px,4vw,28px);font-weight:750;line-height:1.25;letter-spacing:-.025em;margin:0;text-wrap:balance;outline:none}
-.wu-storage,.wu-guide {font-size:14px;color:var(--soft);text-align:center;margin:10px auto 0}
-.wu-storage {font-size:13px;margin:18px auto}
+.wu-storage {color:var(--soft);text-align:center;font-size:13px;margin:18px auto}
 .wu-good:not(:empty),.wu-solo {font-weight:700;margin:0 0 12px;color:#14664e}
 .wu-solo {color:var(--violet)}
 .wu-story {font-size:clamp(16px,3vw,19px);max-width:54ch;margin:16px auto;text-wrap:pretty}
-.wu-stage,.wu-rule {border-radius:20px;background:#f6f3fd;margin:24px 0;padding:24px 14px;color:var(--violet);font-weight:700}
-.wu-stage {display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:180px;gap:16px}
-.wu-expr {font-size:clamp(25px,6vw,38px);line-height:1.25;text-wrap:balance}
+.wu-rule {border-radius:20px;background:#f6f3fd;margin:24px 0;padding:24px 14px;color:var(--violet);font-weight:700}
 .wu-frac {display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.12;text-align:center;gap:4px;margin:.1em;align-items:stretch}
 .wu-frac::before {content:'';background:currentColor;height:2px;order:1}
 .wu-frac>:last-child {order:2}
 .wu-frac span {padding:0 .14em}
-.wu-answer,.wu-options {display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;font-size:23px}
-.wu-answer input {text-align:center;font-size:26px;font-weight:700;color:var(--ink);min-height:52px;width:94px;max-width:24vw;border:2px solid #c9bde6;border-radius:12px;background:white;padding:6px 2px}
-.wu-answer input::placeholder {color:#8371b0}
-.wu-answer input:focus {border-color:var(--violet);outline:3px solid #ffdc72}
 .wu-actions,.wu-return {flex-wrap:wrap}
 #warmContent button {border-radius:16px;color:var(--violet);border:1px solid #d6cee7;min-height:48px;line-height:1.3;background:white;font-weight:700;padding:12px 20px}
 #warmContent .wu-primary {background:var(--violet);color:#fff;border-color:var(--violet)}
-#warmContent .wu-primary span {margin-left:10px}
-#warmContent .wu-plain {background:#f7f4fe;border-color:transparent}
 #warmContent .wu-actions button:only-child {margin-left:auto}
-#warmContent .wu-options button {font-size:clamp(17px,3vw,22px);min-width:72px;max-width:100%}
-#warmContent button[aria-pressed=true] {background:#ffdf7b;border-color:#dfa81c;color:#352069;box-shadow:0 0 0 1px #dfa81c}
 @media (hover:hover) {#warmContent button:hover {box-shadow:0 3px 14px #49318c20;border-color:var(--violet)}}
-.wu-note {background:#fff5d5;border-radius:16px;margin:0 auto 20px;padding:14px;text-align:left;color:#513918}
-.wu-note b {display:block;margin-bottom:4px}
-.wu-warn {color:#82471a;font-size:15px;margin-top:-10px}
-.wu-warn:empty {display:none}
 .wu-rule {font-weight:500;line-height:1.6;color:var(--ink);text-wrap:pretty}
 .wu-rule p {margin:8px auto 14px;max-width:52ch}
 .wu-rule strong {white-space:pre-wrap;color:var(--violet);font-size:clamp(18px,3.8vw,22px)}
-.wu-strip,.wu-dots {display:flex;align-items:center;justify-content:center;gap:5px;width:min(100%,350px)}
-.wu-strip i {flex:1;background:#fff;border:2px solid #6747aa;height:36px;border-radius:5px}
-.wu-strip i.lit,.wu-dots i {background:#ffd354}
-.wu-dots i {height:24px;width:24px;border-radius:50%;border:2px solid}
-.wu-axis {width:min(100%,390px)}
 .wu-return {margin:18px 0}
 #warmContent iframe {display:block;width:100%;height:78dvh;border:1px solid var(--line);border-radius:18px;background:#fff}
 .wu-badge {color:#14664e;font-size:15px;font-weight:650;margin:-12px 0 24px;display:flex;align-items:center;gap:9px}
@@ -63,24 +43,20 @@
   .wu-progress {display:flex;align-items:center;gap:12px;margin:12px 0 0;font-size:13px;text-align:left}
   .wu-progress div {flex:1;margin:0;min-width:62px}
   .wu-paper {padding:20px 14px;border-radius:21px}
-  .wu-stage {padding:20px 8px;min-height:148px;margin:18px 0;gap:14px}
-  .wu-options,.wu-actions {gap:8px}
+  .wu-actions {gap:8px}
   #warmContent button {font-size:15px;padding:12px 14px}
-  #warmContent .wu-primary span {display:none}
   #warmContent .wu-actions button {flex-grow:1}
-  #warmContent .wu-options button {min-width:56px;padding:11px 12px}
-  .wu-answer input {font-size:22px;min-height:46px}
   .wu-head .detail-back {padding:10px 11px}
-  .wu-dots i {width:18px;height:18px}
-  .wu-strip {gap:2px}
-  .wu-strip i {height:30px}
 }
 
 body:has(#warmupView:not([hidden])) {min-height:100dvh}
 .wu-step {display:inline-block;max-width:100%;text-wrap:balance;vertical-align:middle}
-.wu-worked {margin:-6px 0 22px;color:var(--violet);font-size:23px;font-weight:700}
 @media (max-width:570px) {
   .wu-rule strong {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px}
   .wu-rule .wu-step:first-child:not(:only-child) {flex-basis:100%}
   .wu-rule {padding:16px 10px;margin:16px 0}
 }
+.wu-paper:has(.wu-host) {padding:20px 0 0;overflow:hidden}
+.wu-topic {margin:0 12px;color:var(--violet);font-size:15px;font-weight:700}
+.wu-host .wu-solo {margin:10px 12px 0}
+#warmContent .wu-exercise {height:320px;border:none;border-radius:0}

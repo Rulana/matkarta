@@ -1,54 +1,46 @@
 'use strict';
 /* Содержание и переходы разминки. Модуль не обращается к DOM и хранилищу. */
-window.createWarmup = function createWarmup(plan, cards, problems, days = [1, 3, 7, 14, 30]) {
+window.createWarmup = function createWarmup(plan, cards, days = [1, 3, 7, 14, 30]) {
   // Для каждой темы: необходимые навыки в порядке приоритета, затем полезное повторение.
   // В отличие от refs только первая группа может задержать вход в новый урок.
   const map = {
-    '2.1': [['div'], ['mul', 'add']],
-    '2.2': [['add', 'div'], ['2.1', 'mul']],
-    '2.3': [['div'], ['2.1', '2.2', 'mul']],
-    '2.4': [['2.3', 'div'], ['2.1', '2.2', 'mul']],
+    '2.1': [[], []],
+    '2.2': [[], ['2.1']],
+    '2.3': [[], ['2.1', '2.2']],
+    '2.4': [['2.3'], ['2.1', '2.2']],
     '2.5': [['2.4'], ['2.3', '2.1', '2.2']],
-    '2.6': [['2.4', 'mul'], ['2.5', '2.1', '2.2']],
-    '3.1': [['count'], ['div', 'mul']],
-    '3.2': [['3.1'], ['count', 'div']],
-    '3.4': [['3.2'], ['3.1', 'count']],
-    '3.8': [['3.2', 'compare'], ['3.1', '3.4']],
+    '2.6': [['2.4'], ['2.5', '2.1', '2.2']],
+    '3.1': [[], []],
+    '3.2': [['3.1'], []],
+    '3.4': [['3.2'], ['3.1']],
+    '3.8': [['3.2'], ['3.1', '3.4']],
     '3.9': [['3.8', '3.2'], ['3.1', '3.4']],
-    '3.10': [['3.9', 'div'], ['3.8', 'mul']],
-    '3.11': [['3.9', 'mul', 'add'], ['3.10', '3.8']],
-    '4.2': [['3.2', 'mul', 'div'], ['3.4', '3.1']],
-    '4.3': [['4.2', 'div'], ['3.2', 'mul']],
-    '4.4': [['4.2', 'div'], ['2.5', '2.1', '2.2']],
+    '3.10': [['3.9'], ['3.8']],
+    '3.11': [['3.9'], ['3.10', '3.8']],
+    '4.2': [['3.2'], ['3.4', '3.1']],
+    '4.3': [['4.2'], ['3.2']],
+    '4.4': [['4.2'], ['2.5', '2.1', '2.2']],
     '4.5': [['4.4'], ['2.5', '2.3']],
     '4.6': [['2.6', '3.2'], ['4.3', '2.4']],
     '4.7': [['4.3', '4.6'], ['4.2', '2.6']],
-    '4.8': [['4.7', 'compare'], ['4.6', '3.8']],
-    '5.1': [['3.2', 'add'], ['4.4', '3.10']],
-    '5.2': [['3.2', 'sub'], ['5.1', '4.4']],
+    '4.8': [['4.7'], ['4.6', '3.8']],
+    '5.1': [['3.2'], ['4.4', '3.10']],
+    '5.2': [['3.2'], ['5.1', '4.4']],
     '5.3': [['5.2', '3.9'], ['3.11', '3.10']],
     '5.5': [['4.7', '5.1', '5.2'], ['4.6', '4.4']],
     '5.6': [['5.5', '3.9', '3.10'], ['3.11', '4.7']],
     '5.9': [['5.3', '5.5', '3.9'], ['5.6', '3.11']],
-    '6.3': [['3.2', 'mul'], ['4.4', '3.11']],
+    '6.3': [['3.2'], ['4.4', '3.11']],
     '6.4': [['4.4', '6.3'], ['4.5', '2.5']],
     '6.5': [['3.11', '6.3'], ['6.4', '3.10']],
     '6.6': [['3.2', '3.11'], ['6.3', '3.8']],
     '6.9': [['6.6', '6.3'], ['6.4', '4.4']],
     '6.10': [['6.9', '3.11'], ['6.5', '6.6']],
-    '7.1': [['6.3'], ['3.1', 'div']],
-    '7.2': [['6.9', '7.1'], ['6.6', 'div']],
+    '7.1': [['6.3'], ['3.1']],
+    '7.2': [['6.9', '7.1'], ['6.6']],
     '7.3': [['3.2', '4.4'], ['4.5', '7.1']],
     '7.4': [['7.1', '7.2', '7.3'], ['6.9', '6.3']],
-    '7.5': [['7.1', '7.4', 'sub'], ['7.2', '7.3', '5.9']]
-  };
-  const basics = {
-    count: ['Счёт', 'Считай точки слева направо, по одной.', '● ● ● ●  — всего 4.'],
-    compare: ['Сравнение чисел', 'Острый угол знака смотрит на меньшее число.', '7 < 9'],
-    add: ['Сложение', 'Прибавляй по частям. Сначала дополни до десяти.', '8 + 5 = 8 + 2 + 3 = 13'],
-    sub: ['Вычитание', 'Проверь себя сложением.', '13 − 5 = 8, ведь 8 + 5 = 13.'],
-    mul: ['Таблица умножения', 'Сложи несколько одинаковых чисел.', '4 × 3 = 4 + 4 + 4 = 12'],
-    div: ['Деление', 'Подбери число, которое при умножении на делитель даёт делимое.', '12 : 3 = 4, ведь 4 × 3 = 12.']
+    '7.5': [['7.1', '7.4'], ['7.2', '7.3', '5.9']]
   };
   const prep = {
     '2.1': ['Для деления на 2 нужна чётная последняя цифра, на 5 — 0 или 5, на 10 — 0.', '40 делится на 2, 5 и 10.'],
@@ -59,67 +51,12 @@ window.createWarmup = function createWarmup(plan, cards, problems, days = [1, 3,
     '2.6': ['Найди первое положительное число, кратное обоим числам.', 'Кратные 4 — 4, 8, 12… Кратные 6 — 6, 12… НОК равен 12.']
   };
   const ids = plan.items.map(l => l.id);
-  const title = id => basics[id]?.[0] || plan.items.find(l => l.id === id).title;
-  const rule = id => prep[id] || (basics[id] || cards[id]).slice(1, 3);
-  const rand = (low, high) => low + Math.floor(Math.random() * (high - low + 1));
+  const title = id => plan.items.find(l => l.id === id).title;
+  const rule = id => prep[id] || cards[id].slice(1, 3);
   const day = ms => {
     const d = new Date(ms);
     return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
   };
-
-  function basic(id) {
-    const a = rand(2, 9), b = rand(2, 9);
-    const t = {id, form:'int', q:'Вычисли', hint:rule(id)[0]};
-    if (id === 'compare') {
-      const n = rand(1, 20), m = rand(1, 20);
-      return {...t, form:'choice', q:'Выбери знак', expr:n+' ? '+m, options:['<','=','>'], answer:[Math.sign(n-m)+1]};
-    }
-    const [expr, result] = {
-      count: [null, a],
-      add: [a+' + '+b, a+b], sub: [a+b+' − '+b, a],
-      mul: [a+' × '+b, a*b], div: [a*b+' : '+b, a]
-    }[id];
-    if (id === 'count') Object.assign(t, {q:'Сколько точек?', dots:a});
-    return {...t, expr, answer:[result]};
-  }
-
-  // Сравниваем сами числа и рисунки, а не случайный порядок вариантов.
-  function signature(t) {
-    return JSON.stringify([t.expr, t.bars || t.axis || t.dots || t.scheme]);
-  }
-  function fresh(id, previous = [], simple = false, similar = null) {
-    let task;
-    for (let i=0; i<80; i++) {
-      if (basics[id]) task = basic(id);
-      else {
-        const level = similar?.i ?? (simple ? 0 : rand(0, 5));
-        task = problems.example(id, level);
-        // В первом уроке важна именно одна доля, до равных дробей ещё далеко.
-        if (id === '3.1') {
-          const d = rand(2, 10);
-          task.bars = [d, 1]; task.form = 'fixed'; task.answer = [1, d];
-          task.q = 'Какая доля выделена?';
-          task.guide = 'Внизу запиши число всех частей.';
-        }
-        if (id === '3.2' && (similar ? similar.q.endsWith('знаменатель') : Math.random() < .5)) {
-          task.q = 'Назови знаменатель';
-          task.answer = [Number(task.expr.split('/')[1])];
-        }
-        if (id === '4.5' && !task.expr) continue;
-        // Контроль общего знаменателя не сводим к угадыванию.
-        if (id === '4.3' && level < 3) {
-          task.q = 'Запиши недостающий числитель';
-          task.answer[0] *= Number(task.expr.split('/')[0]);
-        }
-        if (id === '6.3') task = problems.example(id, 4);
-        delete task.why;
-        if (i<55 && similar && task.form!==similar.form) continue;
-        if (i<55 && similar && ['2.1','2.2'].includes(id) && task.q!==similar.q) continue;
-      }
-      if (!previous.slice(-3).includes(signature(task))) return task;
-    }
-    return task;
-  }
 
   function priority(stat, now) {
     if (!stat) return 1;
@@ -131,13 +68,10 @@ window.createWarmup = function createWarmup(plan, cards, problems, days = [1, 3,
   function select(id, known, state, now) {
     const [required, extra] = map[id];
     const earlier = ids.slice(0, ids.indexOf(id)).filter(k => known.includes(k));
-    const fallback = id[0]==='5' ? ['add','sub','mul','div','compare','count']
-      : +id[0]>=4 ? ['mul','div','compare','add','sub','count'] : Object.keys(basics);
-    const foundation = +id[0] >= 4 ? fallback.filter(k => k!=='count') : fallback;
-    const pool = [...earlier, ...foundation];
+    if (!earlier.length) return [];
     const selected = [];
     const best = (keys, weight = () => 0) => {
-      const possible = keys.filter(k => pool.includes(k) && !selected.includes(k));
+      const possible = keys.filter(k => earlier.includes(k) && !selected.includes(k));
       // До первой разминки берём слабый сигнал из отчёта тренажёра.
       const score = k => priority(state.skills[k], now) + weight(k)
         + (!state.skills[k] && state.practiceErrors?.[k] ? 3 : 0);
@@ -146,30 +80,57 @@ window.createWarmup = function createWarmup(plan, cards, problems, days = [1, 3,
     };
     // Старые тренажёры не всегда записывали дату. При равенстве берём ближайший урок плана.
     const recent = earlier.slice().reverse().sort((a,b) => (state.studied[b] || 0) - (state.studied[a] || 0));
-    const support = () => best(required, k => (basics[k] ? 0 : 6) - required.indexOf(k)*.25);
-    selected.push(recent[0] || best(pool.filter(k => !required.includes(k))) || best(pool));
-    // Для разных знаменателей в первую очередь проверяем сам переход к общим долям.
+    selected.push(recent[0]);
+    // Не повторяем предыдущую тему, если есть ещё одна подходящая опора.
+    const support = best(required, k => -required.indexOf(k)*.25);
     const common = id==='5.5' && best(['4.7']);
-    selected.push(common || support() || best(extra) || best(fallback) || best(pool));
+    const repeatSupport = [...required,...extra].includes(recent[0]) && recent[0];
+    selected.push(common || support || best(extra) || repeatSupport || best(earlier) || recent[0]);
     // При нескольких уроках подряд не отдаём третье место одной и той же уверенной теме.
     const recentChecks = Object.keys(state.skills).sort((a,b) => state.skills[b].last-state.skills[a].last).slice(0,3);
-    selected.push(best(pool, k => {
+    selected.push(best(earlier, k => {
       const stat = state.skills[k];
       const rested = stat && !stat.review && stat.due > day(now);
       const penalty = rested ? (recentChecks.includes(k) ? 4 : 0) +
         Math.min(5, stat.history.filter(h => day(h.at)===day(now)).length) : 0;
-      return (earlier.includes(k) ? 5 : 0) + (extra.includes(k) ? 2 : 0) - penalty;
-    }));
+      return (extra.includes(k) ? 2 : 0) - penalty;
+    }) || recent[1] || recent[0]);
     return selected;
   }
 
-  function problem(state, run, skill, mode) {
-    const prev = state.skills[skill]?.recent || [];
-    const similar = mode === 'assisted' ? run.task : null;
-    run.task = fresh(skill, prev, mode === 'retest', similar);
+  // Один шаг использует объект серии исходного тренажёра. Содержимое заданий
+  // и правильные ответы определяет только сам тренажёр.
+  function signature(t) {
+    if (t.expr || t.desc) return JSON.stringify([t.expr, t.desc]);
+    if (t.level !== undefined) return JSON.stringify([t.a,t.b]);
+    return JSON.stringify(t);
+  }
+  function choose(series, run, state) {
+    const key = run.block || run.list[run.index];
+    const recent = state.skills[key]?.recent || [];
+    const previous = run.similar;
+    let fallback;
+    for (let i=0; i<3; i++) {
+      const tasks = series();
+      const available = tasks.filter(t => !recent.includes(signature(t)));
+      const pick = group => group[Math.floor(Math.random()*group.length)];
+      if (!previous && available.length) return pick(available);
+      if (previous) {
+        const same = available.filter(t => t.kind === previous.kind && t.form === previous.form);
+        // В некоторых вопросах числа входят прямо в текст.
+        const pattern = t => t.q?.replace(/\d+/g, '#');
+        const matching = same.filter(t => pattern(t) === pattern(previous));
+        if (matching.length) return pick(matching);
+        if (same.length) fallback = pick(same);
+      }
+      fallback ||= pick(available) || pick(tasks);
+    }
+    return fallback;
+  }
+  function problem(run, mode) {
+    delete run.native;
+    if (mode!=='assisted') delete run.similar;
     run.mode = mode;
-    run.fields = [];
-    delete run.detail;
     run.hint = mode === 'assisted';
   }
   function advance(state, run, now) {
@@ -177,28 +138,38 @@ window.createWarmup = function createWarmup(plan, cards, problems, days = [1, 3,
     if (run.index === run.list.length) {
       run.completed = now;
       run.mode = 'done';
-      delete run.task;
-      delete run.fields;
-    } else problem(state, run, run.list[run.index], 'first');
+      delete run.native;
+      delete run.similar;
+    } else problem(run, 'first');
   }
   function gap(state, id, mastered) {
-    return !mastered.includes(id) && map[id][0].find(k => state.skills[k]?.gap);
+    return !mastered.includes(id) && map[id][0].find(k => mastered.includes(k) && state.skills[k]?.gap);
   }
-  function start(state, id, known, mastered, now) {
+  function start(state, id, mastered, now) {
     let run = state.runs[id];
     const missing = gap(state, id, mastered);
-    if (!run || (run.completed && day(run.completed) !== day(now))) {
-      run = state.runs[id] = {id, list:select(id, known, state, now), index:0, started:now};
-      problem(state, run, run.list[0], 'first');
+    const expired = run?.completed && day(run.completed)!==day(now);
+    if (!run || expired || !run.fromTrainer || !run.list.every(k=>mastered.includes(k))) {
+      const list = select(id,mastered,state,now);
+      if (!list.length) return null;
+      // Оставляем историю и черновик старой версии, но не показываем её задания.
+      if (run && !run.fromTrainer) (state.legacyRuns ||= {})[id] = run;
+      const completed = !expired && run?.completed;
+      run = state.runs[id] = {id, list, index:0, started:now, fromTrainer:true};
+      if (completed) {
+        run.completed = completed;
+        run.index = list.length;
+      }
+      problem(run, completed?'done':'first');
     }
     // Пробел мог появиться или закрыться в другой разминке.
-    if (run.block && (!state.skills[run.block]?.gap || mastered.includes(id))) resume(state, run, now);
+    if (run.block && (!state.skills[run.block]?.gap || !mastered.includes(run.block) || mastered.includes(id))) resume(state, run, now);
     if (missing && !run.block) {
       // Если навык стоит дальше в тройке, проверим его сейчас и только один раз.
       const pos = run.list.indexOf(missing,run.index);
       if (pos > run.index) [run.list[pos],run.list[run.index]] = [run.list[run.index],missing];
       run.block = missing;
-      run.mode = 'recover';
+      problem(run, 'recover');
     }
     return run;
   }
@@ -208,23 +179,20 @@ window.createWarmup = function createWarmup(plan, cards, problems, days = [1, 3,
     // Повторная проверка заменяет то же задание, но не другое.
     if (run.completed) run.mode = 'done';
     else if (run.list[run.index] === skill) advance(state, run, now);
-    else problem(state, run, run.list[run.index], 'first');
+    else problem(run, 'first');
   }
   function retry(state, run) {
-    problem(state, run, run.block || run.list[run.index], run.block ? 'retest' : 'independent');
+    problem(run, run.block ? 'retest' : 'independent');
   }
-  function submit(state, run, mastered, now) {
-    const t = run.task, key = t.id;
-    const result = problems.validate(t, run.fields);
-    if (result.warn) return result;
+  function submit(state, run, mastered, now, t, response, ok) {
+    const key = run.block || run.list[run.index];
     const stat = state.skills[key] ||= {level:0, errors:0, helps:0, misses:0, history:[], recent:[]};
-    const {ok} = result;
     const independent = !run.hint;
     stat.last = now;
     stat.recent = [...stat.recent.slice(-2), signature(t)];
     stat.history.push({at:now, lesson:run.id, mode:run.mode, ok, hint:run.hint,
-      question:t.q, problem:t.expr || t.desc || t.bars || t.axis || t.dots,
-      response:t.options ? t.options[Number(run.fields[0])] : run.fields.join(' ')});
+      question:t.q || t.kind || key, problem:t.expr || t.desc || signature(t), response});
+    delete run.native;
     if (run.hint) stat.helps++;
     if (ok && independent) {
       if (stat.review) stat.level = Math.max(0, stat.level-1);
@@ -241,19 +209,19 @@ window.createWarmup = function createWarmup(plan, cards, problems, days = [1, 3,
       if (run.block) resume(state, run, now);
       else advance(state, run, now);
     } else if (run.mode === 'first') {
-      problem(state, run, key, 'assisted');
-      run.detail = result.detail || '';
+      run.similar = t;
+      problem(run, 'assisted');
     } else if (run.mode === 'assisted') {
-      run.mode = 'rule';
+      problem(run, 'rule');
     } else {
       stat.gap = true;
       stat.level = 0;
       if (map[run.id][0].includes(key) && !mastered.includes(run.id)) {
         run.block = key;
-        run.mode = 'recover';
+        problem(run, 'recover');
       } else run.mode = 'optional';
     }
     return {ok, independent};
   }
-  return {map, ids, basics, rule, title, days, day, fresh, signature, select, start, submit, retry, advance, gap};
+  return {map, ids, rule, title, days, day, choose, signature, select, start, submit, retry, advance, gap};
 };

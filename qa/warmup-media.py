@@ -33,15 +33,7 @@ with sync_playwright() as pw:
   print(path,'OK',flush=True)
  for path in ['#preparation/sad-svetlyachkov/lesson','#preparation/dva-mosta/lesson','#preparation/vstrecha-na-ostanovke/lesson','#fractions/sladkaya-dolya','#fractions/vitrazh','#fractions/kofeynya']:
   p.goto(base+path)
-  if p.locator('#warmupView').is_visible():
-   for _ in range(3):
-    p.evaluate("""()=>{
-     const r=Object.values(MKWarmStorage.load('').runs).find(r=>!r.completed);
-     const opts=document.querySelectorAll('#warmContent [data-option]');
-     if(opts.length)opts[r.task.answer[0]].click();
-     else document.querySelectorAll('#warmContent input').forEach((el,j)=>{el.value=r.task.answer[j];el.dispatchEvent(new Event('input',{bubbles:true}))});
-     document.querySelector('#warmContent button[type=submit]').click();
-    }""")
+  assert not p.locator('#warmupView').is_visible()
   f=p.frame_locator('#cakeView iframe')
   f.locator('button:visible:enabled').first.wait_for()
   f.locator('button:visible:enabled').first.evaluate('b=>b.click()')

@@ -555,7 +555,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    </pattern>
   </defs>
 </svg>
-<script src="../skill-progress.js"></script>
+<script src="../skill-progress.js?v=52"></script>
 <script>
 const course={
  id:'types',key:'fractions.types',prefix:'matkarta.fractions.types.v1.',
@@ -1103,8 +1103,10 @@ function createLesson(){
   let student=activeStudent();
   const key=()=>prefix+JSON.stringify([student.toLocaleLowerCase('ru')]);
   let data,r;
-  const save=()=>{data.run=r;write(key(),data)};
+  const warm=window.MKWarmStorage?.exercise;
+  const save=()=>{if(warm)return warm.save(r);data.run=r;write(key(),data)};
   function open(){
+    if(warm){r=warm.start(()=>E.series(),t=>E.run([t],true));render();return}
     data=read(key());
     if(!data||typeof data!=='object'||Array.isArray(data))data={};
     const x=data.run;

@@ -244,12 +244,11 @@ body:has(.lesson-open:not([hidden])){
 <link rel="stylesheet" href="./practice/catalog.css?v=50">
 <script defer src="./practice/plan.js?v=50"></script>
 <script defer src="./practice/cards.js?v=50"></script>
-<link rel="stylesheet" href="./practice/warmup.css?v=51">
-<script defer src="./skill-progress.js?v=51"></script>
-<script defer src="./practice/problems.js?v=50"></script>
-<script defer src="./practice/warmup-core.js?v=51"></script>
-<script defer src="./practice/warmup.js?v=51"></script>
-<script defer src="./practice/podgotovka.js?v=lessons-12"></script>
+<link rel="stylesheet" href="./practice/warmup.css?v=52">
+<script defer src="./skill-progress.js?v=52"></script>
+<script defer src="./practice/warmup-core.js?v=52"></script>
+<script defer src="./practice/warmup.js?v=52"></script>
+<script defer src="./practice/podgotovka.js?v=lessons-13"></script>
 </head>
 <body>
 <div class="wrap">
@@ -629,7 +628,7 @@ function openUnit(l){
   const x=MKPlan.items.find(t=>t.id===k);return `<a href="${pathTo(x)}">Неделя ${x.w} · ${esc(x.title)} →</a>`
  }).join('')}</details>`;
  const div=byId('unit-shell');
- div.innerHTML=`<div class="lesson-panel material">${intro}${calc?'':MKWarmup.badge}${block('Материалы урока',mix?'Повторение':'Урок '+n+' из '+(calc?9:topics(l.w).length),main+card)}</div><div id="unit-meter"></div><div class="lesson-panel">${more}</div>`;
+ div.innerHTML=`<div class="lesson-panel material">${intro}${calc?'':MKWarmup.badge(l.id)}${block('Материалы урока',mix?'Повторение':'Урок '+n+' из '+(calc?9:topics(l.w).length),main+card)}</div><div id="unit-meter"></div><div class="lesson-panel">${more}</div>`;
  panel(byId('unit-meter'),`<div class="prep-tools">${uButton(calc)}${calc?meter(status.done?1:0,1,'Зачёт'):meter(status.count,status.total,'Выполнено')}</div>`,calc);
  showPage('unitView')
 }
@@ -657,7 +656,7 @@ function route(){
   panel(byId('warmProfile'),uButton(false));
   showPage('warmupView');
   document.title='Разминка · '+target.title+' · МатКарта';
-  return MKWarmup.open(target, {prepIds,firstPrefixes,training,read,esc,route});
+  return MKWarmup.open(target, {training,esc,route});
  }
  if(page==='warmup'&&target)return location.replace(sub==='trainer'?training(target):pathTo(target));
  if(game){

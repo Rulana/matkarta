@@ -334,7 +334,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    </pattern>
   </defs>
 </svg>
-<script src="../skill-progress.js"></script>
+<script src="../skill-progress.js?v=52"></script>
 <script>
 function createLesson(){
   'use strict';
@@ -588,8 +588,10 @@ function createLesson(){
   let student=clean(read(prefix+'name')??(window.MatKartaProgress?read('matkarta.prepare.v1.name'):''));
   const key=()=>prefix+JSON.stringify([student.toLocaleLowerCase('ru')]);
   let data,r;
-  const save=()=>{data.run=r;write(key(),data)};
+  const warm=window.MKWarmStorage?.exercise;
+  const save=()=>{if(warm)return warm.save(r);data.run=r;write(key(),data)};
   function open(){
+    if(warm){r=warm.start(()=>E.series(),t=>E.run([t],true));render();return}
     data=read(key())||{};
     const x=data.run;
     if(x&&Array.isArray(x.tasks)&&x.tasks.length<=15&&x.tasks.length>0&&x.i>=0&&x.i<=x.tasks.length&&

@@ -19,10 +19,12 @@ function read(key){try{return cache.has(key)?cache.get(key):JSON.parse(localStor
 function write(key,value){cache.set(key,value);try{localStorage.setItem(key,JSON.stringify(value))}catch{$('#storage').hidden=false}}
 let student,record,s,key;
 const answer=()=>s.items[s.i];
-const save=()=>{record.run=s;write(key,record)};
+const warm=window.MKWarmStorage?.exercise;
+const save=()=>{if(warm)return warm.save(s);record.run=s;write(key,record)};
 const frac=(a,b)=>`<span class="fraction" role="img" aria-label="Дробь ${a} на ${b}"><span>${a}</span><span>${b}</span></span>`;
 const math=str=>escape(str).replace(/([0-9?]+)\/([0-9?]+)/g,(_,p,q)=>frac(p,q));
 function openProfile(){
+ if(warm){s=warm.start(()=>E.tasks(unit),t=>E.newRun(unit,[t]));render();return}
  student=clean(read(profileKey)??read('matkarta.prepare.v1.name'));
  $('#profile').innerHTML=`<span>${escape(student||'Гость')}</span>⌄`;
  $('#profile').setAttribute('aria-label','Сменить имя. Сейчас '+(student||'Гость'));

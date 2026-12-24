@@ -474,8 +474,9 @@ function createProgress(E,host){
   // A nine-topic mix and a six-topic mix have different results.
   const storedId=id=>id==='mix'?'mix-six':id;
   function key(id){return JSON.stringify([ident(name),storedId(id)])}
-  const record=id=>read(key(id))||{};
-  const save=(id,data)=>write(key(id),data);
+  const warm=host.MKWarmStorage?.exercise;
+  const record=id=>warm?{}:read(key(id))||{};
+  const save=(id,data)=>warm?warm.save(data.run):write(key(id),data);
   function openColumn(t,r){
     const c=r.column;
     const done=r.marks[r.i];
@@ -497,6 +498,7 @@ function createProgress(E,host){
     }
   }
   function openRun(id){
+    if(warm)return warm.start(()=>E.series(id),t=>newRun([t],true));
     const r=record(id).run;
     if(!r||!Array.isArray(r.tasks)||r.tasks.length<1||r.tasks.length>15||(!r.review&&r.tasks.length!==15))return null;
     if(!r.tasks.every(t=>E.valid(t)&&(id==='mix'||t.id===id)))return null;
@@ -517,12 +519,16 @@ function createProgress(E,host){
     return stats.map(x=>({...x,errors:x.errors+prev.filter(t=>t===x.id).length})).filter(x=>x.errors>0)
       .sort((a,b)=>b.errors-a.errors).map(x=>x.id);
   }
+  function newRun(tasks,repeat){
+    const run={tasks,review:repeat,marks:[],i:0,ans:[],rows:['',''],sentRows:null,errors:0,help:false,tried:[],day:new Date().toLocaleDateString('ru-RU')};
+    if(tasks[0].id==='factors')openColumn(tasks[0],run);
+    return run;
+  }
   function begin(id,repeat=false){
     const data=record(id),previous=data.run?.tasks||[];
     const tasks=repeat?previous.filter((_,i)=>data.run.marks[i]!=='first'):E.series(id,difficult(),previous.map(E.key));
     if(!tasks||tasks.length===0||!tasks.every(E.valid))return null;
-    const run={tasks,review:repeat,marks:[],i:0,ans:[],rows:['',''],sentRows:null,errors:0,help:false,tried:[],day:new Date().toLocaleDateString('ru-RU')};
-    if(tasks[0].id==='factors')openColumn(tasks[0],run);
+    const run=newRun(tasks,repeat);
     data.run=run;save(id,data);
     if(name)host.MatKartaProgress?.begin(name);
     return run;
@@ -866,7 +872,7 @@ function startTrainers(mount,styles,logoSrc){
         </div>
         <div class="welcome-mark" aria-hidden="true">÷</div>
       </div>
-      ${window.MKWarmup?.badge || ''}
+      ${window.MKWarmup?.badge('2.'+number) || ''}
       <section class="lesson-section" aria-labelledby="materialsTitle">
         <div class="section-heading"><h2 id="materialsTitle">Материалы урока</h2><small>Урок ${number} из ${E.skills.length}</small></div>
         <div class="lesson-grid">
