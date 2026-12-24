@@ -866,6 +866,7 @@ function startTrainers(mount,styles,logoSrc){
         </div>
         <div class="welcome-mark" aria-hidden="true">÷</div>
       </div>
+      ${window.MKWarmup?.badge || ''}
       <section class="lesson-section" aria-labelledby="materialsTitle">
         <div class="section-heading"><h2 id="materialsTitle">Материалы урока</h2><small>Урок ${number} из ${E.skills.length}</small></div>
         <div class="lesson-grid">
@@ -993,6 +994,12 @@ function startTrainers(mount,styles,logoSrc){
     document.body.classList.toggle('preparation-training',!!id&&!overview);
     if(dialog.open)dialog.close();
     if(!solo&&(!onPage||parts[1]==='dva-mosta'||parts[1]==='vstrecha-na-ostanovke'||parts[1]==='sad-svetlyachkov'))return;
+    if(!solo && id && id!=='mix' && window.MKWarmup){
+      const unit=window.MKPlan.items.find(l=>l.w===0&&l.n===E.skills.indexOf(skill)+1)?.id;
+      if(unit && !MKWarmStorage.recovery(unit) && !MKWarmup.ready(unit)){
+        document.body.classList.remove('preparation-training');return;
+      }
+    }
     if(id && id!=='mix' && parts[2]==='lesson'){
       r=null;
       if(circles)showCircles(skill);
@@ -1019,7 +1026,7 @@ function startTrainers(mount,styles,logoSrc){
       <button class="primary" type="submit">Сохранить</button>
       <button class="text-btn" type="button">Заниматься как гость</button></form>`,()=>{
         const input=$('.profile-form input');input.focus();input.select();
-        const use=v=>{P.choose(v);dialog.close();route();setFocus($('.profile'))};
+        const use=v=>{P.choose(v);dialog.close();route();window.dispatchEvent(new Event('mk-profile'));setFocus($('.profile'))};
         $('.profile-form').onsubmit=e=>{e.preventDefault();if(input.value.trim())use(input.value);else{input.value='';input.reportValidity()}};
         $('.profile-form .text-btn').onclick=()=>use('');
       });
@@ -1397,6 +1404,7 @@ function startTrainers(mount,styles,logoSrc){
     }
     if(button.dataset.value!==undefined)select(Number(button.dataset.value));
   });
+  mount.refresh=route;
   window.addEventListener('hashchange',route);
   route();
 }

@@ -244,8 +244,12 @@ body:has(.lesson-open:not([hidden])){
 <link rel="stylesheet" href="./practice/catalog.css?v=50">
 <script defer src="./practice/plan.js?v=50"></script>
 <script defer src="./practice/cards.js?v=50"></script>
-<script defer src="./skill-progress.js"></script>
-<script defer src="./practice/podgotovka.js?v=lessons-11"></script>
+<link rel="stylesheet" href="./practice/warmup.css?v=51">
+<script defer src="./skill-progress.js?v=51"></script>
+<script defer src="./practice/problems.js?v=50"></script>
+<script defer src="./practice/warmup-core.js?v=51"></script>
+<script defer src="./practice/warmup.js?v=51"></script>
+<script defer src="./practice/podgotovka.js?v=lessons-12"></script>
 </head>
 <body>
 <div class="wrap">
@@ -311,6 +315,10 @@ body:has(.lesson-open:not([hidden])){
   </a>
 </div>
   <nav class="week-nav" aria-label="Навигация по курсу" id="weekLinks"></nav>
+</section>
+<section id="warmupView" class="view lesson-open" hidden>
+  <div class="wu-head"><a class="detail-back" id="warmBack">← Все уроки</a><div id="warmProfile"></div></div>
+  <div id="warmContent"></div>
 </section>
 <section id="unitView" class="view lesson-open" hidden><div id="unit-shell"></div></section>
 <section id="cardView" class="view" hidden><div id="rule-sheet"></div></section>
@@ -463,7 +471,7 @@ const pathTo=l=>l.section?l.id==='review'?'#review':'#lesson/'+l.id:l.w===0?'#pr
 const topics=w=>MKPlan.items.filter(x=>x.w===w);
 const firstPages=['ravnye-chasti-i-doli','chislitel-i-znamenatel','drob-na-chislovoy-pryamoy','pravilnye-i-nepravilnye-drobi','smeshannye-chisla','vydelyaem-tseluyu-chast','iz-smeshannogo-v-nepravilnuyu-drob','miks-doli-i-smeshannye-chisla'];
 const firstPrefixes=['equal','numbers','axis','types','mixed','extract','improper','mix'];
-const training=l=>l.section?pathTo(l)+(l.id==='review'?'/mix':'/trainer'):l.w===1?base+firstPages[l.n-1]+'.html':base+'course-trainer.html?unit='+l.id;
+const training=l=>l.w===0?'#preparation/'+prepIds[l.n-1]:l.section?pathTo(l)+(l.id==='review'?'/mix':'/trainer'):l.w===1?base+firstPages[l.n-1]+'.html':base+'course-trainer.html?unit='+l.id;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const clean=v=>typeof v==='string'?v.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,40):'';
@@ -621,7 +629,7 @@ function openUnit(l){
   const x=MKPlan.items.find(t=>t.id===k);return `<a href="${pathTo(x)}">Неделя ${x.w} · ${esc(x.title)} →</a>`
  }).join('')}</details>`;
  const div=byId('unit-shell');
- div.innerHTML=`<div class="lesson-panel material">${intro}${block('Материалы урока',mix?'Повторение':'Урок '+n+' из '+(calc?9:topics(l.w).length),main+card)}</div><div id="unit-meter"></div><div class="lesson-panel">${more}</div>`;
+ div.innerHTML=`<div class="lesson-panel material">${intro}${calc?'':MKWarmup.badge}${block('Материалы урока',mix?'Повторение':'Урок '+n+' из '+(calc?9:topics(l.w).length),main+card)}</div><div id="unit-meter"></div><div class="lesson-panel">${more}</div>`;
  panel(byId('unit-meter'),`<div class="prep-tools">${uButton(calc)}${calc?meter(status.done?1:0,1,'Зачёт'):meter(status.count,status.total,'Выполнено')}</div>`,calc);
  showPage('unitView')
 }
@@ -639,6 +647,19 @@ function route(){
  const parts=location.hash.slice(1).split('/'),[page,id,sub]=parts;
  const game=(page==='preparation'?preparationGames:page==='fractions'?fractionGames:null)?.get(id);
  resetFrame();
+ const target=page==='preparation'?topics(0)[prepIds.indexOf(game?.lesson||id)]:
+   page==='fractions'?topics(1).find(x=>x.n===(game?.lesson||(id==='lesson'?+sub:0))):
+   page==='unit'||page==='warmup'?MKPlan.items.find(x=>x.id===id):null;
+ MKWarmup.leave();
+ if(target && !MKWarmStorage.recovery(target.id) && !MKWarmup.ready(target.id)){
+  document.body.classList.remove('preparation-training');
+  byId('warmBack').href=weekPath(target.w);
+  panel(byId('warmProfile'),uButton(false));
+  showPage('warmupView');
+  document.title='Разминка · '+target.title+' · МатКарта';
+  return MKWarmup.open(target, {prepIds,firstPrefixes,training,read,esc,route});
+ }
+ if(page==='warmup'&&target)return location.replace(sub==='trainer'?training(target):pathTo(target));
  if(game){
   const back=page==='preparation'?'#preparation/'+game.lesson+'/lesson':game.lesson?'#fractions/lesson/'+game.lesson:'#fractions';
   byId('gameBack').href=back;byId('gameBack').textContent=game.lesson?'← К уроку':'← К разделу';
@@ -660,11 +681,19 @@ function route(){
  }
  home()
 }
-const menuVisible=()=>['homeView','unitView','courseView'].some(k=>!byId(k).hidden);
+const menuVisible=()=>['homeView','unitView','courseView','cardView','warmupView','preparationView'].some(k=>!byId(k).hidden);
 window.addEventListener('hashchange',route);
+window.addEventListener('mk-profile',route);
 window.addEventListener('DOMContentLoaded',route);
-window.addEventListener('pageshow',e=>{if(e.persisted&&menuVisible())route()});
-window.addEventListener('storage',e=>{if(menuVisible()&&(!e.key||e.key.startsWith('matkarta.')))route()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&menuVisible()){byId('mk-prep').refresh();route()}});
+window.addEventListener('storage',e=>{
+ if(!menuVisible()||e.key&&!e.key.startsWith('matkarta.'))return;
+ const profile=!e.key||MKWarmStorage.names.includes(e.key);
+ if(!profile&&MKWarmup.inPractice())return;
+ if(!profile&&!byId('warmupView').hidden&&e.key!==MKWarmStorage.key(userId(false)))return;
+ if(profile||!byId('preparationView').hidden)byId('mk-prep').refresh();
+ route()
+});
 // Сохраняем существующие страницы практики и видео в окне урока.
 byId('activityFrame').addEventListener('load',()=>{
  const frame=byId('activityFrame');

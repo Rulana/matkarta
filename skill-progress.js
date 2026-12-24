@@ -36,3 +36,93 @@
     isProgressKey(key) { return key === null || key.startsWith(prefix); }
   };
 })();
+
+// Единая проверка входа для каталога и прямых ссылок на отдельные страницы.
+// Ключи результатов старых тренажёров доступны здесь только для чтения.
+(() => {
+  'use strict';
+  const pages = {
+    'ravnye-chasti-i-doli':'3.1', 'chislitel-i-znamenatel':'3.2',
+    'drob-na-chislovoy-pryamoy':'3.4', 'pravilnye-i-nepravilnye-drobi':'3.8',
+    'smeshannye-chisla':'3.9', 'vydelyaem-tseluyu-chast':'3.10',
+    'iz-smeshannogo-v-nepravilnuyu-drob':'3.11'
+  };
+  const names = ['matkarta.fractions.equal.v1.name','matkarta.prepare.v1.name'];
+  const prefix = 'matkarta.warmup.v1.';
+  const memory = new Map();
+  function read(k) {
+    try { return JSON.parse(localStorage.getItem(k)); } catch { return null; }
+  }
+  function learner() {
+    const n = read(names[0]) ?? read(names[1]);
+    return typeof n === 'string' ? n.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,40).toLocaleLowerCase('ru') : '';
+  }
+  const key = name => prefix + JSON.stringify([name]);
+  const stores = name => name ? ['localStorage','sessionStorage'] : ['sessionStorage'];
+  function load(name) {
+    const k = key(name);
+    let latest = memory.get(k);
+    for (const storage of stores(name)) {
+      try {
+        const s = JSON.parse(window[storage].getItem(k));
+        if (s?.skills && s.runs && s.studied && (!latest || s.rev > latest.rev)) latest = s;
+      } catch { /* В приватном режиме доступ может быть запрещён. */ }
+    }
+    return latest || {rev:0, skills:{}, runs:{}, studied:{}, locked:[]};
+  }
+  function save(name, state) {
+    const k = key(name);
+    state.rev++;
+    for (const storage of stores(name)) {
+      try {
+        window[storage].setItem(k, JSON.stringify(state));
+        memory.delete(k);
+        return storage;
+      } catch { /* При переполнении сохраняем прежние данные и пробуем вкладку. */ }
+    }
+    memory.set(k, state);
+    return 'memory';
+  }
+  function storageFor(name, state) {
+    for (const storage of stores(name)) {
+      try {
+        if (JSON.parse(window[storage].getItem(key(name)))?.rev === state.rev) return storage;
+      } catch { /* Хранилище недоступно. */ }
+    }
+    return 'memory';
+  }
+  function ready(state, id) {
+    const end = state.runs[id]?.completed;
+    return !!end && new Date(end).toDateString() === new Date().toDateString() && !state.locked.includes(id);
+  }
+  function recovery(id) {
+    try { return parent !== window && parent.MKWarmup?.practising(id, learner()); }
+    catch { return false; }
+  }
+  window.MKWarmStorage = {learner, load, save, storageFor, ready, recovery, key, names};
+
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '');
+  const id = page === 'course-trainer' ? new URLSearchParams(location.search).get('unit') : pages[page];
+  if (!/^\d\.\d{1,2}$/.test(id)) return; // Миксы, диагностика и раздел вычислений.
+  let current = learner();
+  function guard() {
+    current = learner();
+    if (recovery(id) || ready(load(current), id)) return;
+    try {
+      // Если оба хранилища недоступны, не отправляем ребёнка по кругу.
+      sessionStorage.setItem(prefix + 'probe', '1');
+    } catch { return; }
+    document.documentElement.hidden = true;
+    location.replace('../#warmup/' + id + '/trainer');
+  }
+  guard();
+  addEventListener('pageshow', e => { if (e.persisted) guard(); });
+  addEventListener('storage', e => {
+    if (!e.key || names.includes(e.key) || e.key === key(current)) guard();
+  });
+  // Смена имени внутри уже открытого тренажёра также требует своей разминки.
+  const profile = document.getElementById('profile');
+  if (profile) new MutationObserver(() => {
+    if (current !== learner()) guard();
+  }).observe(profile, {childList:true});
+})();
