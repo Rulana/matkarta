@@ -1350,7 +1350,7 @@ function createLesson(){
     const rows=E.results(r).map(({right,count},i)=>{
       if(!count)return '';
       const [name,url]=E.topics[i],perfect=right===count;
-      const href=i===1||i===4?'../#fractions/lesson/'+(i+1):'./'+url+'.html';
+      const href='../#fractions/lesson/'+(i+1);
       return `<li><a href="${href}" aria-label="Урок ${i+1}. ${name}. Результат ${right} из ${count}. Открыть урок">
         <span class="rank">${i+1}</span><span>${name}</span><b class="${perfect?'pass':'again'}">${right} из ${count}</b><span aria-hidden="true">→</span>
       </a></li>`;
@@ -1369,7 +1369,7 @@ function createLesson(){
       <div class="summary-btns">${trouble.length?`<button type="button" class="primary" id="repeat">Повторить трудные (${trouble.length})</button>`:''}
       <button type="button" id="new" class="${trouble.length?'plain':'primary'}">Новая серия</button></div>
       ${r.review&&data.main?'<button type="button" id="returnMain">Итоги основной серии</button>':''}
-      <a class="summary-back" href="../#fractions">К разделу</a>
+      <a class="summary-back" href="../#fractions${course.id==='mix'?'':'/lesson/'+(course.id==='axis'?3:4)}">${course.id==='mix'?'К разделу':'К уроку'}</a>
     </section>`;
     $('#goal').innerHTML='';
     $('#question').focus({preventScroll:true});window.scrollTo(0,0);

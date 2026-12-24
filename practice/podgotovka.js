@@ -457,9 +457,18 @@ function createProgress(E,host){
   }
   const clean=name=>typeof name==='string'?name.normalize('NFC').replace(/\s+/g,' ').trim().slice(0,40):'';
   const ident=n=>clean(n).toLocaleLowerCase('ru');
+  const sharedName='matkarta.fractions.equal.v1.name';
   let name=clean(read('name'));
+  function syncName(){
+    if(temporary)return;
+    try{
+      const current=JSON.parse(host.localStorage.getItem(sharedName));
+      if(typeof current==='string')name=clean(current);
+    }catch{temporary=true}
+  }
   function choose(n){
     name=clean(n);write('name',name);
+    try{host.localStorage.setItem(sharedName,JSON.stringify(name))}catch{temporary=true}
     if(name)host.MatKartaProgress?.begin(name);
   }
   // A nine-topic mix and a six-topic mix have different results.
@@ -571,7 +580,7 @@ function createProgress(E,host){
     if(r.tasks[r.i]?.id==='factors')openColumn(r.tasks[r.i],r);
     keep(id,r);
   }
-  return {choose,first,openRun,record,begin,keep,check,advance,get name(){return name},get temporary(){return temporary}};
+  return {choose,syncName,first,openRun,record,begin,keep,check,advance,get name(){return name},get temporary(){return temporary}};
 }
 
 function createDrawings(){
@@ -731,6 +740,8 @@ function startTrainers(mount,styles,logoSrc){
 </style><div class="page ${solo?'solo':'inside'}"></div><dialog aria-labelledby="modalHeading"></dialog>`;
   const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
   const page=$('.page'), dialog=$('dialog');
+  // Эти же стили и значки используют другие разделы курса.
+  mount.catalog={css:root.querySelector('style').textContent,icon};
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const name=()=>esc(P.name||'Гость');
   const back=`<a href="#preparation" class="back">${icon('grid',17)}Все уроки</a>`;
@@ -849,7 +860,7 @@ function startTrainers(mount,styles,logoSrc){
       <a class="detail-back back" href="#preparation">← Все уроки</a>
       <div class="welcome">
         <div>
-          <p class="overline">ПОДГОТОВКА К ДРОБЯМ · 5 КЛАСС</p>
+          <p class="overline">НЕДЕЛЯ 0 · ПОДГОТОВКА К ДРОБЯМ</p>
           <h1>${esc(title)}</h1>
           <p>${esc(examples[id])}</p>
         </div>
@@ -970,6 +981,7 @@ function startTrainers(mount,styles,logoSrc){
   function route(){
     const parts=location.hash.slice(1).split('/');
     const onPage=parts[0]==='preparation';
+    if(onPage)P.syncName();
     const skill=onPage?E.byId[parts[1]]:null;
     id=skill&&Object.hasOwn(E.byId,parts[1])?skill.id:'';
     const section=mount.closest('#preparationView');

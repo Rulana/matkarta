@@ -1,0 +1,34 @@
+/* Общие стили разделов. Страницы уроков наследуют правила оформления подготовки. */
+body:not(.cake-mode){background:#f8f7f3;color:#271e41}
+body:not(.cake-mode) .btn{color:#49318c;border-color:#d6cee7}
+body:not(.cake-mode) .brand{color:#49318c}
+body:has(#unitView:not([hidden])){background:radial-gradient(circle at 0% 5%,#ece5fa,transparent 35%),radial-gradient(circle at 100% 20%,#fff2cf,transparent 32%),#f8f7f3}
+#courseView,#unitView,#cardView,#activityView{--ink:#271e41;--soft:#6b637d;--line:#e4dfec;--violet:#49318c;--gold:#ffd354;--shadow:0 12px 35px #49318c16;color:#271e41}
+:is(#unitView,#courseView) .detail-back,.viewer-back,.week-nav a,.next-week{color:#49318c;border-color:#e1ddec}
+:is(#unitView,#courseView) .detail-back:hover,.viewer-back:hover{background:#f0ebfb}
+#unit-shell .lesson-card{color:inherit;background:#fff}
+#unit-shell .lesson-number img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+#unit-shell .lesson-info strong,#unit-shell .lesson-info small{overflow-wrap:anywhere}
+#unit-shell .lesson-number{overflow:hidden}
+#unit-shell .section-heading{flex-wrap:wrap}
+#unit-shell .welcome p:last-child{line-height:1.55}
+#unit-shell .supports{border:1px solid #e1dcec;background:#fff;border-radius:18px;padding:18px 22px}
+.supports summary,.supports a{color:var(--violet);font-weight:650;cursor:pointer}
+.supports a{display:block;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#course-map{margin:28px 0}
+#courseView .fractions-title h1{font-size:clamp(30px,5.2vw,56px);text-wrap:balance;letter-spacing:-.045em}
+#courseView .week-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:24px;gap:12px}
+.week-nav a,.next-week{display:inline-flex;font-weight:650;padding:12px 16px;border:1px solid #dcd1f1;background:#fff;border-radius:15px}
+.week-nav a:hover,.next-week:hover,.supports a:hover{color:#6843c0;text-decoration:underline}
+#activityView .activity-footer a,#activityView .activity-header h2{color:#49318c}
+#videoNext .primary{background:#49318c;color:white}
+@media(min-width:681px){.course-intro.syllabus{padding:36px 46px;grid-template-columns:1fr 26%}.syllabus h1{font-size:clamp(35px,4.6vw,50px)}}
+@media(max-width:680px){
+ .course-intro.syllabus .course-kicker{max-width:100%}
+ .course-intro.syllabus .course-open{max-width:calc(100% - 68px);font-size:14px;min-height:44px;padding:10px 12px}
+ .course-intro.syllabus .quarters{width:60px;bottom:30px}
+ .week-nav a,.next-week{font-size:14px}
+ #unit-shell .section-heading{gap:7px}
+}
+@media(max-width:370px){.course-intro.syllabus .quarters{display:none}.course-intro.syllabus .course-open{max-width:100%}}
+
