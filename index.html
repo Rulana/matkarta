@@ -307,7 +307,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
     <div>
       <p class="course-kicker">Основной курс</p>
       <h1>Что такое дробь, смешанные числа</h1>
-      <p class="course-note">Пять уроков и итоговый микс. От равных частей до перевода смешанных чисел в неправильные дроби и обратно.</p>
+      <p class="course-note">Семь уроков и итоговый микс. От равных частей и дробей на числовой прямой до смешанных чисел и их перевода в неправильные дроби.</p>
       <span class="course-open">Открыть раздел <span aria-hidden="true">→</span></span>
     </div>
     <svg class="quarters" viewBox="0 0 300 200" role="img" aria-label="Три четверти. Закрашены три из четырёх равных частей круга.">
@@ -382,7 +382,40 @@ body:has(#preparationView:not([hidden]).lesson-open){
     </span>
     <span class="cake-play" id="fractionNumbersAction">Открыть урок</span>
   </a>
-  <a class="cake-entry fraction-practice" href="#fractions/lesson/3">
+  <a class="cake-entry fraction-practice" href="./practice/drob-na-chislovoy-pryamoy.html">
+    <svg class="fraction-model" viewBox="0 0 112 112" aria-hidden="true">
+      <rect width="112" height="112" rx="26" fill="#f3effc"/>
+      <g fill="none" stroke="#6744b8" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <path d="M9 55H103l-7-7m7 7-7 7M16 43v24m18-19v14m18-14v14m18-14v14m18-19v24"/>
+        <circle cx="70" cy="55" r="8" fill="#ffcf42"/>
+      </g>
+      <g font-size="19" font-weight="800" text-anchor="middle" fill="#49318c"><text x="16" y="87">0</text><text x="88" y="87">1</text><text x="70" y="35">¾</text></g>
+    </svg>
+    <span class="entry-text">
+      <span class="course-kicker">Урок 3 · Тренажёр</span>
+      <strong>Дробь на числовой прямой</strong>
+      <span id="numberAxisNote">Определи длину шага, отметь дробь на прямой и запиши координату точки. 15 заданий.</span>
+    </span>
+    <span class="cake-play" id="numberAxisAction">Начать</span>
+  </a>
+  <a class="cake-entry fraction-practice" href="./practice/pravilnye-i-nepravilnye-drobi.html">
+    <svg class="fraction-model" viewBox="0 0 112 112" aria-hidden="true">
+      <rect width="112" height="112" rx="26" fill="#f3effc"/>
+      <rect x="11" y="20" width="40" height="72" rx="12" fill="#7954ce"/>
+      <rect x="61" y="20" width="40" height="72" rx="12" fill="#ffda5e"/>
+      <g font-size="24" font-weight="800" text-anchor="middle">
+        <g fill="white"><text x="31" y="49">3</text><text x="31" y="81">4</text><rect x="19" y="54" width="24" height="3" rx="1.5"/></g>
+        <g fill="#49318c"><text x="81" y="49">5</text><text x="81" y="81">4</text><rect x="69" y="54" width="24" height="3" rx="1.5"/></g>
+      </g>
+    </svg>
+    <span class="entry-text">
+      <span class="course-kicker">Урок 4 · Тренажёр</span>
+      <strong>Правильные и неправильные дроби</strong>
+      <span id="fractionTypesNote">Сравни дробь с единицей и определи её вид по числителю и знаменателю. 15 заданий.</span>
+    </span>
+    <span class="cake-play" id="fractionTypesAction">Начать</span>
+  </a>
+  <a class="cake-entry fraction-practice" href="#fractions/lesson/5">
     <svg class="fraction-model" viewBox="0 0 112 112" aria-hidden="true">
       <rect width="112" height="112" rx="26" fill="#f3effc"/>
       <circle cx="33" cy="56" r="22" fill="#f5ca45"/>
@@ -391,7 +424,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
       <path d="M81 33V79M58 56H104" stroke="#f3effc" stroke-width="3"/>
     </svg>
     <span class="entry-text">
-      <span class="course-kicker">Урок 3 · Тренажёр и игра</span>
+      <span class="course-kicker">Урок 5 · Тренажёр и игра</span>
       <strong>Смешанные числа</strong>
       <span id="mixedNumbersNote">Найди целую и дробную части. Запиши число по рисунку и покажи его на фигурах. 15 заданий.</span>
     </span>
@@ -409,7 +442,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
       <path d="M35.5 20V92M56 20V92M76.5 20V92" stroke="#f3effc" stroke-width="3"/>
     </svg>
     <span class="entry-text">
-      <span class="course-kicker">Урок 4 · Тренажёр</span>
+      <span class="course-kicker">Урок 6 · Тренажёр</span>
       <strong>Выделяем целую часть</strong>
       <span id="extractWholeNote">Собери целые из долей и запиши неправильную дробь смешанным или натуральным числом. 15 заданий.</span>
     </span>
@@ -430,7 +463,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
       <path d="M66 56H96" stroke="#49318c" stroke-width="4" stroke-linecap="round"/>
     </svg>
     <span class="entry-text">
-      <span class="course-kicker">Урок 5 · Тренажёр</span>
+      <span class="course-kicker">Урок 7 · Тренажёр</span>
       <strong>Из смешанного числа в неправильную дробь</strong>
       <span id="toImproperNote">Посчитай доли в целых, добавь оставшиеся и запиши всё одной дробью. 15 заданий.</span>
     </span>
@@ -452,7 +485,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
     <span class="entry-text">
       <span class="course-kicker">Итоговое повторение</span>
       <strong>Микс уроков</strong>
-      <span id="fractionMixNote">15 заданий вперемешку, по три из каждого урока. В конце увидишь результат по каждой теме.</span>
+      <span id="fractionMixNote">По два задания из каждого урока и ещё одно на повторение. В конце увидишь результат по всем семи темам.</span>
     </span>
     <span class="cake-play" id="fractionMixAction">Начать</span>
   </a>
@@ -472,7 +505,7 @@ body:has(#preparationView:not([hidden]).lesson-open){
   <a class="detail-back" href="#fractions">← Все уроки</a>
   <div class="welcome">
     <div>
-      <p class="overline">УРОК 2 ИЗ 5</p>
+      <p class="overline">УРОК 2 ИЗ 7</p>
       <h1 id="fractionNumbersTitle">Числитель и знаменатель</h1>
       <p>Знаменатель показывает, на сколько равных частей разделили целое. Числитель показывает, сколько таких частей взяли.</p>
     </div>
@@ -509,11 +542,11 @@ body:has(#preparationView:not([hidden]).lesson-open){
     </a>
   </section>
 </section>
-<section id="fractionLesson3" class="view fraction-lesson" aria-labelledby="mixedNumbersTitle" hidden>
+<section id="fractionLesson5" class="view fraction-lesson" aria-labelledby="mixedNumbersTitle" hidden>
   <a class="detail-back" href="#fractions">← Все уроки</a>
   <div class="welcome">
     <div>
-      <p class="overline">УРОК 3 ИЗ 5</p>
+      <p class="overline">УРОК 5 ИЗ 7</p>
       <h1 id="mixedNumbersTitle">Смешанные числа</h1>
       <p>В смешанном числе есть целая и дробная части. Научись видеть их на рисунке и записывать одним числом.</p>
     </div>
@@ -703,7 +736,7 @@ byId('mk-prep').lessonGames=new Map(
  [...preparationGames].map(([slug,game])=>[game.lesson,{...game,href:'#preparation/'+slug+'/lesson'}])
 );
 const fractionGames=new Map([
- ['sladkaya-dolya',{lesson:3,title:'Сладкая доля',src:'./sladkaya-dolya.html'}],
+ ['sladkaya-dolya',{lesson:5,title:'Сладкая доля',src:'./sladkaya-dolya.html'}],
  ['kofeynya',{title:'Кофейня',src:'./kofeynya.html'}],
  ['vitrazh',{lesson:2,title:'Витраж',src:'./vitrazh.html'}]
 ]);
@@ -730,7 +763,7 @@ function showPage(name,selectedGame){
    view.append(game);
   }
  }
- ['homeView','preparationView','fractionsView','fractionLesson2','fractionLesson3','cakeView','calculationsView','lessonView','activityView'].forEach(id=>byId(id).hidden=(id!==name));
+ ['homeView','preparationView','fractionsView','fractionLesson2','fractionLesson5','cakeView','calculationsView','lessonView','activityView'].forEach(id=>byId(id).hidden=(id!==name));
  const lessonTitle=byId(name).matches('.fraction-lesson')?byId(name).querySelector('h1').textContent:'';
  document.title=lessonTitle?lessonTitle+' — МатКарта':(name==='preparationView'?'Подготовка к дробям — МатКарта':name==='fractionsView'?'Что такое дробь, смешанные числа — МатКарта':name==='cakeView'?selectedGame.title+' — МатКарта':name==='homeView'?'МатКарта — Дроби':name==='calculationsView'?'Повторение вычислений — МатКарта':name==='lessonView'?byId('lessonTitle').textContent+' — МатКарта':byId('activityTitle').textContent+' — МатКарта');
  window.scrollTo(0,0);
@@ -767,10 +800,12 @@ function showActivity(lesson,key){
 const fractionLessons=[
  ['equalParts','matkarta.fractions.equal.v1.'],
  ['fractionNumbers','matkarta.fractions.numbers.v1.'],
+ ['numberAxis','matkarta.fractions.axis.v1.'],
+ ['fractionTypes','matkarta.fractions.types.v1.'],
  ['mixedNumbers','matkarta.fractions.mixed.v1.'],
  ['extractWhole','matkarta.fractions.extract.v1.'],
  ['toImproper','matkarta.fractions.improper.v1.'],
- ['fractionMix','matkarta.fractions.mix.v1.']
+ ['fractionMix','matkarta.fractions.mix.v2.']
 ].map(([id,prefix])=>{
  const fractionNote=byId(id+'Note');
  const launch=byId(id+'Launch'),status=byId(id+'Status');
@@ -789,7 +824,7 @@ function refreshFractionLesson({fractionNote,fractionAction,introNote,prefix}){
   if(!run?.tasks?.length)return;
   const who=(name||'Гость')+' · ';
   if(run.i===run.tasks.length){
-   if(prefix==='matkarta.fractions.mix.v1.'&&run.review&&record.last){
+   if(prefix==='matkarta.fractions.mix.v2.'&&run.review&&record.last){
     fractionNote.textContent=who+'Микс — '+record.last.score+' из 15. Повторение завершено.';
     fractionAction.textContent='Итоги';
     return;
@@ -800,7 +835,7 @@ function refreshFractionLesson({fractionNote,fractionAction,introNote,prefix}){
     (passed?'Тренажёр пройден. 15 из 15.':'Верно с первой попытки — '+first+' из '+run.tasks.length+'.');
    fractionAction.textContent='Итоги';
   }else if(run.i||run.a?.help||run.marks?.length||run.a?.choice!=null||run.a?.lines?.length||
-           run.a?.fields?.some(Boolean)||run.a?.painted?.length||run.a?.integer||run.review){
+           run.a?.fields?.some(Boolean)||run.a?.painted?.length||run.a?.integer||run.a?.sort?.some(x=>x!=null)||run.review){
    fractionNote.textContent=who+(run.review?'Повторение. ':'')+'Задание '+(run.i+1)+' из '+run.tasks.length+'.';
    fractionAction.textContent='Продолжить';
   }
@@ -825,7 +860,12 @@ function route(){
   resetFrame();
   if(parts[0]==='fractions'){
    refreshFractions();
-   if(parts[1]==='lesson'&&['2','3'].includes(parts[2])){
+   // Старые закладки на страницу смешанных чисел.
+   if(parts[1]==='lesson'&&parts[2]==='3'){
+    history.replaceState(null,'','#fractions/lesson/5');
+    parts[2]='5';
+   }
+   if(parts[1]==='lesson'&&['2','5'].includes(parts[2])){
     showPage('fractionLesson'+parts[2]);
     return;
    }
