@@ -246,6 +246,30 @@ body:has(.lesson-open:not([hidden])){
 <script defer src="./practice/cards.js?v=50"></script>
 <script defer src="./skill-progress.js"></script>
 <script defer src="./practice/podgotovka.js?v=lessons-11"></script>
+<style id="three-css">body.warming{overflow:hidden;background:#f8f7f3}
+body.warming .top{display:none!important}
+#warmView:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:20;background:#f8f7f3;align-items:stretch;color:#271e41;font-family:'MK Manrope',system-ui,sans-serif}
+#warmView iframe{border:0;width:100%;flex:1;min-height:0;display:block}
+.warmHead{width:min(736px,94%);margin:0 auto;padding:max(15px,env(safe-area-inset-top)) 8px 10px}
+.warmBar,.warmTopic,.warmBadge{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.warmBar{font-size:14px;color:#686078}
+.warmBar a{color:#49318c;font-weight:700;white-space:nowrap;padding:6px 0}
+.warmBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.warmTopic{justify-content:flex-start;margin:14px 0 7px}
+#warmView h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.03em;color:#49318c;margin:0}
+.warmTopic span{font-size:14px;font-weight:800;border-radius:20px;background:#ffda62;color:#382361;padding:5px 12px}
+.warmHead p{color:#4b425c;margin:0;font-size:clamp(15px,2.4vw,18px);line-height:1.4}
+.warmBadge{width:100%;padding:12px 16px;margin:12px auto 20px;border:0;border-radius:16px;background:#eee8fa;color:#49318c;cursor:pointer;font:inherit;font-size:15px}
+.warmBadge:hover{background:#e8dfff}
+@media(max-height:650px){.warmHead{padding:4px 8px}.warmTopic{margin:2px 0}.warmBar{font-size:12px}.warmHead p{font-size:14px}#warmView h1{font-size:23px}}
+.warmRule{font-size:clamp(14px,2.1vw,16px);line-height:1.38;color:#49318c;margin-top:8px;font-weight:700}
+.warmDone{margin:auto;width:min(92%,520px);border:1px solid #e8e1f3;border-radius:26px;padding:clamp(20px,5vw,36px);background:white;text-align:center;overflow:auto}
+.warmDone p{font-size:17px;line-height:1.5}
+.warmDone button{background:#ffda62;color:#382361;border:none;border-radius:14px;padding:15px 20px;font:inherit;font-weight:bold;cursor:pointer}
+.warmDone a{display:block;color:#49318c;padding-top:18px}
+@media(max-height:520px){.warmHead p,.warmRule{font-size:13px;margin:2px 0}.warmTopic{display:none}.warmHead{padding:0 6px}}
+</style>
+<script defer src="./practice/three.js?v=52"></script>
 </head>
 <body>
 <div class="wrap">
@@ -255,6 +279,7 @@ body:has(.lesson-open:not([hidden])){
 </header>
 
 <main>
+<section class="view" id="warmView" hidden></section>
 <section id="homeView" class="view">
   <div class="course-intro syllabus">
     <div><p class="course-kicker">Курс «Дроби»</p>
@@ -358,7 +383,7 @@ const names={
 video:{tag:'ОБЪЯСНЕНИЕ',title:'Видеоурок',symbol:'▷',desc:'Видео добавим сюда, когда оно будет готово.',ready:false},
 trainer:{tag:'ПРАКТИКА',title:'Тренажёр',symbol:'✎',desc:'15 примеров с подсказками и проверкой.',ready:true},
 guide:{tag:'БЫСТРО ПОВТОРИТЬ',title:'Шпаргалка',symbol:'▤',desc:'Короткое правило и пример на одной карточке.',ready:true},
-relax:{tag:'МИНИ-РАЗМИНКА',title:'Оживление цифр',symbol:'✳',desc:'Продолжи ряд чисел в кружках, и цифра оживёт.',url:'./ozhivlenie_tsifr.html?v=mk-1212',ready:true},
+relax:{tag:'ИГРА',title:'Оживление цифр',symbol:'✳',desc:'Продолжи ряд чисел в кружках, и цифра оживёт.',url:'./ozhivlenie_tsifr.html?v=mk-1212',ready:true},
 game:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Город мастеров',symbol:'▦',desc:'Строй мастерские и выполняй заказы.',url:'./gorod-masterov.html?v=mk-1212',ready:true},
 delivery:{tag:'МАТЕМАТИЧЕСКАЯ ИГРА',title:'Служба доставки',symbol:'▣',desc:'Тренируй деление в стратегической игре.',url:'./sluzhba-dostavki.html?v=mk-1212',ready:true},
 mix:{tag:'ИТОГОВОЕ ПОВТОРЕНИЕ',title:'Начать микс',symbol:'✳',desc:'15 примеров из разных уроков.',url:base+'mixed_section1.html?v=two-1215',ready:true}
@@ -610,11 +635,11 @@ function openUnit(l){
   const v=tools.find(x=>x.key==='video'&&x.ready);
   if(v)more+=block('Видеоурок','По желанию',item(pathTo(l)+'/video','▷','Посмотреть видео',l.summary));
   const games=tools.filter(x=>['game','relax','delivery'].includes(x.key));
-  if(games.length)more+=block(games.length>1?'Мини-разминка и игра':'Игра','По желанию',games.map(g=>item(pathTo(l)+'/'+g.key,g.symbol,g.title,g.desc)).join(''))
+  if(games.length)more+=block(games.length>1?'Игры':'Игра','По желанию',games.map(g=>item(pathTo(l)+'/'+g.key,g.symbol,g.title,g.desc)).join(''))
  }
  if(l.id==='3.2'||l.id==='3.9'){
   const warm=l.id==='3.2';
-  more+=block(warm?'Мини-разминка':'Игра','По желанию',item('#fractions/'+(warm?'vitrazh':'sladkaya-dolya'),`<img src="${thumbnails[warm?0:1]}" width="63" height="63" alt="">`,warm?'Витраж':'Сладкая доля',warm?'Посмотри на дробь и раскрась нужное число лепестков.':'Собери заказ из целого торта и части второго.','','lesson-game'))
+  more+=block('Игра','По желанию',item('#fractions/'+(warm?'vitrazh':'sladkaya-dolya'),`<img src="${thumbnails[warm?0:1]}" width="63" height="63" alt="">`,warm?'Витраж':'Сладкая доля',warm?'Посмотри на дробь и раскрась нужное число лепестков.':'Собери заказ из целого торта и части второго.','','lesson-game'))
  }
  const refs=l.refs||[];
  if(refs.length)more+=`<details class="supports"><summary>Что повторить, если трудно?</summary>${refs.map(k=>{
@@ -635,10 +660,101 @@ function card(l){
   <div class="summary-actions"><a class="primary" href="${training(l)}">${icon('play',17)}Тренажёр</a></div></article></div>`);
  showPage('cardView');document.title=l.title+' · Карточка · МатКарта'
 }
+/* BEGIN THREE */
+// Уроки курса идут подряд, без миксов. Вычисления — отдельная последовательность.
+const warmSeen = new Map();
+let pendingWarm;
+const warmView=byId('warmView');
+function warmContext(parts) {
+ const [page,id,n]=parts;
+ const calc=page==='lesson', list=calc?lessons:MKPlan.items;
+ const current=calc?all.get(id):page==='preparation'?topics(0)[prepIds.indexOf(id)]:
+   page==='fractions'&&id==='lesson'?topics(1).find(x=>x.n===+n):
+   page==='unit'?list.find(x=>x.id===id):null;
+ const pos=list.indexOf(current);
+ if(pos<1)return null;
+ const prev=list[pos-1];
+ const key=JSON.stringify(['mk.warm.2of3.v1',userId(calc),current.id,prev.id]);
+ return {key,current,prev,back:calc?'#calculations':weekPath(current.w)};
+}
+function warmResult(key){
+ if(warmSeen.has(key))return warmSeen.get(key);
+ try{return Number(sessionStorage.getItem(key))}catch{return 0}
+}
+function warmPassed(key){return warmResult(key)>=2}
+function saveWarm(key,score){
+ warmSeen.set(key,score);
+ try{sessionStorage.setItem(key,String(score))}catch{}
+}
+function guardWarm(parts,repeat=false){
+ const ctx=warmContext(parts);
+ if(!ctx||(!repeat&&warmPassed(ctx.key))){
+   pendingWarm=null;warmView.replaceChildren();document.body.classList.remove('warming');return false
+ }
+ if(pendingWarm?.key===ctx.key)return true;
+ return mountPractice(ctx);
+}
+function mountPractice(ctx,failedScore=null){
+ const full=failedScore!==null;
+ const {current,prev,back}=ctx;
+ const template=prev.section?'calc'+prev.id:prev.w===0?'prep':prev.w===1?'week'+prev.n:'course';
+ const source=prev.w===0?prepIds[prev.n-1]:String(prev.id);
+ document.body.classList.add('warming');
+ warmView.innerHTML=`<header class="warmHead"><div class="warmBar"><a href="${back}">← Все уроки</a><span>${full?"Повторение":"Урок "+esc(current.id)}</span></div>
+ <div class="warmTopic"><h1>${full?'Тренажёр':'Разминка'}</h1><span>${full?'15 заданий':'3 задания'}</span></div>
+ <p>${full?'':'Повторим тему '}«${esc(prev.title)}»</p>
+ <div class="warmRule" role="status">${full?
+ `С первого раза без подсказок — ${failedScore} из 3. Повтори тему, затем попробуй разминку ещё раз.`:
+ 'Реши хотя бы 2 из 3 заданий с первой попытки без подсказок.'}</div></header>`;
+ const frame=document.createElement('iframe');
+ frame.title=(full?'Тренажёр':'Разминка')+' · '+prev.title;
+ frame.setAttribute('sandbox','allow-scripts');
+ frame.srcdoc=window.MKThree[template].replaceAll('__MK_SOURCE__',source).replaceAll('__MK_COUNT__',full?'15':'3');
+ pendingWarm={...ctx,frame,full};
+ warmView.append(frame);
+ showPage('warmView');
+ return true;
+}
+window.addEventListener('message',e=>{
+ const ctx=pendingWarm;
+ if(!ctx?.frame||e.source!==ctx.frame.contentWindow||e.data?.type!=='mk-three-finished')return;
+ const {score,total}=e.data;
+ if(total!==(ctx.full?15:3)||!Number.isInteger(score)||score<0||score>total)return;
+ if(warmContext(location.hash.slice(1).split('/'))?.key!==ctx.key)return route();
+ if(ctx.full){
+   pendingWarm={...ctx,frame:null};
+   warmView.innerHTML=`<section class="warmDone"><h1>Тема повторена</h1>
+   <p>С первой попытки без подсказок — <strong>${score} из 15</strong>.</p>
+   <p>Вернёмся к разминке перед уроком «${esc(ctx.current.title)}».</p>
+   <button type="button">Пройти разминку ещё раз</button><a href="${ctx.back}">Все уроки</a></section>`;
+   const again=warmView.querySelector('button');
+   again.onclick=()=>mountPractice(ctx);
+   again.focus();
+   return;
+ }
+ saveWarm(ctx.key,score);
+ if(score<2)return mountPractice(ctx,score);
+ route();
+});
+function warmBadge(){
+ const ctx=warmContext(location.hash.slice(1).split('/'));
+ if(!ctx||!warmPassed(ctx.key))return;
+ const panel=byId(ctx.current.w===0?'mk-prep':'unit-shell').querySelector('.lesson-panel');
+ if(!panel)return;
+ panel.querySelector('.warmBadge')?.remove();
+ const badge=document.createElement('button');
+ badge.className='warmBadge';badge.type='button';
+ badge.innerHTML=`<strong>✓ Разминка · ${warmResult(ctx.key)} из 3</strong><span>Повторить ↻</span>`;
+ badge.onclick=()=>guardWarm(location.hash.slice(1).split('/'),true);
+ panel.querySelector('.welcome')?.after(badge);
+}
+/* END THREE */
 function route(){
  const parts=location.hash.slice(1).split('/'),[page,id,sub]=parts;
  const game=(page==='preparation'?preparationGames:page==='fractions'?fractionGames:null)?.get(id);
  resetFrame();
+ if(guardWarm(parts))return;
+ if(parts.length===2&&page==='lesson'||page==='unit'&&!sub||page==='fractions'&&id==='lesson'&&parts.length===3||page==='preparation'&&sub==='lesson'&&!parts[3])requestAnimationFrame(warmBadge);
  if(game){
   const back=page==='preparation'?'#preparation/'+game.lesson+'/lesson':game.lesson?'#fractions/lesson/'+game.lesson:'#fractions';
   byId('gameBack').href=back;byId('gameBack').textContent=game.lesson?'← К уроку':'← К разделу';
@@ -676,7 +792,6 @@ byId('activityFrame').addEventListener('load',()=>{
   if(e.target===name&&clean(name.value))try{localStorage.setItem('matkarta.calc.name',JSON.stringify(clean(name.value)))}catch{}
  });
 });
-
 
 // Offer the browser's real PWA installation flow. Instructions are a fallback,
  // not a replacement for the system installation dialog.
